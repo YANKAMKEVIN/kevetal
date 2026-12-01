@@ -26,7 +26,7 @@ class UseCasesTest {
         val save = SaveRunUseCase(repo)
         assertTrue(save(SavedRun(listOf(1, 2))))
         assertEquals(SavedRun(listOf(1, 2)), progress.run)
-        save(SavedRun(emptyList(), undos = 3))
+        save(SavedRun(emptyList(), hints = 3))
         assertNull(progress.run)
         save(SavedRun(listOf(1)))
         save(null)

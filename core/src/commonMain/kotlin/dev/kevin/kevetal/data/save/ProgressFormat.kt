@@ -24,7 +24,8 @@ object ProgressFormat : SaveFormat<Progress> {
     override val migrations: Map<Int, (JsonObject) -> JsonObject> = emptyMap()
 
     private const val MAX_LEVEL = 100_000L
-    private const val MAX_MOVES = 60
+    private const val MAX_CELLS = 100
+    private const val MAX_NOTE = 1022L
     private const val MAX_COUNT = 9_999L
     private const val MAX_DAY = 1_000_000L
     private const val MAX_WRITES = 1_000_000_000_000L
@@ -66,12 +67,18 @@ object ProgressFormat : SaveFormat<Progress> {
 
     private fun run(e: JsonElement?): SavedRun? {
         val o = e as? JsonObject ?: return null
-        val moves = (o["moves"] as? JsonArray)?.mapNotNull { Lenient.integer(it)?.toInt()?.takeIf { id -> id in 0 until MAX_MOVES } }
-        if (moves.isNullOrEmpty() || moves.size > MAX_MOVES) return null
+        val text = Lenient.string(o["values"]) ?: return null
+        if (text.isEmpty() || text.length > MAX_CELLS || text.any { it !in '0'..'9' }) return null
+        val notes =
+            (o["notes"] as? JsonArray)
+                ?.map { Lenient.int(it, 0, MAX_NOTE, 0).toInt() }
+                ?.takeIf { it.size == text.length }
+                .orEmpty()
         return SavedRun(
-            moves = moves,
-            undos = Lenient.int(o["undos"], 0, MAX_COUNT, 0).toInt(),
+            values = text.map { it - '0' },
+            notes = notes,
             hints = Lenient.int(o["hints"], 0, MAX_COUNT, 0).toInt(),
+            mistakes = Lenient.int(o["mistakes"], 0, MAX_COUNT, 0).toInt(),
         )
     }
 
@@ -104,8 +111,9 @@ object ProgressFormat : SaveFormat<Progress> {
 
     private fun encodeRun(run: SavedRun): JsonObject =
         buildJsonObject {
-            put("moves", buildJsonArray { run.moves.forEach { add(JsonPrimitive(it)) } })
-            put("undos", run.undos)
+            put("values", run.values.joinToString(""))
+            put("notes", buildJsonArray { run.notes.forEach { add(JsonPrimitive(it)) } })
             put("hints", run.hints)
+            put("mistakes", run.mistakes)
         }
 }

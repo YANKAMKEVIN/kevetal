@@ -2,12 +2,12 @@ package dev.kevin.kevetal.game
 
 import dev.kevin.kevetal.domain.campaign.Feature
 import dev.kevin.kevetal.domain.campaign.Lesson
-import dev.kevin.kevetal.domain.model.Blocker
 import dev.kevin.kevetal.domain.model.GameState
-import dev.kevin.kevetal.domain.model.LossReason
+import dev.kevin.kevetal.domain.model.Mistake
+import dev.kevin.kevetal.domain.model.RunState
 import dev.kevin.kevetal.domain.session.Hint
 
-/** Ce qu'on joue : un niveau de la route, ou le départ du jour. */
+/** Ce qu'on joue : un niveau de la route, ou le marché du jour. */
 sealed interface GameMode {
     data class Route(
         val number: Int,
@@ -30,23 +30,37 @@ sealed interface Overlay {
         val title: Int,
         /** Niveaux restants avant le prochain coffre (route seulement). */
         val toChest: Int,
-        /** Gare dont le coffre vient de s'ouvrir, ou -1. */
+        /** Marché dont le coffre vient de s'ouvrir, ou -1. */
         val chest: Int,
         /** Nouveauté qui arrive au niveau suivant. */
         val unlocks: Feature?,
-        /** Série de jours après ce départ du jour, ou 0 sur la route. */
+        /** Série de jours après ce marché du jour, ou 0 sur la route. */
         val streak: Int,
+        /** Étals vendus dans la grille (la phrase de victoire les nomme). */
+        val sold: Int,
     ) : Overlay
 
     data class Lost(
-        val reason: LossReason,
+        val mistake: Mistake,
     ) : Overlay
 }
 
-/** Un minibus touché alors qu'il est bloqué : l'écran montre par quoi. */
-data class BlockedTap(
-    val busId: Int,
-    val by: Blocker,
+/** Ce que montre la main du tutoriel. */
+sealed interface Pointer {
+    data class Cell(
+        val index: Int,
+    ) : Pointer
+
+    data class Key(
+        val digit: Int,
+    ) : Pointer
+
+    data object Draft : Pointer
+}
+
+/** Un panier offert touché : l'écran le fait trembler et dit pourquoi. */
+data class LockedTap(
+    val cell: Int,
     /** Change à chaque toucher, pour rejouer l'effet. */
     val stamp: Int,
 )
@@ -54,23 +68,41 @@ data class BlockedTap(
 data class GameUiState(
     val mode: GameMode,
     val game: GameState,
+    /** Panier sélectionné, où va le prochain chiffre. */
+    val selected: Int? = null,
+    /** Mode brouillon : les chiffres tapés sont notés comme candidats. */
+    val draft: Boolean = false,
     val canUndo: Boolean = false,
-    /** La position ne peut plus être gagnée : le bouton Annuler se signale. */
-    val deadEnd: Boolean = false,
+    val canRestart: Boolean = false,
+    /** État de chaque étal (dans l'ordre de `level.runs`). */
+    val runs: List<RunState> = emptyList(),
+    /** Paniers dont le chiffre est répété dans un étal. */
+    val duplicates: Set<Int> = emptySet(),
     val hint: Hint? = null,
-    val blocked: BlockedTap? = null,
+    val locked: LockedTap? = null,
     val lesson: Lesson? = null,
-    /** Minibus montré par la main du tutoriel. */
-    val pointAt: Int? = null,
+    val pointAt: Pointer? = null,
     val overlay: Overlay = Overlay.None,
     /** Prochaine nouveauté de la route, annoncée sous le plateau. */
     val upcoming: Feature? = null,
-)
+    /** Graine de la grille générée (marché du jour, au-delà de la route), affichée pour la rejouer ; sinon `null`. */
+    val seed: Long? = null,
+) {
+    val sold: Int get() = runs.count { it == RunState.SOLD }
+}
 
 sealed interface GameEvent {
-    data class BusTapped(
-        val busId: Int,
+    data class CellTapped(
+        val cell: Int,
     ) : GameEvent
+
+    data class DigitTapped(
+        val digit: Int,
+    ) : GameEvent
+
+    data object EraseClicked : GameEvent
+
+    data object DraftToggled : GameEvent
 
     data object UndoClicked : GameEvent
 
@@ -92,14 +124,17 @@ sealed interface GameEvent {
 
 /** Sons et vibrations du plateau (fournis par l'appli, muets en test). */
 interface BoardFeedback {
-    fun exit()
+    /** Un chiffre posé : une note par chiffre. */
+    fun place(digit: Int)
 
-    /** Un voyageur s'assoit ; [step] monte à chaque voyageur du même minibus. */
-    fun hop(step: Int)
+    fun erase()
 
-    fun depart()
+    fun note()
 
-    fun blocked()
+    /** Un étal vendu arrive au compteur. */
+    fun sold()
+
+    fun locked()
 
     fun undo()
 
@@ -110,13 +145,15 @@ interface BoardFeedback {
     fun lose()
 
     object Silent : BoardFeedback {
-        override fun exit() = Unit
+        override fun place(digit: Int) = Unit
 
-        override fun hop(step: Int) = Unit
+        override fun erase() = Unit
 
-        override fun depart() = Unit
+        override fun note() = Unit
 
-        override fun blocked() = Unit
+        override fun sold() = Unit
+
+        override fun locked() = Unit
 
         override fun undo() = Unit
 

@@ -1,8 +1,6 @@
 package dev.kevin.kevetal
 
-import dev.kevin.kevetal.domain.model.Bus
-import dev.kevin.kevetal.domain.model.Dest
-import dev.kevin.kevetal.domain.model.Dir
+import dev.kevin.kevetal.domain.campaign.LevelCodec
 import dev.kevin.kevetal.domain.model.GameState
 import dev.kevin.kevetal.domain.model.Level
 import dev.kevin.kevetal.domain.model.MoveResult
@@ -30,35 +28,29 @@ class FakeProgressRepository(
     }
 }
 
-fun bus(
-    id: Int,
+/** 2 x 2 paniers, tous vides : ligne 1 = 1 + 3 (4), ligne 2 = 2 + 4 (6), colonnes 3 et 7. */
+val SQUARE: Level = LevelCodec.decode("###/#13/#24")
+
+/**
+ * Trois étals qui se croisent, sans panier offert :
+ * ```
+ * # # # #
+ * # # 1 2
+ * # 1 2 4
+ * # 3 4 #
+ * ```
+ */
+val CROSS: Level = LevelCodec.decode("####/##12/#124/#34#")
+
+fun cell(
+    level: Level,
     x: Int,
     y: Int,
-    dir: Dir,
-    dest: Dest,
-    len: Int = 2,
-) = Bus(id, x, y, len, dir, dest)
+): Int = level.index(x, y)
 
-fun travelers(vararg groups: Pair<Dest, Int>): List<Dest> = groups.flatMap { (d, n) -> List(n) { d } }
+/** Pose une suite de chiffres (case, chiffre), en échouant si un coup n'est pas accepté. */
+fun GameState.put(vararg moves: Pair<Int, Int>): GameState =
+    moves.fold(this) { s, (c, d) -> (Rules.place(s, c, d) as MoveResult.Moved).state }
 
-/** Deux minibus : le 0 (Plage) est barré par le 1 (Marché). */
-val BLOCKED_PAIR =
-    Level(
-        4,
-        4,
-        listOf(bus(0, 0, 2, Dir.E, Dest.PLAGE), bus(1, 3, 1, Dir.N, Dest.MARCHE)),
-        travelers(Dest.MARCHE to 4, Dest.PLAGE to 4),
-        slots = 2,
-    )
-
-/** Trois minibus libres, deux places à quai : il faut suivre la file. */
-val THREE_FREE =
-    Level(
-        4,
-        4,
-        listOf(bus(0, 0, 0, Dir.W, Dest.PLAGE), bus(1, 1, 2, Dir.E, Dest.VILLAGE), bus(2, 3, 0, Dir.N, Dest.MARCHE)),
-        travelers(Dest.MARCHE to 4, Dest.VILLAGE to 4, Dest.PLAGE to 4),
-        slots = 2,
-    )
-
-fun GameState.play(vararg ids: Int): GameState = ids.fold(this) { s, id -> (Rules.tap(s, id) as MoveResult.Moved).state }
+/** Remplit toute la grille avec sa solution. */
+fun GameState.solve(): GameState = level.whites.filter { values[it] == 0 }.fold(this) { s, c -> s.put(c to level.solution[c]) }

@@ -1,79 +1,99 @@
 package dev.kevin.kevetal.domain.model
 
-/** Un minibus à quai et le nombre de voyageurs déjà montés. */
-data class Docked(
-    val busId: Int,
-    val boarded: Int,
-)
-
 enum class Status { PLAYING, WON, LOST }
 
-/** Pourquoi la partie est perdue. */
-enum class LossReason { QUAY_FULL, STUCK }
+/** Règle enfreinte quand tous les paniers sont remplis mais que la grille est fausse. */
+enum class MistakeKind {
+    /** Deux fois le même chiffre dans un étal. */
+    DUPLICATE,
+
+    /** Un étal n'atteint pas (ou dépasse) son total. */
+    SUM,
+}
+
+data class Mistake(
+    val kind: MistakeKind,
+    val run: Int,
+)
+
+/** Où en est un étal. */
+enum class RunState {
+    /** Des paniers vides, rien d'impossible pour l'instant. */
+    OPEN,
+
+    /** Deux paniers portent le même chiffre. */
+    DUPLICATE,
+
+    /** Le total est déjà dépassé, ou ne peut plus être atteint avec les paniers restants. */
+    OVER,
+
+    /** Plein, mais le total n'y est pas. */
+    WRONG,
+
+    /** Plein et juste : l'étal est vendu. */
+    SOLD,
+}
 
 /**
- * État d'une partie : les minibus encore dans la cour ([yard], un bit par minibus), le quai
- * (une entrée par place, `null` si libre) et le nombre de voyageurs déjà partis ([served]).
+ * État d'une partie : le chiffre de chaque case ([values], 0 si vide), le brouillon des candidats
+ * ([notes], un bit par chiffre de 1 à 9), et l'issue.
  */
 data class GameState(
     val level: Level,
-    val yard: Long,
-    val quay: List<Docked?>,
-    val served: Int,
+    val values: List<Int>,
+    val notes: List<Int>,
     val status: Status,
-    val loss: LossReason? = null,
+    val mistake: Mistake? = null,
 ) {
-    fun inYard(busId: Int): Boolean = yard and (1L shl busId) != 0L
+    /** Paniers encore vides. */
+    val empty: Int get() = level.whites.count { values[it] == 0 }
 
-    val remaining: Int get() = level.queue.size - served
+    fun isGiven(cell: Int): Boolean = cell in level.givens
 
-    val freeSlots: Int get() = quay.count { it == null }
+    fun hasNote(
+        cell: Int,
+        digit: Int,
+    ): Boolean = notes[cell] and (1 shl digit) != 0
 }
 
-/** Ce qui bloque un minibus. */
-sealed interface Blocker {
-    data class ByBus(
-        val busId: Int,
-    ) : Blocker
-
-    data class ByStall(
-        val cell: Cell,
-    ) : Blocker
-}
-
-/** Ce qui s'est passé pendant un coup, dans l'ordre (l'écran l'anime tel quel). */
+/** Ce qui s'est passé pendant un coup (l'écran l'anime tel quel). */
 sealed interface MoveEvent {
-    data class Exited(
-        val busId: Int,
-        val slot: Int,
+    data class Placed(
+        val cell: Int,
+        val digit: Int,
+        /** Chiffre remplacé, ou 0. */
+        val previous: Int,
     ) : MoveEvent
 
-    data class Boarded(
-        val traveler: Int,
-        val busId: Int,
-        val seat: Int,
+    data class Erased(
+        val cell: Int,
+        val digit: Int,
     ) : MoveEvent
 
-    data class Departed(
-        val busId: Int,
-        val slot: Int,
+    data class Noted(
+        val cell: Int,
+        val digit: Int,
+        val on: Boolean,
+    ) : MoveEvent
+
+    /** Un étal vient d'être rempli juste. */
+    data class Sold(
+        val run: Int,
     ) : MoveEvent
 }
 
-/** Résultat d'un toucher sur un minibus. */
+/** Résultat d'un geste du joueur. */
 sealed interface MoveResult {
-    /** Le minibus est sorti : nouvel état et événements. */
     data class Moved(
         val state: GameState,
         val events: List<MoveEvent>,
     ) : MoveResult
 
-    /** Le minibus ne peut pas sortir : on dit pourquoi. */
-    data class Blocked(
-        val busId: Int,
-        val by: Blocker,
+    /** Le panier est déjà rempli d'avance : il ne bouge pas. */
+    data class Locked(
+        val cell: Int,
     ) : MoveResult
 
-    /** Toucher sans objet (partie finie, minibus déjà sorti). */
+    /** Geste sans objet (case bois, partie finie, rien à effacer). */
     data object Ignored : MoveResult
 }

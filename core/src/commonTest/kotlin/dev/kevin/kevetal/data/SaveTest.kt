@@ -23,8 +23,8 @@ class SaveTest {
         Progress(
             level = 4,
             stars = listOf(3, 2, 1),
-            run = SavedRun(listOf(2, 0), undos = 1, hints = 2),
-            daily = DailyProgress(runDay = 20_800, run = SavedRun(listOf(5)), lastWin = 20_799, streak = 4, bestStreak = 9),
+            run = SavedRun(listOf(0, 0, 3, 1), listOf(0, 6, 0, 0), hints = 2, mistakes = 1),
+            daily = DailyProgress(runDay = 20_800, run = SavedRun(listOf(5, 0)), lastWin = 20_799, streak = 4, bestStreak = 9),
             settings = GameSettings(music = 0.0, sfx = 0.5, haptics = false),
             writes = 12,
         )
@@ -51,13 +51,13 @@ class SaveTest {
         val p =
             ProgressFormat.sanitize(
                 parse(
-                    """{"level":"x","stars":[3,9,"a"],"run":{"moves":[1,"z",99,2.5],"undos":-4},"daily":7,""" +
+                    """{"level":"x","stars":[3,9,"a"],"run":{"values":"0102","notes":[1,"z",-3,99999],"hints":-4},"daily":7,""" +
                         """"settings":{"music":3,"sfx":"fort","haptics":"oui"},"writes":-1}""",
                 ),
             )
         assertEquals(1, p.level)
         assertEquals(emptyList(), p.stars)
-        assertEquals(SavedRun(listOf(1), 0, 0), p.run)
+        assertEquals(SavedRun(listOf(0, 1, 0, 2), listOf(1, 0, 0, 1022), 0, 0), p.run)
         assertEquals(DailyProgress(), p.daily)
         assertEquals(GameSettings(music = 1.0), p.settings)
         assertEquals(0, p.writes)
@@ -75,8 +75,12 @@ class SaveTest {
 
     @Test
     fun `une partie en cours vide ou trop longue est ignoree`() {
-        assertNull(ProgressFormat.sanitize(parse("""{"run":{"moves":[]}}""")).run)
-        assertNull(ProgressFormat.sanitize(parse("""{"run":{"moves":[${List(80) { 1 }.joinToString(",")}]}}""")).run)
+        assertNull(ProgressFormat.sanitize(parse("""{"run":{"values":""}}""")).run)
+        assertNull(ProgressFormat.sanitize(parse("""{"run":{"values":"${"1".repeat(120)}"}}""")).run)
+        assertNull(ProgressFormat.sanitize(parse("""{"run":{"values":"12x"}}""")).run)
+        assertNull(ProgressFormat.sanitize(parse("""{"run":{"values":12}}""")).run)
+        val noNotes = ProgressFormat.sanitize(parse("""{"run":{"values":"12","notes":[3]}}""")).run
+        assertEquals(SavedRun(listOf(1, 2)), noNotes)
         assertNull(ProgressFormat.sanitize(parse("""{"run":[1,2]}""")).run)
     }
 

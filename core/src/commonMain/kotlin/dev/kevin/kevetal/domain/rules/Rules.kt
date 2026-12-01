@@ -1,167 +1,151 @@
 package dev.kevin.kevetal.domain.rules
 
-import dev.kevin.kevetal.domain.model.Blocker
-import dev.kevin.kevetal.domain.model.Bus
-import dev.kevin.kevetal.domain.model.Cell
-import dev.kevin.kevetal.domain.model.Dest
-import dev.kevin.kevetal.domain.model.Docked
 import dev.kevin.kevetal.domain.model.GameState
 import dev.kevin.kevetal.domain.model.Level
-import dev.kevin.kevetal.domain.model.LossReason
+import dev.kevin.kevetal.domain.model.Mistake
+import dev.kevin.kevetal.domain.model.MistakeKind
 import dev.kevin.kevetal.domain.model.MoveEvent
 import dev.kevin.kevetal.domain.model.MoveResult
+import dev.kevin.kevetal.domain.model.Run
+import dev.kevin.kevetal.domain.model.RunState
 import dev.kevin.kevetal.domain.model.Status
+import dev.kevin.kevetal.domain.solver.Digits
 
 /**
- * Règles de la gare.
- *  - Un minibus sort s'il a la voie libre devant lui jusqu'au bord de la cour ; il se range à quai.
- *  - Le voyageur en tête de file monte dans un minibus à quai de sa destination (le plus rempli d'abord).
- *  - Un minibus plein s'en va et libère sa place.
- *  - Gagné quand la file est vide ; perdu quand le quai est plein et que personne ne peut monter.
+ * Règles du marché.
+ *  - Chaque panier reçoit un chiffre de 1 à 9 (autant de fruits).
+ *  - Un étal atteint exactement le total de son panneau, sans jamais répéter un chiffre.
+ *  - Gagné quand tous les paniers sont remplis et tous les étals justes ; si la grille est pleine
+ *    mais fausse, la partie s'arrête sur la règle enfreinte (un toucher pour annuler).
  */
 object Rules {
-    const val MAX_BUSES = 60
-
     fun initial(level: Level): GameState {
-        require(level.buses.size <= MAX_BUSES) { "Trop de minibus" }
-        val yard = if (level.buses.isEmpty()) 0L else (1L shl level.buses.size) - 1
-        val start = GameState(level, yard, List(level.slots) { null }, 0, Status.PLAYING)
-        return if (level.queue.isEmpty()) start.copy(status = Status.WON) else start
+        val values = List(level.size) { if (it in level.givens) level.solution[it] else 0 }
+        return evaluate(GameState(level, values, List(level.size) { 0 }, Status.PLAYING))
     }
 
-    /** Ce qui bloque le minibus [busId], ou `null` s'il a la voie libre. */
-    fun blocker(
+    /** Le joueur pose [digit] dans le panier [cell]. */
+    fun place(
         state: GameState,
-        busId: Int,
-    ): Blocker? {
-        val level = state.level
-        val bus = level.buses[busId]
-        val front = bus.front()
-        var x = front.x + bus.dir.dx
-        var y = front.y + bus.dir.dy
-        while (x in 0 until level.width && y in 0 until level.height) {
-            val cell = Cell(x, y)
-            if (cell in level.blocks) return Blocker.ByStall(cell)
-            val other = busAt(state, cell)
-            if (other != null) return Blocker.ByBus(other)
-            x += bus.dir.dx
-            y += bus.dir.dy
-        }
-        return null
-    }
-
-    fun canExit(
-        state: GameState,
-        busId: Int,
-    ): Boolean = state.inYard(busId) && blocker(state, busId) == null
-
-    /** Minibus de la cour qui peuvent sortir maintenant. */
-    fun exitable(state: GameState): List<Int> =
-        state.level.buses.indices
-            .filter { canExit(state, it) }
-
-    fun busAt(
-        state: GameState,
-        cell: Cell,
-    ): Int? =
-        state.level.buses
-            .firstOrNull { state.inYard(it.id) && covers(it, cell) }
-            ?.id
-
-    private fun covers(
-        bus: Bus,
-        cell: Cell,
-    ): Boolean =
-        if (bus.dir.horizontal) {
-            cell.y == bus.y && cell.x >= bus.x && cell.x < bus.x + bus.len
-        } else {
-            cell.x == bus.x && cell.y >= bus.y && cell.y < bus.y + bus.len
-        }
-
-    /** Le joueur touche le minibus [busId]. */
-    fun tap(
-        state: GameState,
-        busId: Int,
+        cell: Int,
+        digit: Int,
     ): MoveResult {
-        if (state.status != Status.PLAYING || busId !in state.level.buses.indices || !state.inYard(busId)) return MoveResult.Ignored
-        blocker(state, busId)?.let { return MoveResult.Blocked(busId, it) }
-        val slot = state.quay.indexOfFirst { it == null }
-        if (slot < 0) return MoveResult.Ignored
+        val level = state.level
+        if (state.status != Status.PLAYING || !level.isWhite(cell) || digit !in 1..9) return MoveResult.Ignored
+        if (state.isGiven(cell)) return MoveResult.Locked(cell)
+        val previous = state.values[cell]
+        if (previous == digit) return MoveResult.Ignored
+        val values = state.values.toMutableList()
+        values[cell] = digit
+        // Le chiffre posé disparaît du brouillon des paniers voisins : il n'y est plus possible.
+        val notes = state.notes.toMutableList()
+        notes[cell] = 0
+        level.runsOf(cell).forEach { run -> run.cells.forEach { notes[it] = notes[it] and Digits.bit(digit).inv() } }
+        val next = GameState(level, values, notes, Status.PLAYING)
         val events = ArrayList<MoveEvent>()
-        val quay = state.quay.toMutableList()
-        quay[slot] = Docked(busId, 0)
-        events += MoveEvent.Exited(busId, slot)
-        val yard = state.yard and (1L shl busId).inv()
-        val served = board(state.level, quay, state.served, events)
-        val next = GameState(state.level, yard, quay, served, Status.PLAYING)
-        return MoveResult.Moved(conclude(next), events)
+        events += MoveEvent.Placed(cell, digit, previous)
+        level.runsOf(cell).forEach { run ->
+            if (runState(next, run) == RunState.SOLD && runState(state, run) != RunState.SOLD) events += MoveEvent.Sold(run.id)
+        }
+        return MoveResult.Moved(evaluate(next), events)
     }
 
-    /** Fait monter les voyageurs tant que la tête de file trouve son minibus ; renvoie le nouveau compte. */
-    private fun board(
-        level: Level,
-        quay: MutableList<Docked?>,
-        from: Int,
-        events: MutableList<MoveEvent>,
-    ): Int {
-        var served = from
-        while (served < level.queue.size) {
-            val slot = boardingSlot(level, quay, level.queue[served])
-            if (slot < 0) break
-            val docked = quay[slot] ?: break
-            val bus = level.buses[docked.busId]
-            events += MoveEvent.Boarded(served, bus.id, docked.boarded)
-            served++
-            if (docked.boarded + 1 == bus.seats) {
-                quay[slot] = null
-                events += MoveEvent.Departed(bus.id, slot)
+    /** Vide le panier [cell] ; s'il est déjà vide, efface son brouillon. */
+    fun erase(
+        state: GameState,
+        cell: Int,
+    ): MoveResult {
+        if (state.status != Status.PLAYING || !state.level.isWhite(cell)) return MoveResult.Ignored
+        if (state.isGiven(cell)) return MoveResult.Locked(cell)
+        val digit = state.values[cell]
+        if (digit == 0 && state.notes[cell] == 0) return MoveResult.Ignored
+        val next =
+            if (digit != 0) {
+                state.copy(values = state.values.toMutableList().also { it[cell] = 0 })
             } else {
-                quay[slot] = docked.copy(boarded = docked.boarded + 1)
+                state.copy(notes = state.notes.toMutableList().also { it[cell] = 0 })
             }
-        }
-        return served
+        return MoveResult.Moved(evaluate(next), listOf(MoveEvent.Erased(cell, digit)))
     }
 
-    /** Place du minibus à quai où monte un voyageur pour [dest] : le plus rempli, puis la place la plus à gauche. */
-    fun boardingSlot(
-        level: Level,
-        quay: List<Docked?>,
-        dest: Dest,
-    ): Int {
-        var best = -1
-        var bestBoarded = -1
-        quay.forEachIndexed { i, d ->
-            if (d != null && level.buses[d.busId].dest == dest && d.boarded > bestBoarded) {
-                best = i
-                bestBoarded = d.boarded
-            }
-        }
-        return best
+    /** Ajoute ou retire [digit] du brouillon d'un panier vide. */
+    fun toggleNote(
+        state: GameState,
+        cell: Int,
+        digit: Int,
+    ): MoveResult {
+        if (state.status != Status.PLAYING || !state.level.isWhite(cell) || digit !in 1..9) return MoveResult.Ignored
+        if (state.isGiven(cell)) return MoveResult.Locked(cell)
+        if (state.values[cell] != 0) return MoveResult.Ignored
+        val on = !state.hasNote(cell, digit)
+        val notes = state.notes.toMutableList()
+        notes[cell] = notes[cell] xor Digits.bit(digit)
+        return MoveResult.Moved(state.copy(notes = notes), listOf(MoveEvent.Noted(cell, digit, on)))
     }
 
-    private fun conclude(state: GameState): GameState =
-        when {
-            state.served == state.level.queue.size -> state.copy(status = Status.WON)
-            state.freeSlots == 0 -> state.copy(status = Status.LOST, loss = LossReason.QUAY_FULL)
-            exitable(state).isEmpty() -> state.copy(status = Status.LOST, loss = LossReason.STUCK)
-            else -> state
-        }
-
-    /** Un niveau est cohérent si chaque destination a autant de voyageurs que de places. */
-    fun validate(level: Level): String? {
-        val seats = level.buses.groupBy { it.dest }.mapValues { (_, b) -> b.sumOf { it.seats } }
-        val travelers = level.queue.groupingBy { it }.eachCount()
-        val occupied = HashSet<Cell>()
-        for (bus in level.buses) {
-            for (c in bus.cells()) {
-                if (c.x !in 0 until level.width || c.y !in 0 until level.height) return "Minibus ${bus.id} hors de la cour"
-                if (c in level.blocks || !occupied.add(c)) return "Case ${c.x},${c.y} occupée deux fois"
+    /** État d'un étal d'après les chiffres posés. */
+    fun runState(
+        state: GameState,
+        run: Run,
+    ): RunState {
+        var used = 0
+        var placed = 0
+        var empty = 0
+        for (cell in run.cells) {
+            val v = state.values[cell]
+            if (v == 0) {
+                empty++
+            } else {
+                if (used and Digits.bit(v) != 0) return RunState.DUPLICATE
+                used = used or Digits.bit(v)
+                placed += v
             }
         }
         return when {
-            level.buses.withIndex().any { (i, b) -> b.id != i } -> "Identifiants de minibus désordonnés"
-            seats != travelers -> "Places et voyageurs ne correspondent pas"
-            level.slots < 1 -> "Aucune place à quai"
+            empty == 0 -> if (placed == run.sum) RunState.SOLD else RunState.WRONG
+            !Digits.reachable(run.sum - placed, empty, used) -> RunState.OVER
+            else -> RunState.OPEN
+        }
+    }
+
+    /** Paniers où un chiffre est répété dans un même étal (montrés tout de suite au joueur). */
+    fun duplicates(state: GameState): Set<Int> {
+        val cells = HashSet<Int>()
+        for (run in state.level.runs) {
+            val byDigit = run.cells.filter { state.values[it] != 0 }.groupBy { state.values[it] }
+            byDigit.values.filter { it.size > 1 }.forEach { cells += it }
+        }
+        return cells
+    }
+
+    /** Fixe l'issue : en cours tant qu'un panier est vide, puis gagné ou arrêté sur la première règle enfreinte. */
+    fun evaluate(state: GameState): GameState {
+        if (state.empty > 0) return state.copy(status = Status.PLAYING, mistake = null)
+        val broken = state.level.runs.firstOrNull { runState(state, it) != RunState.SOLD }
+        return if (broken == null) {
+            state.copy(status = Status.WON, mistake = null)
+        } else {
+            val kind = if (runState(state, broken) == RunState.DUPLICATE) MistakeKind.DUPLICATE else MistakeKind.SUM
+            state.copy(status = Status.LOST, mistake = Mistake(kind, broken.id))
+        }
+    }
+
+    /** Une grille est valide si elle est bordée de bois et que chaque panier est dans deux étals de 2 à 9 cases. */
+    fun validate(level: Level): String? {
+        val border = (0 until level.width).map { level.index(it, 0) } + (0 until level.height).map { level.index(0, it) }
+        return when {
+            level.solution.size != level.size -> "Taille incohérente"
+            level.solution.any { it !in 0..9 } -> "Chiffre hors de 1 à 9"
+            border.any { level.isWhite(it) } -> "Bord sans panneau"
+            level.whites.isEmpty() -> "Aucun panier"
+            level.whites.any { level.acrossOf[it] < 0 || level.downOf[it] < 0 } -> "Panier hors d'un étal"
+            level.givens.any { !level.isWhite(it) } -> "Panier offert sur du bois"
+            level.runs.any { run ->
+                run.cells
+                    .map { level.solution[it] }
+                    .toSet()
+                    .size != run.length
+            } -> "Chiffre répété"
             else -> null
         }
     }
