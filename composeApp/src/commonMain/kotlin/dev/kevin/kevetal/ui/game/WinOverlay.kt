@@ -51,7 +51,7 @@ import dev.kevin.kevetal.resources.win_praise_3
 import dev.kevin.kevetal.resources.win_unlock
 import dev.kevin.kevetal.ui.components.AppButton
 import dev.kevin.kevetal.ui.components.ButtonStyle
-import dev.kevin.kevetal.ui.components.GareIcons
+import dev.kevin.kevetal.ui.components.EtalIcons
 import dev.kevin.kevetal.ui.components.LocalAnimated
 import dev.kevin.kevetal.ui.components.MAX_STARS
 import dev.kevin.kevetal.ui.components.Mascot
@@ -63,15 +63,15 @@ import dev.kevin.kevetal.ui.text.label
 import dev.kevin.kevetal.ui.text.stageName
 import dev.kevin.kevetal.ui.text.victoryTitle
 import dev.kevin.kevetal.ui.theme.Dimens
-import dev.kevin.kevetal.ui.theme.GareColors
-import dev.kevin.kevetal.ui.theme.GareTheme
+import dev.kevin.kevetal.ui.theme.EtalColors
+import dev.kevin.kevetal.ui.theme.EtalTheme
 import dev.kevin.kevetal.ui.theme.Spacing
 import kotlinx.coroutines.delay
 import org.jetbrains.compose.resources.pluralStringResource
 import org.jetbrains.compose.resources.stringResource
 
 /**
- * Victoire. Le bouton « niveau suivant » est là tout de suite, sous le pouce : la fête (titre, Zémi,
+ * Victoire. Le bouton « niveau suivant » est là tout de suite, sous le pouce : la fête (titre, Tantie Afi dans une pose qui change,
  * étoiles qui tombent une à une, confettis) se joue autour sans jamais faire attendre.
  */
 @Composable
@@ -111,13 +111,13 @@ fun WinOverlay(
             ) {
                 OutlinedText(
                     stringResource(victoryTitle(overlay.title)),
-                    GareTheme.type.display,
-                    GareColors.Ink,
+                    EtalTheme.type.display,
+                    EtalColors.Ink,
                     Modifier.semantics { heading() },
-                    fill = Brush.verticalGradient(listOf(GareColors.White, GareColors.Sun)),
+                    fill = Brush.verticalGradient(listOf(EtalColors.White, EtalColors.Gold)),
                     outlineWidth = Dimens.titleOutline,
                 )
-                Mascot(Mood.CHEER, Modifier.size(min(Dimens.mascot, screen * MASCOT_SHARE)))
+                Mascot(WIN_MOODS[overlay.title % WIN_MOODS.size], Modifier.size(min(Dimens.mascot, screen * MASCOT_SHARE)))
                 Stars(overlay.stars, shown)
                 Panel(Modifier.widthIn(max = Dimens.menuMaxWidth).fillMaxWidth()) { Rewards(overlay) }
             }
@@ -167,9 +167,9 @@ private fun Stars(
                 }
             }
             Icon(
-                GareIcons.Star,
+                EtalIcons.Star,
                 contentDescription = null,
-                tint = if (lit) GareColors.Sun else GareColors.White.copy(alpha = EMPTY_STAR),
+                tint = if (lit) EtalColors.Gold else EtalColors.White.copy(alpha = EMPTY_STAR),
                 modifier =
                     Modifier.size(starSize(i)).graphicsLayer {
                         scaleX = scale.value
@@ -186,14 +186,16 @@ private fun starSize(index: Int): Dp = if (index == 1) Dimens.starBig else Dimen
 @Composable
 private fun Rewards(overlay: Overlay.Won) {
     Text(
-        stringResource(
+        pluralStringResource(
             when (overlay.stars) {
-                MAX_STARS -> Res.string.win_praise_3
-                2 -> Res.string.win_praise_2
-                else -> Res.string.win_praise_1
+                MAX_STARS -> Res.plurals.win_praise_3
+                2 -> Res.plurals.win_praise_2
+                else -> Res.plurals.win_praise_1
             },
+            overlay.sold,
+            overlay.sold,
         ),
-        style = GareTheme.type.bodyStrong,
+        style = EtalTheme.type.bodyStrong,
         textAlign = TextAlign.Center,
         modifier = Modifier.fillMaxWidth(),
     )
@@ -201,7 +203,7 @@ private fun Rewards(overlay: Overlay.Won) {
         overlay.chest >= 0 ->
             Text(
                 stringResource(Res.string.win_chest_open, stringResource(stageName(overlay.chest))),
-                style = GareTheme.type.body,
+                style = EtalTheme.type.body,
                 textAlign = TextAlign.Center,
                 modifier = Modifier.fillMaxWidth().testTag("coffre"),
             )
@@ -209,7 +211,7 @@ private fun Rewards(overlay: Overlay.Won) {
             ProgressPill((Campaign.STAGE - overlay.toChest) / Campaign.STAGE.toFloat(), Modifier.fillMaxWidth())
             Text(
                 pluralStringResource(Res.plurals.chest_in, overlay.toChest, overlay.toChest),
-                style = GareTheme.type.label,
+                style = EtalTheme.type.label,
                 textAlign = TextAlign.Center,
                 modifier = Modifier.fillMaxWidth(),
             )
@@ -218,7 +220,7 @@ private fun Rewards(overlay: Overlay.Won) {
     overlay.unlocks?.let {
         Text(
             stringResource(Res.string.win_unlock, stringResource(it.label)),
-            style = GareTheme.type.body,
+            style = EtalTheme.type.body,
             textAlign = TextAlign.Center,
             modifier = Modifier.fillMaxWidth(),
         )
@@ -226,15 +228,18 @@ private fun Rewards(overlay: Overlay.Won) {
     if (overlay.streak > 0) {
         Text(
             pluralStringResource(Res.plurals.streak, overlay.streak, overlay.streak),
-            style = GareTheme.type.body,
+            style = EtalTheme.type.body,
             textAlign = TextAlign.Center,
             modifier = Modifier.fillMaxWidth(),
         )
     }
 }
 
+/** Les poses de Tantie Afi à la victoire : elles tournent avec le titre. */
+private val WIN_MOODS = listOf(Mood.CHEER, Mood.HAPPY, Mood.WINK)
+
 private const val STAGGER_MS = 300L
-private const val BUTTON_AT = 0.72f
+private const val BUTTON_AT = 0.73f
 private const val MASCOT_SHARE = 0.2f
 private const val POP_FROM = 0.2f
 private const val EMPTY_STAR = 0.35f

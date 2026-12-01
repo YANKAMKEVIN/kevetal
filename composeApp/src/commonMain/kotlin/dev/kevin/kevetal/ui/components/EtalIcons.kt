@@ -6,10 +6,10 @@ import androidx.compose.ui.graphics.StrokeJoin
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.graphics.vector.addPathNodes
 import androidx.compose.ui.unit.dp
-import dev.kevin.kevetal.ui.theme.GareColors
+import dev.kevin.kevetal.ui.theme.EtalColors
 
 /** Icônes du jeu, en traits arrondis (dessinées en code : aucune dépendance d'icônes). */
-object GareIcons {
+object EtalIcons {
     val Back: ImageVector by lazy { stroke("retour", "M15 18l-6-6 6-6") }
     val Pause: ImageVector by lazy { stroke("pause", "M9 6v12", "M15 6v12") }
     val Undo: ImageVector by lazy { stroke("annuler", "M9 14L4 9l5-5", "M4 9h10a6 6 0 010 12h-3") }
@@ -33,6 +33,12 @@ object GareIcons {
         stroke("cadenas", "M7 11h10a2 2 0 012 2v6a2 2 0 01-2 2H7a2 2 0 01-2-2v-6a2 2 0 012-2z", "M8 11V7a4 4 0 018 0v4")
     }
     val Check: ImageVector by lazy { stroke("fait", "M5 12.500l4.500 4.500L19 7.500") }
+
+    /** Crayon du brouillon. */
+    val Draft: ImageVector by lazy { stroke("brouillon", "M4 20l4-1L19 8l-3-3L5 16z", "M14 7l3 3", "M13 20h7") }
+
+    /** Gomme : effacer un panier. */
+    val Erase: ImageVector by lazy { stroke("effacer", "M9 5h11v14H9l-6-7z", "M12 9l5 6", "M17 9l-5 6") }
 
     val Star: ImageVector by lazy {
         fill("etoile", "M12 2.500l2.900 6.100 6.600.800-4.900 4.600 1.300 6.600L12 17.300l-5.900 3.300 1.300-6.600-4.900-4.600 6.600-.800z")
@@ -58,7 +64,7 @@ object GareIcons {
         paths.forEach {
             b.addPath(
                 pathData = addPathNodes(it),
-                stroke = SolidColor(GareColors.Ink),
+                stroke = SolidColor(EtalColors.Ink),
                 strokeLineWidth = 2.4f,
                 strokeLineCap = StrokeCap.Round,
                 strokeLineJoin = StrokeJoin.Round,
@@ -73,6 +79,6 @@ object GareIcons {
     ): ImageVector =
         ImageVector
             .Builder(name, 24.dp, 24.dp, 24f, 24f)
-            .addPath(pathData = addPathNodes(path), fill = SolidColor(GareColors.White))
+            .addPath(pathData = addPathNodes(path), fill = SolidColor(EtalColors.White))
             .build()
 }

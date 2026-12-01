@@ -30,7 +30,7 @@ object Dimens {
     val cardRadius = 20.dp
     val dialogRadius = 28.dp
     val topBar = 56.dp
-    val toolBar = 80.dp
+    val toolBar = 76.dp
     val star = 22.dp
     val starBig = 54.dp
     val mascot = 150.dp
@@ -44,4 +44,10 @@ object Dimens {
     val titleOutline = 6.dp
     val logoOutline = 8.dp
     val chip = 36.dp
+
+    /** Touches du pavé : 52 dp de haut, au moins 56 de large sur un téléphone de 360 dp. */
+    val keyHeight = 52.dp
+    val keyRadius = 14.dp
+    val keyGap = 6.dp
+    val fruitBadge = 14.dp
 }

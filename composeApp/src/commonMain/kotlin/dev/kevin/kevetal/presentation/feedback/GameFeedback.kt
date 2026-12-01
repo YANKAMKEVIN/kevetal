@@ -7,11 +7,12 @@ import dev.kevin.kit.ui.SoundPlayer
 
 /** Noms des sons de la banque (synthétisés par `outils/sons.py`). */
 object Sounds {
-    const val HOP_STEPS = 6
+    const val DIGITS = 9
     const val MUSIC = "musique"
-    const val EXIT = "sortie"
-    const val DEPART = "depart"
-    const val BLOCKED = "bloque"
+    const val ERASE = "efface"
+    const val NOTE = "note"
+    const val SOLD = "vendu"
+    const val LOCKED = "bloque"
     const val UNDO = "annuler"
     const val HINT = "indice"
     const val UI = "interface"
@@ -19,13 +20,14 @@ object Sounds {
     const val DEFEAT = "echec"
     const val CHEST = "coffre"
 
-    fun hop(step: Int) = "monte_$step"
+    /** Un chiffre posé : une note par chiffre, plus haute pour un plus gros chiffre. */
+    fun place(digit: Int) = "pose_$digit"
 
     fun star(i: Int) = "etoile_$i"
 
     val ALL: List<String> =
-        (0 until HOP_STEPS).map(::hop) +
-            listOf(MUSIC, EXIT, DEPART, BLOCKED, UNDO, HINT, UI, VICTORY, DEFEAT, CHEST) +
+        (1..DIGITS).map(::place) +
+            listOf(MUSIC, ERASE, NOTE, SOLD, LOCKED, UNDO, HINT, UI, VICTORY, DEFEAT, CHEST) +
             (0..2).map(::star)
 }
 
@@ -38,25 +40,30 @@ class GameFeedback(
     private val sfx: Float get() = settings().sfx.toFloat()
     private val hapticsOn: Boolean get() = settings().haptics
 
-    override fun exit() {
-        sounds.play(Sounds.EXIT, sfx)
+    override fun place(digit: Int) {
+        sounds.play(Sounds.place(digit.coerceIn(1, Sounds.DIGITS)), sfx)
         if (hapticsOn) haptics.click()
     }
 
-    /** Chaque voyageur qui s'assoit joue une note plus haute que le précédent. */
-    override fun hop(step: Int) {
-        sounds.play(Sounds.hop(step.coerceIn(0, Sounds.HOP_STEPS - 1)), sfx)
+    override fun erase() {
+        sounds.play(Sounds.ERASE, sfx)
         if (hapticsOn) haptics.tick()
     }
 
-    override fun depart() {
-        sounds.play(Sounds.DEPART, sfx)
-        if (hapticsOn) haptics.thud(DEPART_THUD)
+    override fun note() {
+        sounds.play(Sounds.NOTE, sfx)
+        if (hapticsOn) haptics.tick()
     }
 
-    override fun blocked() {
-        sounds.play(Sounds.BLOCKED, sfx)
-        if (hapticsOn) haptics.thud(BLOCKED_THUD)
+    /** Un étal vendu : la pièce tinte en arrivant au compteur. */
+    override fun sold() {
+        sounds.play(Sounds.SOLD, sfx)
+        if (hapticsOn) haptics.thud(SOLD_THUD)
+    }
+
+    override fun locked() {
+        sounds.play(Sounds.LOCKED, sfx)
+        if (hapticsOn) haptics.thud(LOCKED_THUD)
     }
 
     override fun undo() {
@@ -103,7 +110,7 @@ class GameFeedback(
     fun suspend(background: Boolean) = sounds.suspendAll(background)
 
     private companion object {
-        const val DEPART_THUD = 0.5f
-        const val BLOCKED_THUD = 0.8f
+        const val SOLD_THUD = 0.5f
+        const val LOCKED_THUD = 0.8f
     }
 }

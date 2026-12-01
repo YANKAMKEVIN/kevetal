@@ -2,20 +2,21 @@ package dev.kevin.kevetal.ui.text
 
 import androidx.compose.runtime.Composable
 import dev.kevin.kevetal.domain.campaign.Feature
-import dev.kevin.kevetal.domain.model.Bus
-import dev.kevin.kevetal.domain.model.Dest
 import dev.kevin.kevetal.resources.Res
-import dev.kevin.kevetal.resources.bus_label
-import dev.kevin.kevetal.resources.dest_marche
-import dev.kevin.kevetal.resources.dest_montagne
-import dev.kevin.kevetal.resources.dest_plage
-import dev.kevin.kevetal.resources.dest_port
-import dev.kevin.kevetal.resources.dest_stade
-import dev.kevin.kevetal.resources.dest_village
-import dev.kevin.kevetal.resources.dest_ville
-import dev.kevin.kevetal.resources.feature_long_bus
-import dev.kevin.kevetal.resources.feature_mystery
-import dev.kevin.kevetal.resources.feature_stalls
+import dev.kevin.kevetal.resources.digits_and
+import dev.kevin.kevetal.resources.digits_or
+import dev.kevin.kevetal.resources.feature_big_market
+import dev.kevin.kevetal.resources.feature_grand_market
+import dev.kevin.kevetal.resources.feature_long_runs
+import dev.kevin.kevetal.resources.fruit_1
+import dev.kevin.kevetal.resources.fruit_2
+import dev.kevin.kevetal.resources.fruit_3
+import dev.kevin.kevetal.resources.fruit_4
+import dev.kevin.kevetal.resources.fruit_5
+import dev.kevin.kevetal.resources.fruit_6
+import dev.kevin.kevetal.resources.fruit_7
+import dev.kevin.kevetal.resources.fruit_8
+import dev.kevin.kevetal.resources.fruit_9
 import dev.kevin.kevetal.resources.stage_0
 import dev.kevin.kevetal.resources.stage_1
 import dev.kevin.kevetal.resources.stage_2
@@ -31,27 +32,23 @@ import dev.kevin.kevetal.resources.win_title_5
 import dev.kevin.kevetal.resources.win_title_6
 import dev.kevin.kevetal.resources.win_title_7
 import org.jetbrains.compose.resources.StringResource
-import org.jetbrains.compose.resources.pluralStringResource
 import org.jetbrains.compose.resources.stringResource
 
-/** Nom d'une destination (la couleur n'est jamais seule : pictogramme à l'écran, nom à l'oral). */
-val Dest.label: StringResource
-    get() =
-        when (this) {
-            Dest.PLAGE -> Res.string.dest_plage
-            Dest.MARCHE -> Res.string.dest_marche
-            Dest.MONTAGNE -> Res.string.dest_montagne
-            Dest.VILLAGE -> Res.string.dest_village
-            Dest.PORT -> Res.string.dest_port
-            Dest.VILLE -> Res.string.dest_ville
-            Dest.STADE -> Res.string.dest_stade
-        }
+/** Nom des fruits d'un chiffre (« 3 oranges ») : à l'oral, le chiffre n'est jamais porté par l'image seule. */
+fun fruitName(digit: Int): StringResource =
+    when (digit) {
+        1 -> Res.string.fruit_1
+        2 -> Res.string.fruit_2
+        3 -> Res.string.fruit_3
+        4 -> Res.string.fruit_4
+        5 -> Res.string.fruit_5
+        6 -> Res.string.fruit_6
+        7 -> Res.string.fruit_7
+        8 -> Res.string.fruit_8
+        else -> Res.string.fruit_9
+    }
 
-/** « Minibus Plage, 4 places » pour les lecteurs d'écran. */
-@Composable
-fun busLabel(bus: Bus): String = pluralStringResource(Res.plurals.bus_label, bus.seats, stringResource(bus.dest.label), bus.seats)
-
-/** Nom d'une gare de la route. */
+/** Nom d'un marché de la route. */
 fun stageName(stage: Int): StringResource =
     when (stage) {
         0 -> Res.string.stage_0
@@ -66,9 +63,9 @@ fun stageName(stage: Int): StringResource =
 val Feature.label: StringResource
     get() =
         when (this) {
-            Feature.LONG_BUS -> Res.string.feature_long_bus
-            Feature.STALLS -> Res.string.feature_stalls
-            Feature.MYSTERY -> Res.string.feature_mystery
+            Feature.LONG_RUNS -> Res.string.feature_long_runs
+            Feature.BIG_MARKET -> Res.string.feature_big_market
+            Feature.GRAND_MARKET -> Res.string.feature_grand_market
         }
 
 /** Titres de victoire : ils tournent d'un niveau à l'autre. */
@@ -82,4 +79,21 @@ fun victoryTitle(index: Int): StringResource =
         5 -> Res.string.win_title_5
         6 -> Res.string.win_title_6
         else -> Res.string.win_title_7
+    }
+
+/** « 1, 2 ou 4 » (ou « 1, 2 et 4 » avec [all]) : une liste de chiffres dite comme on la dirait. */
+@Composable
+fun digitList(
+    digits: List<Int>,
+    all: Boolean = false,
+): String =
+    when (digits.size) {
+        0 -> ""
+        1 -> "${digits[0]}"
+        else ->
+            stringResource(
+                if (all) Res.string.digits_and else Res.string.digits_or,
+                digits.dropLast(1).joinToString(", "),
+                "${digits.last()}",
+            )
     }
