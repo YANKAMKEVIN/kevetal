@@ -4,10 +4,8 @@ import dev.kevin.kevetal.domain.campaign.Campaign
 import dev.kevin.kevetal.domain.campaign.Daily
 import dev.kevin.kevetal.domain.campaign.Feature
 import dev.kevin.kevetal.domain.campaign.Lesson
-import dev.kevin.kevetal.domain.generator.Difficulty
 import dev.kevin.kevetal.domain.rules.Rules
 import dev.kevin.kevetal.domain.solver.Solver
-import dev.kevin.kevetal.domain.solver.Verdict
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFailsWith
@@ -17,69 +15,68 @@ import kotlin.test.assertTrue
 
 class CampaignTest {
     @Test
-    fun `les soixante niveaux sont coherents et gagnables`() {
+    fun `les soixante grilles sont valides - a solution unique et se resolvent sans deviner`() {
         for (number in 1..Campaign.LEVELS) {
             val level = Campaign.level(number)
             assertNull(Rules.validate(level), "niveau $number")
-            assertEquals(Verdict.WINNABLE, Solver.solve(Rules.initial(level)).verdict, "niveau $number")
-            // Cibles de jeu d'au moins 44 dp sur un écran de 360 dp : sept colonnes au plus.
-            assertTrue(level.width <= 7 && level.height <= 8, "niveau $number")
-            assertTrue(level.slots in 2..6, "niveau $number")
+            assertTrue(Solver.deduce(level).solved, "niveau $number")
+            assertEquals(1, Solver.count(level), "niveau $number")
         }
+    }
+
+    @Test
+    fun `les grilles vont de 4 x 4 a 8 x 9 apres le tutoriel`() {
+        for (number in Campaign.handmade + 1..Campaign.LEVELS) {
+            val level = Campaign.level(number)
+            assertTrue(level.width in 4..8 && level.height in 4..9, "niveau $number : ${level.width} x ${level.height}")
+        }
+        assertEquals(8 to 9, Campaign.level(Campaign.LEVELS).let { it.width to it.height })
     }
 
     @Test
     fun `le premier niveau se gagne en un geste`() {
         val level = Campaign.level(1)
-        assertEquals(1, level.buses.size)
-        assertEquals(Lesson.TAP, Campaign.lesson(1))
-        assertEquals(listOf(0), Solver.solve(Rules.initial(level)).moves)
+        assertEquals(1, Rules.initial(level).empty)
+        assertEquals(Lesson.SUM, Campaign.lesson(1))
     }
 
     @Test
     fun `chaque lecon arrive une fois dans l'ordre`() {
-        assertEquals(listOf(Lesson.TAP, Lesson.BLOCKED, Lesson.QUEUE, Lesson.UNDO, null), (1..5).map(Campaign::lesson))
+        assertEquals(Lesson.entries, (1..Lesson.entries.size).map { Campaign.lesson(it) })
+        assertNull(Campaign.lesson(Lesson.entries.size + 1))
     }
 
     @Test
-    fun `la difficulte monte de gare en gare`() {
-        val byStage =
-            (0 until Campaign.STAGES).map { stage ->
-                (1..Campaign.STAGE)
-                    .map { Difficulty.randomWinRate(Campaign.level(stage * Campaign.STAGE + it), 200, 11) }
-                    .average()
-            }
-        for (i in 1 until byStage.size) assertTrue(byStage[i] < byStage[i - 1], "gares ${i - 1} et $i : $byStage")
-        assertTrue(byStage.first() > 0.7 && byStage.last() < 0.1, "$byStage")
+    fun `la grille grandit de marche en marche`() {
+        val area = (1..Campaign.LEVELS).map { Campaign.level(it).whites.size }
+        val means = area.chunked(Campaign.STAGE).map { it.average() }
+        for (i in 1 until means.size) assertTrue(means[i] > means[i - 1], "marché $i : $means")
     }
 
     @Test
-    fun `les niveaux corses sont plus durs que leur voisin`() {
+    fun `les niveaux corses demandent plus de raisonnement que leur voisin`() {
         var harder = 0
-        val hard = (1..Campaign.LEVELS).filter(Campaign::isHard)
-        for (number in hard) {
-            val rate = Difficulty.randomWinRate(Campaign.level(number), 300, 5)
-            val before = Difficulty.randomWinRate(Campaign.level(number - 1), 300, 5)
-            if (rate < before) harder++
+        var total = 0
+        for (number in 1..Campaign.LEVELS) {
+            if (!Campaign.isHard(number)) continue
+            total++
+            if (Solver.deduce(Campaign.level(number)).passes >= Solver.deduce(Campaign.level(number - 1)).passes) harder++
         }
-        assertEquals(11, hard.size)
-        assertTrue(harder >= hard.size - 2, "$harder sur ${hard.size}")
+        assertTrue(harder * 4 >= total * 3, "$harder sur $total")
     }
 
     @Test
     fun `les nouveautes apparaissent au niveau annonce`() {
-        assertTrue((1 until Feature.LONG_BUS.level).all { n -> Campaign.level(n).buses.all { it.len == 2 } })
-        assertTrue((1 until Feature.STALLS.level).all { Campaign.level(it).blocks.isEmpty() })
-        assertTrue((1 until Feature.MYSTERY.level).none { Campaign.level(it).mystery })
-        assertTrue(Campaign.level(Feature.LONG_BUS.level).buses.any { it.len == 3 })
-        assertTrue(Campaign.level(Feature.STALLS.level).blocks.isNotEmpty())
-        assertTrue(Campaign.level(Feature.MYSTERY.level).mystery)
-        assertEquals(Feature.STALLS, Campaign.unlockedAt(21))
+        Feature.entries.forEach { feature ->
+            assertTrue((1 until feature.level).none { Campaign.shows(feature, Campaign.level(it)) }, "$feature trop tôt")
+            assertTrue(Campaign.shows(feature, Campaign.level(feature.level)), "$feature absente")
+            assertEquals(feature, Campaign.unlockedAt(feature.level))
+        }
         assertNull(Campaign.unlockedAt(22))
     }
 
     @Test
-    fun `gares coffres et niveaux corses`() {
+    fun `marches - coffres et niveaux corses`() {
         assertEquals(0, Campaign.stage(1))
         assertEquals(0, Campaign.stage(10))
         assertEquals(1, Campaign.stage(11))
@@ -99,21 +96,23 @@ class CampaignTest {
 
     @Test
     fun `la route continue apres le dernier niveau`() {
-        for (number in listOf(61, 62, 100, 365)) {
+        for (number in listOf(61, 62, 100)) {
             val level = Campaign.level(number)
             assertNull(Rules.validate(level))
-            assertEquals(Verdict.WINNABLE, Solver.solve(Rules.initial(level)).verdict, "niveau $number")
+            assertTrue(Solver.deduce(level).solved, "niveau $number")
+            assertEquals(level, Campaign.level(number))
         }
         assertFailsWith<IllegalArgumentException> { Campaign.level(0) }
     }
 
     @Test
-    fun `le depart du jour est le meme pour tous et gagnable chaque jour`() {
+    fun `le marche du jour est le meme pour tous et resoluble chaque jour`() {
         assertEquals(Daily.level(20_800), Daily.level(20_800))
-        for (day in 20_800L until 20_860L) {
+        assertEquals(Daily.seed(20_800) + 1, Daily.seed(20_801))
+        for (day in 20_800L until 20_815L) {
             val level = Daily.level(day)
             assertNull(Rules.validate(level), "jour $day")
-            assertEquals(Verdict.WINNABLE, Solver.solve(Rules.initial(level)).verdict, "jour $day")
+            assertTrue(Solver.deduce(level).solved, "jour $day")
         }
     }
 

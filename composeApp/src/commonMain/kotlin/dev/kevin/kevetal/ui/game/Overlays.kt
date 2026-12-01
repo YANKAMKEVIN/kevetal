@@ -20,15 +20,16 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextAlign
-import dev.kevin.kevetal.domain.model.LossReason
+import dev.kevin.kevetal.domain.model.GameState
+import dev.kevin.kevetal.domain.model.MistakeKind
 import dev.kevin.kevetal.game.GameEvent
 import dev.kevin.kevetal.game.Overlay
 import dev.kevin.kevetal.resources.Res
-import dev.kevin.kevetal.resources.lost_quay_text
-import dev.kevin.kevetal.resources.lost_quay_title
+import dev.kevin.kevetal.resources.lost_repeat_text
+import dev.kevin.kevetal.resources.lost_repeat_title
 import dev.kevin.kevetal.resources.lost_restart
-import dev.kevin.kevetal.resources.lost_stuck_text
-import dev.kevin.kevetal.resources.lost_stuck_title
+import dev.kevin.kevetal.resources.lost_sum_text
+import dev.kevin.kevetal.resources.lost_sum_title
 import dev.kevin.kevetal.resources.lost_undo
 import dev.kevin.kevetal.resources.pause_home
 import dev.kevin.kevetal.resources.pause_restart
@@ -41,8 +42,8 @@ import dev.kevin.kevetal.ui.components.Mascot
 import dev.kevin.kevetal.ui.components.Mood
 import dev.kevin.kevetal.ui.components.Panel
 import dev.kevin.kevetal.ui.theme.Dimens
-import dev.kevin.kevetal.ui.theme.GareColors
-import dev.kevin.kevetal.ui.theme.GareTheme
+import dev.kevin.kevetal.ui.theme.EtalColors
+import dev.kevin.kevetal.ui.theme.EtalTheme
 import dev.kevin.kevetal.ui.theme.Spacing
 import org.jetbrains.compose.resources.stringResource
 
@@ -56,13 +57,13 @@ fun Scrim(
     Box(
         modifier
             .fillMaxSize()
-            .background(GareColors.Scrim)
+            .background(EtalColors.Scrim)
             .pointerInput(onDismiss) { detectTapGestures { onDismiss?.invoke() } },
         content = content,
     )
 }
 
-/** Pause : reprendre est le geste évident ; toucher à côté reprend aussi. */
+/** Pause : reprendre est le geste évident ; toucher à côté reprend aussi. Recommencer vide la grille. */
 @Composable
 fun PauseSheet(onEvent: (GameEvent) -> Unit) {
     Scrim(Modifier.testTag("pause-fenetre"), onDismiss = { onEvent(GameEvent.ResumeClicked) }) {
@@ -75,13 +76,13 @@ fun PauseSheet(onEvent: (GameEvent) -> Unit) {
         ) {
             Text(
                 stringResource(Res.string.pause_title),
-                style = GareTheme.type.title,
+                style = EtalTheme.type.title,
                 textAlign = TextAlign.Center,
                 modifier = Modifier.fillMaxWidth().semantics { heading() },
             )
             Text(
                 stringResource(Res.string.pause_saved),
-                style = GareTheme.type.body,
+                style = EtalTheme.type.body,
                 textAlign = TextAlign.Center,
                 modifier = Modifier.fillMaxWidth().padding(bottom = Spacing.s),
             )
@@ -94,7 +95,7 @@ fun PauseSheet(onEvent: (GameEvent) -> Unit) {
             AppButton(
                 stringResource(Res.string.pause_restart),
                 { onEvent(GameEvent.RestartClicked) },
-                Modifier.fillMaxWidth(),
+                Modifier.fillMaxWidth().testTag("recommencer"),
                 small = true,
             )
             AppButton(
@@ -108,16 +109,19 @@ fun PauseSheet(onEvent: (GameEvent) -> Unit) {
 }
 
 /**
- * Échec : court, expliqué, sans punition. Un toucher annule le dernier coup et remet en jeu ;
- * rien n'est perdu, il n'y a ni vies ni attente.
+ * Échec : court, il nomme la règle enfreinte (fruit en double, ou compte qui n'y est pas), sans punition.
+ * Un toucher retire le dernier chiffre et remet en jeu ; il n'y a ni vies ni attente.
  */
 @Composable
 fun LostOverlay(
     overlay: Overlay.Lost,
+    game: GameState,
     canUndo: Boolean,
     onEvent: (GameEvent) -> Unit,
 ) {
-    val stuck = overlay.reason == LossReason.STUCK
+    val repeat = overlay.mistake.kind == MistakeKind.DUPLICATE
+    val run = game.level.runs[overlay.mistake.run]
+    val total = run.cells.sumOf { game.values[it] }
     Scrim(Modifier.testTag("echec")) {
         Column(
             Modifier
@@ -130,14 +134,14 @@ fun LostOverlay(
             Mascot(Mood.SAD, Modifier.size(Dimens.mascotSmall))
             Panel(Modifier.fillMaxWidth()) {
                 Text(
-                    stringResource(if (stuck) Res.string.lost_stuck_title else Res.string.lost_quay_title),
-                    style = GareTheme.type.title,
+                    stringResource(if (repeat) Res.string.lost_repeat_title else Res.string.lost_sum_title),
+                    style = EtalTheme.type.title,
                     textAlign = TextAlign.Center,
                     modifier = Modifier.fillMaxWidth().semantics { heading() },
                 )
                 Text(
-                    stringResource(if (stuck) Res.string.lost_stuck_text else Res.string.lost_quay_text),
-                    style = GareTheme.type.body,
+                    if (repeat) stringResource(Res.string.lost_repeat_text) else stringResource(Res.string.lost_sum_text, run.sum, total),
+                    style = EtalTheme.type.body,
                     textAlign = TextAlign.Center,
                     modifier = Modifier.fillMaxWidth().padding(bottom = Spacing.s),
                 )

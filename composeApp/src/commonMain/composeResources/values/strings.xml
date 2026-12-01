@@ -1,13 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_title">Gare\nPagaille</string>
+    <string name="app_title">Paniers\ndu marché</string>
     <string name="back">Retour</string>
 
     <!-- Accueil -->
     <string name="home_resume">Reprendre le niveau %1$d</string>
-    <string name="home_daily_locked">Départ du jour dès le niveau %1$d</string>
-    <string name="home_daily_done">Départ du jour réussi</string>
-    <string name="home_daily_pitch">Un casse-tête par jour, le même pour tous</string>
+    <string name="home_daily_locked">Marché du jour dès le niveau %1$d</string>
+    <string name="home_daily_done">Marché du jour réussi</string>
+    <string name="home_daily_pitch">Une grille par jour, la même pour tous</string>
     <plurals name="stars">
         <item quantity="one">%1$d étoile</item>
         <item quantity="other">%1$d étoiles</item>
@@ -21,92 +21,109 @@
         <item quantity="other">%1$d jours de suite</item>
     </plurals>
 
-    <!-- Gares de la route -->
-    <string name="stage_0">Gare du Marché</string>
-    <string name="stage_1">Gare du Fleuve</string>
-    <string name="stage_2">Gare des Collines</string>
-    <string name="stage_3">Gare du Port</string>
-    <string name="stage_4">Gare du Stade</string>
-    <string name="stage_5">Grande Gare</string>
+    <!-- Marchés de la route -->
+    <string name="stage_0">Marché du quartier</string>
+    <string name="stage_1">Marché aux épices</string>
+    <string name="stage_2">Marché du fleuve</string>
+    <string name="stage_3">Marché de nuit</string>
+    <string name="stage_4">Marché des tisserands</string>
+    <string name="stage_5">Grand Marché</string>
 
-    <!-- Destinations -->
-    <string name="dest_plage">Plage</string>
-    <string name="dest_marche">Marché</string>
-    <string name="dest_montagne">Montagne</string>
-    <string name="dest_village">Village</string>
-    <string name="dest_port">Port</string>
-    <string name="dest_ville">Ville</string>
-    <string name="dest_stade">Stade</string>
+    <!-- Fruits (le chiffre d se compte en d fruits) -->
+    <string name="fruit_1">mangue</string>
+    <string name="fruit_2">bananes</string>
+    <string name="fruit_3">oranges</string>
+    <string name="fruit_4">avocats</string>
+    <string name="fruit_5">tomates</string>
+    <string name="fruit_6">piments</string>
+    <string name="fruit_7">goyaves</string>
+    <string name="fruit_8">safous</string>
+    <string name="fruit_9">arachides</string>
 
     <!-- Partie -->
     <string name="game_level">Niveau %1$d</string>
-    <string name="game_daily">Départ du jour</string>
+    <string name="game_daily">Marché du jour</string>
     <string name="game_hard">Niveau corsé</string>
     <string name="game_beyond">Au-delà de la route</string>
+    <string name="game_seed">Grille n° %1$d</string>
     <string name="game_pause">Pause</string>
-    <string name="game_remaining_short">en file</string>
-    <plurals name="game_remaining">
-        <item quantity="one">%1$d voyageur dans la file</item>
-        <item quantity="other">%1$d voyageurs dans la file</item>
+    <string name="game_sold_short">vendus</string>
+    <plurals name="game_sold">
+        <item quantity="one">%1$d étal vendu sur %2$d</item>
+        <item quantity="other">%1$d étals vendus sur %2$d</item>
     </plurals>
-    <plurals name="bus_label">
-        <item quantity="one">Minibus %1$s, %2$d place</item>
-        <item quantity="other">Minibus %1$s, %2$d places</item>
-    </plurals>
-    <string name="bus_free">la voie est libre</string>
-    <string name="bus_blocked">bloqué</string>
-    <string name="bus_advised">conseillé</string>
+    <string name="cell_empty">Panier vide, rangée %1$d, colonne %2$d</string>
+    <string name="cell_value">Panier, rangée %1$d, colonne %2$d : %3$d %4$s</string>
+    <string name="cell_given">offert</string>
+    <string name="cell_selected">sélectionné</string>
+    <string name="cell_repeated">chiffre répété</string>
+    <string name="cell_notes">brouillon : %1$s</string>
+    <string name="key_digit">%1$d, %2$s</string>
     <string name="tool_undo">Annuler</string>
     <string name="tool_hint">Indice</string>
-    <string name="tool_restart">Rejouer</string>
+    <string name="tool_draft">Brouillon</string>
+    <string name="tool_erase">Effacer</string>
 
     <!-- Bandeau de conseil -->
-    <string name="lesson_tap">Touche le minibus : il file au quai.</string>
-    <string name="lesson_blocked">Un minibus sort droit devant lui. Dégage d’abord sa voie.</string>
-    <string name="lesson_queue">Les voyageurs montent dans l’ordre de la file. Sors le bon minibus.</string>
-    <string name="lesson_undo">Un doute ? Annuler est gratuit et sans limite.</string>
-    <string name="hint_board">La tête de file l’attend : destination %1$s.</string>
-    <string name="hint_frees">Il barre la voie du minibus %1$s.</string>
-    <string name="hint_prepare">Sors-le d’avance : le quai a de la place.</string>
-    <string name="hint_none">Rien à conseiller ici : à toi de choisir.</string>
-    <string name="dead_end">Plus moyen de gagner d’ici. Annule un coup !</string>
-    <string name="blocked_bus">Bloqué : le minibus qui clignote barre sa voie.</string>
-    <string name="blocked_stall">Bloqué : un étal barre sa voie.</string>
-    <string name="quay_last">Plus qu’une place au quai !</string>
+    <string name="lesson_sum">Les paniers d’un étal font juste le total du panneau. Touche le chiffre qui manque.</string>
+    <string name="lesson_no_repeat">Dans un étal, jamais deux fois le même fruit.</string>
+    <string name="lesson_cross">Chaque panier compte pour sa rangée et pour sa colonne.</string>
+    <string name="lesson_draft">Un doute ? Le brouillon note plusieurs chiffres dans un panier.</string>
+    <string name="pick_cell">Touche un panier, puis un chiffre.</string>
+    <string name="hint_last_one">Il ne manque qu’un panier à cet étal de %1$d : fais le compte.</string>
+    <string name="hint_run_forced">L’étal de %1$d ne laisse qu’un seul chiffre possible dans ce panier.</string>
+    <string name="hint_crossing">La ligne permet %1$s, la colonne %2$s : un seul chiffre en commun.</string>
+    <string name="hint_recipe">L’étal de %1$d ne se fait qu’avec %2$s. À toi de les placer.</string>
+    <string name="hint_draft">Note au brouillon : ici, seuls %1$s tiennent.</string>
+    <string name="hint_repeat">Le %1$d est en double dans cet étal.</string>
+    <string name="hint_wrong">Ce chiffre ne mène pas à la solution : efface-le.</string>
+    <string name="hint_none">Toutes les cases sont pleines : vérifie les totaux.</string>
+    <string name="locked">Panier offert : son chiffre est sûr, on n’y touche pas.</string>
     <string name="upcoming">Niveau %1$d : %2$s</string>
-    <string name="feature_long_bus">les minibus longs, à six places</string>
-    <string name="feature_stalls">les étals qui barrent la cour</string>
-    <string name="feature_mystery">les voyageurs mystère</string>
+    <string name="feature_long_runs">les étals de cinq paniers et plus</string>
+    <string name="feature_big_market">les grands marchés de sept de large</string>
+    <string name="feature_grand_market">le marché géant de huit de large</string>
+    <string name="digits_or">%1$s ou %2$s</string>
+    <string name="digits_and">%1$s et %2$s</string>
 
     <!-- Pause -->
     <string name="pause_title">Pause</string>
-    <string name="pause_saved">Ta partie est gardée, coup par coup.</string>
+    <string name="pause_saved">Ta grille est gardée, chiffre par chiffre.</string>
     <string name="pause_resume">Reprendre</string>
     <string name="pause_restart">Recommencer</string>
     <string name="pause_home">Accueil</string>
 
     <!-- Victoire -->
-    <string name="win_title_0">Bon voyage !</string>
-    <string name="win_title_1">Gare dégagée !</string>
-    <string name="win_title_2">En route !</string>
-    <string name="win_title_3">Chef de gare !</string>
-    <string name="win_title_4">Complet !</string>
-    <string name="win_title_5">Ça roule !</string>
-    <string name="win_title_6">Tous à bord !</string>
-    <string name="win_title_7">Départ parfait !</string>
-    <string name="win_praise_3">Sans aide ni retour en arrière : parfait.</string>
-    <string name="win_praise_2">Sans un seul indice : bien joué.</string>
-    <string name="win_praise_1">Tout le monde est parti, avec un coup de pouce.</string>
+    <string name="win_title_0">Tout est vendu !</string>
+    <string name="win_title_1">Belle journée !</string>
+    <string name="win_title_2">Le compte est bon !</string>
+    <string name="win_title_3">Reine du marché !</string>
+    <string name="win_title_4">Paniers pleins !</string>
+    <string name="win_title_5">Bonne affaire !</string>
+    <string name="win_title_6">Étals dévalisés !</string>
+    <string name="win_title_7">Calcul parfait !</string>
+    <plurals name="win_praise_3">
+        <item quantity="one">%1$d étal vendu, sans indice ni erreur : parfait.</item>
+        <item quantity="other">%1$d étals vendus, sans indice ni erreur : parfait.</item>
+    </plurals>
+    <plurals name="win_praise_2">
+        <item quantity="one">%1$d étal vendu sans un seul indice : bien compté.</item>
+        <item quantity="other">%1$d étals vendus sans un seul indice : bien compté.</item>
+    </plurals>
+    <plurals name="win_praise_1">
+        <item quantity="one">%1$d étal vendu, avec un coup de pouce.</item>
+        <item quantity="other">%1$d étals vendus, avec un coup de pouce.</item>
+    </plurals>
     <string name="win_chest_open">Coffre ouvert ! Le tampon « %1$s » rejoint ton carnet.</string>
     <string name="win_unlock">Au prochain niveau : %1$s.</string>
     <string name="win_continue">Continuer</string>
 
     <!-- Échec -->
-    <string name="lost_quay_title">Quai plein !</string>
-    <string name="lost_quay_text">Aucun minibus à quai ne va où veut aller la tête de file.</string>
-    <string name="lost_stuck_title">Tout est coincé !</string>
-    <string name="lost_stuck_text">Plus aucun minibus ne peut sortir de la cour.</string>
-    <string name="lost_undo">Annuler le dernier coup</string>
+    <string name="lost_repeat_title">Fruit en double !</string>
+    <string name="lost_repeat_text">Un étal a deux fois le même chiffre. Dans un étal, chaque fruit n’apparaît qu’une fois.</string>
+    <string name="lost_sum_title">Le compte n’y est pas !</string>
+    <string name="lost_sum_text">L’étal de %1$d est plein mais ses paniers font %2$d. Ils doivent faire juste le total affiché.</string>
+    <string name="lost_undo">Annuler le dernier chiffre</string>
     <string name="lost_restart">Recommencer</string>
 
     <!-- Réglages -->
@@ -115,17 +132,17 @@
     <string name="settings_sfx">Bruitages</string>
     <string name="settings_haptics">Vibrations</string>
     <string name="how_title">Comment jouer</string>
-    <string name="how_1">Touche un minibus : s’il a la voie libre devant lui, il va se garer au quai.</string>
-    <string name="how_2">Le voyageur en tête de file monte dans le minibus de sa destination. Un minibus plein s’en va.</string>
-    <string name="how_3">Si le quai est plein et que personne ne peut monter, c’est perdu : garde toujours une place.</string>
-    <string name="how_4">Annuler, l’indice et recommencer sont gratuits et sans limite.</string>
-    <string name="settings_fair">Ici, pas de pub imposée, pas de vies, pas d’attente, pas de compte. Tout se joue hors connexion.</string>
+    <string name="how_1">Chaque étal est une rangée de paniers. Le panneau de bois affiche son total : à droite pour la ligne, en bas pour la colonne.</string>
+    <string name="how_2">Remplis chaque panier d’un chiffre de 1 à 9 pour que l’étal fasse juste son total. Le chiffre se compte aussi en fruits.</string>
+    <string name="how_3">Dans un même étal, jamais deux fois le même chiffre. Un panier compte pour sa ligne et pour sa colonne.</string>
+    <string name="how_4">Le brouillon note les chiffres possibles. Annuler et l’indice sont gratuits et sans limite.</string>
+    <string name="settings_fair">Ici, pas de pub, pas de vies, pas d’attente, pas de compte. Tout se joue hors connexion.</string>
     <string name="settings_reset">Effacer ma progression</string>
     <string name="settings_reset_confirm">Touche encore pour tout effacer</string>
     <string name="settings_version">Version %1$s</string>
 
-    <!-- Carnet de route -->
-    <string name="album_title">Carnet de route</string>
+    <!-- Carnet du marché -->
+    <string name="album_title">Carnet du marché</string>
     <string name="album_progress">%1$d / %2$d niveaux</string>
     <string name="album_locked">S’ouvre au niveau %1$d</string>
     <string name="album_stamp_done">Tampon obtenu</string>
