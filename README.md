@@ -1,8 +1,10 @@
 # Paniers du marché (kevetal)
 
-Casse-tête de tri par couleurs dans une gare routière à désengorger. Des minibus encombrent la cour ;
-on touche celui qui a la voie libre, il file au quai, les voyageurs de sa destination montent dans
-l'ordre de la file, et il part une fois plein. La gare est dégagée quand toute la file est partie.
+Grille de sommes croisées sur un marché d'Afrique de l'Ouest. Chaque rangée de paniers est un étal ;
+le panneau de bois affiche son total. On remplit chaque panier d'un chiffre de 1 à 9 pour que l'étal
+fasse juste son total, sans jamais deux fois le même chiffre dans un étal. Le chiffre reste toujours
+écrit, et il se compte aussi en fruits (1 mangue, 2 bananes, 3 oranges… 9 arachides). Tantie Afi, la
+marchande pangoline, tient le marché.
 
 « Paniers du marché » est un nom de travail : le nom public et l'icône restent à choisir.
 
@@ -15,14 +17,21 @@ et plus juste :
 
 - aucune publicité imposée, pas de vies, pas d'attente, pas de compte, pas de connexion ;
 - annuler, l'indice et recommencer sont gratuits et sans limite ;
-- une impasse est signalée dès qu'elle se crée, et l'indice explique pourquoi il conseille ce minibus ;
-- un échec s'annule d'un toucher ;
-- la couleur n'est jamais seule : chaque destination a son pictogramme, et la palette est vérifiée pour
-  les trois daltonismes.
+- chaque grille a une solution unique, trouvable par déduction seule (vérifié par le solveur) ;
+- l'indice explique le raisonnement (« il ne manque qu'un panier à cet étal de 9 », « la ligne permet
+  1 ou 2, la colonne 2 ou 4 ») et désigne le panier sans poser le chiffre ;
+- un brouillon note les candidats ; une erreur pleine s'explique et s'annule d'un toucher ;
+- la couleur n'est jamais seule : étal vendu coché, étal faux marqué d'un « ! », répétition hachurée,
+  et la palette est vérifiée pour les trois daltonismes.
 
-Contenu : 60 niveaux en 6 gares (les 4 premiers apprennent les règles par l'action, une à la fois),
-des niveaux sans fin ensuite, un coffre et un tampon toutes les 10 victoires, des nouveautés annoncées
-à l'avance (minibus longs, étals, voyageurs mystère), et un départ du jour qui fait grandir une série.
+Contenu : 60 grilles en 6 marchés, de 4 x 4 à 8 x 9 (les 4 premières apprennent les règles par
+l'action, une à la fois), des grilles générées sans fin ensuite (graine affichée), un coffre et un
+tampon toutes les 10 victoires, des nouveautés annoncées à l'avance (étals de cinq paniers, marchés de
+sept puis huit de large), et un marché du jour qui fait grandir une série.
+
+Les grilles 4 à 60 sont sorties du générateur puis figées dans `CampaignGrids.kt` par l'outil
+`core/src/jvmTest/.../outils/ChoisirGrilles.kt` (`KEV_GRILLES=1 ./gradlew :core:jvmTest --tests '*ChoisirGrilles*'`),
+qui choisit pour chaque niveau la grille la plus proche de la courbe de difficulté visée.
 
 ## Architecture
 
@@ -32,14 +41,14 @@ Kotlin Multiplatform et Compose Multiplatform : une seule base de code pour Andr
 | --- | --- |
 | `kit:core` | Socle réutilisable, Kotlin pur : hasard reproductible, sauvegarde versionnée, pile d'écrans |
 | `kit:ui` | Socle réutilisable, Compose : vibrations, sons, stockage, retour, veille |
-| `core` | Le jeu en Kotlin pur : règles, solveur, générateur, campagne, sauvegarde, scène animée, déroulé d'une partie |
+| `core` | Le jeu en Kotlin pur : règles, solveur, générateur, indices, campagne, sauvegarde, palette vérifiée, scène animée, déroulé d'une partie |
 | `composeApp` | Le jeu à l'écran : ViewModels, navigation, interface Compose partagée |
 | `androidApp` | Coquille Android |
 | `iosApp` | Coquille iOS (projet Xcode généré par XcodeGen) |
 
 Les règles ne connaissent ni l'écran ni l'horloge. La scène (`core/scene`) est une frise chronologique
 en Kotlin pur que l'écran lit à chaque image : le plateau ne redessine que pendant une animation.
-Tous les niveaux sont vérifiés gagnables par le solveur dans les tests.
+Toutes les grilles de la route sont vérifiées à solution unique, et résolubles par déduction, dans les tests.
 
 ## Commandes
 

@@ -3,7 +3,7 @@
 
     python3 outils/icone.py     # régénère les icônes Android et iOS (déterministe)
 
-L'icône est le visage de Zémi, le minibus mascotte (le même dessin que dans le jeu, voir
+L'icône est le visage de Tantie Afi, la marchande pangoline mascotte (le même dessin que dans le jeu, voir
 ui/components/Mascot.kt) : pas de texte, lisible à 48 px. `--saison` ajoute la variante de fin d'année.
 """
 import json
@@ -19,65 +19,65 @@ RES = ROOT / "androidApp/src/main/res"
 IOS = ROOT / "iosApp/iosApp/Assets.xcassets"
 VITRINE = ROOT / "vitrine"
 
-INK = "#4A2B1A"
-GLASS = "#23344A"
-BODY = "#FFC62E"
-BODY_DARK = "#C98A06"
-ACTION = "#0E9384"
-ACTION_LIGHT = "#3CC9B8"
-SAND = "#F7EAD2"
+INK = "#3E2414"
+SCALE = "#B8773F"
+SCALE_DARK = "#7A4524"
+SKIN = "#EBC9A4"
+NOSE = "#5A3020"
+GOLD = "#F4B53A"
+INDIGO = "#2E4A9E"
+INDIGO_DEEP = "#1E3170"
+BG_LIGHT = "#F8CF6A"
+BG = "#D9822B"
+ACTION = BG
 
 
-def zemi(saison: bool = False) -> str:
-    """Zémi dans un repère de 100 x 100 (mêmes cotes que Mascot.kt, humeur joyeuse)."""
-    bundles = (
-        '<rect x="24" y="9" width="20" height="15" rx="5" fill="#45ADF7"/>'
-        '<rect x="42" y="4" width="22" height="20" rx="6" fill="#F06BB0"/>'
-        '<rect x="62" y="11" width="15" height="13" rx="5" fill="#1E9450"/>'
-        f'<path d="M26 16H42M53 5V23" stroke="{INK}" stroke-width="1.6" stroke-linecap="round"/>'
+def afi(saison: bool = False) -> str:
+    """Le visage de Tantie Afi, la marchande pangoline (mêmes cotes que la tête de Mascot.kt, humeur joyeuse),
+    agrandi pour remplir le repère de 100 x 100."""
+    scarf, deep, dots = (INDIGO, INDIGO_DEEP, GOLD) if not saison else ("#AE1D24", "#7A1018", "#FFF3C4")
+    scales = "".join(
+        f'<path d="M{x} {y}a4.5 3.5 0 0 1 9 0" stroke="{SCALE_DARK}" stroke-width="1.2" fill="none"/>'
+        for y, xs in ((22, (31, 40, 51, 60)), (27, (29, 63)))
+        for x in xs
     )
-    if saison:
-        bundles = (
-            '<rect x="24" y="9" width="20" height="15" rx="3" fill="#AE1D24"/>'
-            '<rect x="42" y="4" width="22" height="20" rx="3" fill="#1E9450"/>'
-            '<rect x="62" y="11" width="15" height="13" rx="3" fill="#F06BB0"/>'
-            '<path d="M34 9V24M24 16H44M53 4V24M42 13H64M69.500 11V24M62 17H77" stroke="#FFF3C4" stroke-width="2.200"/>'
-            '<path d="M49 4c-3-5-9-1-4 1.500M57 4c3-5 9-1 4 1.500" stroke="#FFF3C4" stroke-width="2" fill="none" stroke-linecap="round"/>'
-        )
-    eyes = "".join(
-        f'<circle cx="{x}" cy="67" r="9.500" fill="{BODY_DARK}"/><circle cx="{x}" cy="67" r="8" fill="#fff"/>'
-        f'<circle cx="{x}" cy="67" r="4.200" fill="{INK}"/><circle cx="{x - 1.6}" cy="65.200" r="1.500" fill="#fff"/>'
-        for x in (30, 70)
+    dots_svg = "".join(
+        f'<circle cx="{x}" cy="{y}" r="1.3" fill="{dots}"/>'
+        for x, y in ((34, 17), (42, 13), (50, 15), (58, 13), (66, 17), (39, 21), (61, 21))
     )
-    garland = ""
+    knot = f'<circle cx="50" cy="9" r="4" fill="{deep}"/>'
     if saison:
-        garland = "".join(
-            f'<circle cx="{22 + i * 8}" cy="{55.8 + (1.6 if i % 2 else 0)}" r="1.700" fill="{c}"/>'
-            for i, c in enumerate(("#F06BB0", "#FFF3C4", "#45ADF7", "#FFF3C4", "#F07A1C", "#FFF3C4", "#3CC9B8", "#FFF3C4"))
+        knot += f'<path d="M50 3.5l1.3 2.8 3 .3-2.3 2 .7 3-2.7-1.6-2.7 1.6.7-3-2.3-2 3-.3z" fill="{GOLD}"/>'
+    head = (
+        f'<ellipse cx="50" cy="32" rx="22" ry="18" fill="{SCALE_DARK}"/>'
+        f'<ellipse cx="50" cy="32" rx="20" ry="16" fill="{SCALE}"/>'
+        + scales
+        + f'<path d="M33 30Q50 24 67 30C67 44 57 52 50 57C43 52 33 44 33 30Z" fill="{SKIN}"/>'
+        f'<ellipse cx="50" cy="55.5" rx="3" ry="2" fill="{NOSE}"/>'
+        '<ellipse cx="37.5" cy="43" rx="3.5" ry="2" fill="#E8705A" opacity=".33"/>'
+        '<ellipse cx="62.5" cy="43" rx="3.5" ry="2" fill="#E8705A" opacity=".33"/>'
+        + "".join(
+            f'<circle cx="{x}" cy="37" r="3.3" fill="{INK}"/><circle cx="{x - 1}" cy="35.8" r="1.1" fill="#fff"/>'
+            for x in (42, 58)
         )
+        + f'<path d="M45.7 46.2Q50 50.5 54.3 46.2" stroke="{INK}" stroke-width="1.8" fill="none" stroke-linecap="round"/>'
+        f'<ellipse cx="43" cy="8.5" rx="7" ry="5.5" fill="{deep}"/><ellipse cx="57" cy="8.5" rx="7" ry="5.5" fill="{deep}"/>'
+        f'<path d="M27 27Q28 7 50 8Q72 7 73 27Q50 20 27 27Z" fill="{scarf}" stroke="{deep}" stroke-width="1.2"/>'
+        + knot
+        + dots_svg
+        + "".join(f'<circle cx="{x}" cy="38" r="3.2" stroke="{GOLD}" stroke-width="1.5" fill="none"/>' for x in (30.5, 69.5))
+    )
     return (
-        '<ellipse cx="50" cy="92.500" rx="36" ry="4.500" fill="#301808" opacity=".2"/>'
-        f'<rect x="20" y="78" width="14" height="13" rx="4" fill="{GLASS}"/><rect x="66" y="78" width="14" height="13" rx="4" fill="{GLASS}"/>'
-        + bundles
-        + f'<rect x="18" y="22" width="64" height="5" rx="2.500" fill="{INK}"/>'
-        f'<rect x="12" y="25" width="76" height="62" rx="16" fill="{BODY_DARK}"/>'
-        f'<rect x="14.500" y="27.500" width="71" height="55" rx="14" fill="{BODY}"/>'
-        '<rect x="19" y="30.500" width="30" height="3" rx="1.500" fill="#fff" opacity=".35"/>'
-        f'<rect x="20" y="34" width="60" height="21" rx="8" fill="{GLASS}"/>'
-        '<path d="M29 51L40 38" stroke="#fff" stroke-width="3.500" stroke-linecap="round" opacity=".3"/>'
-        '<path d="M37 51L46 40" stroke="#fff" stroke-width="2" stroke-linecap="round" opacity=".2"/>'
-        + garland
-        + eyes
-        + f'<path d="M43 68Q50 76 57 68" stroke="{INK}" stroke-width="2.800" fill="none" stroke-linecap="round"/>'
-        f'<rect x="15" y="80" width="70" height="6.500" rx="3.200" fill="{INK}"/>'
+        '<ellipse cx="50" cy="95" rx="30" ry="3.5" fill="#301808" opacity=".18"/>'
+        f'<g transform="translate(50 50) scale(1.55) translate(-50 -30)">{head}</g>'
     )
 
 
 def fond(shape: str) -> str:
-    """Fond turquoise en dégradé, avec un halo clair derrière Zémi."""
+    """Fond d'or chaud en dégradé, avec un halo clair derrière Tantie Afi."""
     return (
         '<defs><radialGradient id="g" cx="50%" cy="42%" r="70%">'
-        f'<stop offset="0" stop-color="{ACTION_LIGHT}"/><stop offset="1" stop-color="{ACTION}"/></radialGradient></defs>'
+        f'<stop offset="0" stop-color="{BG_LIGHT}"/><stop offset="1" stop-color="{BG}"/></radialGradient></defs>'
         + shape
     )
 
@@ -87,9 +87,9 @@ def svg(inner: str) -> str:
 
 
 def pose(scale: float, saison: bool = False, dy: float = 0.0) -> str:
-    """Zémi centré, à l'échelle [scale] du canevas."""
+    """Tantie Afi centrée, à l'échelle [scale] du canevas."""
     off = 50 * (1 - scale)
-    return f'<g transform="translate({off} {off + dy}) scale({scale})">{zemi(saison)}</g>'
+    return f'<g transform="translate({off} {off + dy}) scale({scale})">{afi(saison)}</g>'
 
 
 def icone(saison: bool = False) -> str:
@@ -97,7 +97,7 @@ def icone(saison: bool = False) -> str:
 
 
 def premier_plan() -> str:
-    """Icône adaptative : Zémi dans la zone sûre (66 % du canevas), fond fourni par le système."""
+    """Icône adaptative : Tantie Afi dans la zone sûre (66 % du canevas), fond fourni par le système."""
     return svg(pose(0.56, dy=0.8))
 
 
@@ -106,7 +106,7 @@ def arriere_plan() -> str:
 
 
 def demarrage() -> str:
-    """Écran de démarrage du système : Zémi seul, dans le disque central du canevas."""
+    """Écran de démarrage du système : Tantie Afi seule, dans le disque central du canevas."""
     return svg(pose(0.5, dy=0.8))
 
 
