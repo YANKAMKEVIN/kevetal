@@ -1,0 +1,178 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="back">Назад</string>
+
+    <!-- Accueil -->
+    <string name="home_resume">Продолжить уровень %1$d</string>
+    <string name="home_daily_locked">Рынок дня — с уровня %1$d</string>
+    <string name="home_daily_done">Рынок дня пройден</string>
+    <string name="home_daily_pitch">Одна сетка в день, одна для всех</string>
+    <plurals name="stars">
+        <item quantity="one">%1$d звезда</item>
+        <item quantity="few">%1$d звезды</item>
+        <item quantity="many">%1$d звёзд</item>
+        <item quantity="other">%1$d звезды</item>
+    </plurals>
+    <plurals name="chest_in">
+        <item quantity="one">Сундук через %1$d уровень</item>
+        <item quantity="few">Сундук через %1$d уровня</item>
+        <item quantity="many">Сундук через %1$d уровней</item>
+        <item quantity="other">Сундук через %1$d уровня</item>
+    </plurals>
+    <plurals name="streak">
+        <item quantity="one">%1$d день подряд</item>
+        <item quantity="few">%1$d дня подряд</item>
+        <item quantity="many">%1$d дней подряд</item>
+        <item quantity="other">%1$d дня подряд</item>
+    </plurals>
+
+    <!-- Marchés de la route -->
+    <string name="stage_0">Квартальный рынок</string>
+    <string name="stage_1">Рынок пряностей</string>
+    <string name="stage_2">Речной рынок</string>
+    <string name="stage_3">Ночной рынок</string>
+    <string name="stage_4">Рынок ткачей</string>
+    <string name="stage_5">Большой рынок</string>
+
+    <!-- Fruits (le chiffre d se compte en d fruits) -->
+    <string name="fruit_1">манго</string>
+    <string name="fruit_2">банана</string>
+    <string name="fruit_3">апельсина</string>
+    <string name="fruit_4">авокадо</string>
+    <string name="fruit_5">помидоров</string>
+    <string name="fruit_6">перцев чили</string>
+    <string name="fruit_7">гуав</string>
+    <string name="fruit_8">африканских слив</string>
+    <string name="fruit_9">арахисовых орешков</string>
+
+    <!-- Partie -->
+    <string name="game_level">Уровень %1$d</string>
+    <string name="game_daily">Рынок дня</string>
+    <string name="game_hard">Сложный уровень</string>
+    <string name="game_beyond">За пределами маршрута</string>
+    <string name="game_seed">Сетка № %1$d</string>
+    <string name="game_pause">Пауза</string>
+    <string name="game_sold_short">продано</string>
+    <plurals name="game_sold">
+        <item quantity="one">Продано прилавков: %1$d из %2$d</item>
+        <item quantity="few">Продано прилавков: %1$d из %2$d</item>
+        <item quantity="many">Продано прилавков: %1$d из %2$d</item>
+        <item quantity="other">Продано прилавков: %1$d из %2$d</item>
+    </plurals>
+    <string name="cell_empty">Пустая корзина, строка %1$d, столбец %2$d</string>
+    <string name="cell_value">Корзина, строка %1$d, столбец %2$d: %3$d %4$s</string>
+    <string name="cell_given">подарена</string>
+    <string name="cell_selected">выбрана</string>
+    <string name="cell_repeated">цифра повторяется</string>
+    <string name="cell_notes">черновик: %1$s</string>
+    <string name="key_digit">%1$d, %2$s</string>
+    <string name="tool_undo">Отменить</string>
+    <string name="tool_hint">Подсказка</string>
+    <string name="tool_draft">Черновик</string>
+    <string name="tool_erase">Стереть</string>
+
+    <!-- Bandeau de conseil -->
+    <string name="lesson_sum">Корзины прилавка дают ровно сумму на табличке. Нажми недостающую цифру.</string>
+    <string name="lesson_no_repeat">На одном прилавке никогда не бывает двух одинаковых фруктов.</string>
+    <string name="lesson_cross">Каждая корзина считается и для своей строки, и для своего столбца.</string>
+    <string name="lesson_draft">Сомневаешься? В черновике можно записать в корзину несколько цифр.</string>
+    <string name="pick_cell">Нажми на корзину, потом на цифру.</string>
+    <string name="hint_last_one">На этом прилавке с суммой %1$d не хватает одной корзины — посчитай.</string>
+    <string name="hint_run_forced">Прилавок с суммой %1$d оставляет для этой корзины только одну цифру.</string>
+    <string name="hint_crossing">Строка допускает %1$s, столбец — %2$s: общая цифра только одна.</string>
+    <string name="hint_recipe">Прилавок с суммой %1$d складывается только из %2$s. Теперь расставь их.</string>
+    <string name="hint_draft">Запиши в черновик: здесь подходят только %1$s.</string>
+    <string name="hint_repeat">Цифра %1$d повторяется на этом прилавке.</string>
+    <string name="hint_wrong">Эта цифра не ведёт к решению — сотри её.</string>
+    <string name="hint_none">Все корзины заполнены — проверь суммы.</string>
+    <string name="locked">Подаренная корзина: её цифра верна, её не трогают.</string>
+    <string name="upcoming">Уровень %1$d: %2$s</string>
+    <string name="feature_long_runs">прилавки из пяти корзин и больше</string>
+    <string name="feature_big_market">большие рынки шириной в семь</string>
+    <string name="feature_grand_market">огромный рынок шириной в восемь</string>
+    <string name="digits_or">%1$s или %2$s</string>
+    <string name="digits_and">%1$s и %2$s</string>
+    <string name="list_join">%1$s, %2$s</string>
+
+    <!-- Pause -->
+    <string name="pause_title">Пауза</string>
+    <string name="pause_saved">Твоя сетка сохранена, цифра за цифрой.</string>
+    <string name="pause_resume">Продолжить</string>
+    <string name="pause_restart">Начать заново</string>
+    <string name="pause_home">Главная</string>
+
+    <!-- Victoire -->
+    <string name="win_title_0">Всё распродано!</string>
+    <string name="win_title_1">Отличный денёк!</string>
+    <string name="win_title_2">Всё сходится!</string>
+    <string name="win_title_3">Королева рынка!</string>
+    <string name="win_title_4">Полные корзины!</string>
+    <string name="win_title_5">Выгодная сделка!</string>
+    <string name="win_title_6">Прилавки опустели!</string>
+    <string name="win_title_7">Идеальный счёт!</string>
+    <plurals name="win_praise_3">
+        <item quantity="one">Продан %1$d прилавок, без подсказок и ошибок: идеально.</item>
+        <item quantity="few">Продано %1$d прилавка, без подсказок и ошибок: идеально.</item>
+        <item quantity="many">Продано %1$d прилавков, без подсказок и ошибок: идеально.</item>
+        <item quantity="other">Продано %1$d прилавка, без подсказок и ошибок: идеально.</item>
+    </plurals>
+    <plurals name="win_praise_2">
+        <item quantity="one">Продан %1$d прилавок без единой подсказки: хорошо посчитано.</item>
+        <item quantity="few">Продано %1$d прилавка без единой подсказки: хорошо посчитано.</item>
+        <item quantity="many">Продано %1$d прилавков без единой подсказки: хорошо посчитано.</item>
+        <item quantity="other">Продано %1$d прилавка без единой подсказки: хорошо посчитано.</item>
+    </plurals>
+    <plurals name="win_praise_1">
+        <item quantity="one">Продан %1$d прилавок — с небольшой помощью.</item>
+        <item quantity="few">Продано %1$d прилавка — с небольшой помощью.</item>
+        <item quantity="many">Продано %1$d прилавков — с небольшой помощью.</item>
+        <item quantity="other">Продано %1$d прилавка — с небольшой помощью.</item>
+    </plurals>
+    <string name="win_chest_open">Сундук открыт! Штамп «%1$s» попадает в твой блокнот.</string>
+    <string name="win_unlock">На следующем уровне: %1$s.</string>
+    <string name="win_continue">Продолжить</string>
+
+    <!-- Échec -->
+    <string name="lost_repeat_title">Фрукт повторился!</string>
+    <string name="lost_repeat_text">На прилавке дважды одна и та же цифра. На прилавке каждый фрукт бывает только один раз.</string>
+    <string name="lost_sum_title">Не сходится!</string>
+    <string name="lost_sum_text">Прилавок с суммой %1$d заполнен, но его корзины дают %2$d. Они должны давать ровно указанную сумму.</string>
+    <string name="lost_undo">Отменить последнюю цифру</string>
+    <string name="lost_restart">Начать заново</string>
+
+    <!-- Réglages -->
+    <string name="settings_title">Настройки</string>
+    <string name="settings_music">Музыка</string>
+    <string name="settings_sfx">Звуки</string>
+    <string name="settings_haptics">Вибрация</string>
+    <string name="how_title">Как играть</string>
+    <string name="how_1">Каждый прилавок — это ряд корзин. Деревянная табличка показывает его сумму: справа для строки, снизу для столбца.</string>
+    <string name="how_2">Положи в каждую корзину цифру от 1 до 9, чтобы прилавок давал ровно свою сумму. Цифра — это ещё и число фруктов.</string>
+    <string name="how_3">На одном прилавке никогда не бывает двух одинаковых цифр. Корзина считается и для строки, и для столбца.</string>
+    <string name="how_4">Черновик запоминает возможные цифры. Отмена и подсказка бесплатны и без ограничений.</string>
+    <string name="settings_fair">Здесь нет рекламы, жизней, ожидания и аккаунта. Всё работает без интернета.</string>
+    <string name="settings_reset">Стереть прогресс</string>
+    <string name="settings_reset_confirm">Нажми ещё раз, чтобы стереть всё</string>
+    <string name="settings_version">Версия %1$s</string>
+
+    <!-- Carnet du marché -->
+    <string name="album_title">Рыночный блокнот</string>
+    <string name="album_progress">Уровни: %1$d / %2$d</string>
+    <string name="album_locked">Откроется на уровне %1$d</string>
+    <string name="album_stamp_done">Штамп получен</string>
+    <string name="album_stamp_todo">Штамп ещё впереди</string>
+    <plurals name="album_best_streak">
+        <item quantity="one">лучшая серия: %1$d день</item>
+        <item quantity="few">лучшая серия: %1$d дня</item>
+        <item quantity="many">лучшая серия: %1$d дней</item>
+        <item quantity="other">лучшая серия: %1$d дня</item>
+    </plurals>
+    <plurals name="album_beyond">
+        <item quantity="one">И ещё %1$d уровень пройден за пределами маршрута.</item>
+        <item quantity="few">И ещё %1$d уровня пройдено за пределами маршрута.</item>
+        <item quantity="many">И ещё %1$d уровней пройдено за пределами маршрута.</item>
+        <item quantity="other">И ещё %1$d уровня пройдено за пределами маршрута.</item>
+    </plurals>
+    <string name="settings_language">Язык</string>
+    <string name="language_device">Язык телефона</string>
+</resources>

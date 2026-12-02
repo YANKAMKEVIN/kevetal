@@ -17,6 +17,7 @@ import dev.kevin.kevetal.resources.fruit_6
 import dev.kevin.kevetal.resources.fruit_7
 import dev.kevin.kevetal.resources.fruit_8
 import dev.kevin.kevetal.resources.fruit_9
+import dev.kevin.kevetal.resources.list_join
 import dev.kevin.kevetal.resources.stage_0
 import dev.kevin.kevetal.resources.stage_1
 import dev.kevin.kevetal.resources.stage_2
@@ -93,7 +94,11 @@ fun digitList(
         else ->
             stringResource(
                 if (all) Res.string.digits_and else Res.string.digits_or,
-                digits.dropLast(1).joinToString(", "),
+                joinList(digits.dropLast(1).map { "$it" }),
                 "${digits.last()}",
             )
     }
+
+/** Une énumération avec la virgule de la langue (« 1, 2 », « 1、2 », « 1، 2 »). [items] n'est jamais vide. */
+@Composable
+fun joinList(items: List<String>): String = items.reduce { acc, item -> stringResource(Res.string.list_join, acc, item) }

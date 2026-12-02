@@ -1,0 +1,160 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="back">Volver</string>
+
+    <!-- Accueil -->
+    <string name="home_resume">Seguir en el nivel %1$d</string>
+    <string name="home_daily_locked">Mercado del día desde el nivel %1$d</string>
+    <string name="home_daily_done">Mercado del día superado</string>
+    <string name="home_daily_pitch">Una cuadrícula al día, la misma para todos</string>
+    <plurals name="stars">
+        <item quantity="one">%1$d estrella</item>
+        <item quantity="other">%1$d estrellas</item>
+    </plurals>
+    <plurals name="chest_in">
+        <item quantity="one">Cofre en %1$d nivel</item>
+        <item quantity="other">Cofre en %1$d niveles</item>
+    </plurals>
+    <plurals name="streak">
+        <item quantity="one">%1$d día seguido</item>
+        <item quantity="other">%1$d días seguidos</item>
+    </plurals>
+
+    <!-- Marchés de la route -->
+    <string name="stage_0">Mercado del barrio</string>
+    <string name="stage_1">Mercado de las especias</string>
+    <string name="stage_2">Mercado del río</string>
+    <string name="stage_3">Mercado nocturno</string>
+    <string name="stage_4">Mercado de los tejedores</string>
+    <string name="stage_5">Gran Mercado</string>
+
+    <!-- Fruits (le chiffre d se compte en d fruits) -->
+    <string name="fruit_1">mango</string>
+    <string name="fruit_2">plátanos</string>
+    <string name="fruit_3">naranjas</string>
+    <string name="fruit_4">aguacates</string>
+    <string name="fruit_5">tomates</string>
+    <string name="fruit_6">chiles</string>
+    <string name="fruit_7">guayabas</string>
+    <string name="fruit_8">ciruelas africanas</string>
+    <string name="fruit_9">cacahuetes</string>
+
+    <!-- Partie -->
+    <string name="game_level">Nivel %1$d</string>
+    <string name="game_daily">Mercado del día</string>
+    <string name="game_hard">Nivel difícil</string>
+    <string name="game_beyond">Más allá de la ruta</string>
+    <string name="game_seed">Cuadrícula n.º %1$d</string>
+    <string name="game_pause">Pausa</string>
+    <string name="game_sold_short">vendidos</string>
+    <plurals name="game_sold">
+        <item quantity="one">Puestos vendidos: %1$d de %2$d</item>
+        <item quantity="other">Puestos vendidos: %1$d de %2$d</item>
+    </plurals>
+    <string name="cell_empty">Cesta vacía, fila %1$d, columna %2$d</string>
+    <string name="cell_value">Cesta, fila %1$d, columna %2$d: %3$d %4$s</string>
+    <string name="cell_given">regalada</string>
+    <string name="cell_selected">seleccionada</string>
+    <string name="cell_repeated">cifra repetida</string>
+    <string name="cell_notes">borrador: %1$s</string>
+    <string name="key_digit">%1$d, %2$s</string>
+    <string name="tool_undo">Deshacer</string>
+    <string name="tool_hint">Pista</string>
+    <string name="tool_draft">Borrador</string>
+    <string name="tool_erase">Borrar</string>
+
+    <!-- Bandeau de conseil -->
+    <string name="lesson_sum">Las cestas de un puesto suman justo el total del letrero. Toca la cifra que falta.</string>
+    <string name="lesson_no_repeat">En un puesto, nunca dos veces la misma fruta.</string>
+    <string name="lesson_cross">Cada cesta cuenta para su fila y para su columna.</string>
+    <string name="lesson_draft">¿Dudas? El borrador apunta varias cifras en una cesta.</string>
+    <string name="pick_cell">Toca una cesta y luego una cifra.</string>
+    <string name="hint_last_one">A este puesto de %1$d solo le falta una cesta: haz la cuenta.</string>
+    <string name="hint_run_forced">El puesto de %1$d solo deja una cifra posible en esta cesta.</string>
+    <string name="hint_crossing">La fila permite %1$s; la columna, %2$s: solo una cifra en común.</string>
+    <string name="hint_recipe">El puesto de %1$d solo se forma con %2$s. Te toca colocarlas.</string>
+    <string name="hint_draft">Apúntalo en el borrador: aquí solo caben %1$s.</string>
+    <string name="hint_repeat">El %1$d está repetido en este puesto.</string>
+    <string name="hint_wrong">Esta cifra no lleva a la solución: bórrala.</string>
+    <string name="hint_none">Todas las cestas están llenas: revisa los totales.</string>
+    <string name="locked">Cesta regalada: su cifra es segura, no se toca.</string>
+    <string name="upcoming">Nivel %1$d: %2$s</string>
+    <string name="feature_long_runs">los puestos de cinco cestas o más</string>
+    <string name="feature_big_market">los mercados grandes, de siete de ancho</string>
+    <string name="feature_grand_market">el mercado gigante, de ocho de ancho</string>
+    <string name="digits_or">%1$s o %2$s</string>
+    <string name="digits_and">%1$s y %2$s</string>
+    <string name="list_join">%1$s, %2$s</string>
+
+    <!-- Pause -->
+    <string name="pause_title">Pausa</string>
+    <string name="pause_saved">Tu cuadrícula está guardada, cifra a cifra.</string>
+    <string name="pause_resume">Seguir</string>
+    <string name="pause_restart">Empezar de nuevo</string>
+    <string name="pause_home">Inicio</string>
+
+    <!-- Victoire -->
+    <string name="win_title_0">¡Todo vendido!</string>
+    <string name="win_title_1">¡Buen día de mercado!</string>
+    <string name="win_title_2">¡Las cuentas salen!</string>
+    <string name="win_title_3">¡Reina del mercado!</string>
+    <string name="win_title_4">¡Cestas llenas!</string>
+    <string name="win_title_5">¡Buen negocio!</string>
+    <string name="win_title_6">¡Puestos vacíos!</string>
+    <string name="win_title_7">¡Cálculo perfecto!</string>
+    <plurals name="win_praise_3">
+        <item quantity="one">%1$d puesto vendido, sin pistas ni errores: perfecto.</item>
+        <item quantity="other">%1$d puestos vendidos, sin pistas ni errores: perfecto.</item>
+    </plurals>
+    <plurals name="win_praise_2">
+        <item quantity="one">%1$d puesto vendido sin una sola pista: bien contado.</item>
+        <item quantity="other">%1$d puestos vendidos sin una sola pista: bien contado.</item>
+    </plurals>
+    <plurals name="win_praise_1">
+        <item quantity="one">%1$d puesto vendido, con una ayudita.</item>
+        <item quantity="other">%1$d puestos vendidos, con una ayudita.</item>
+    </plurals>
+    <string name="win_chest_open">¡Cofre abierto! El sello «%1$s» se suma a tu cuaderno.</string>
+    <string name="win_unlock">En el próximo nivel: %1$s.</string>
+    <string name="win_continue">Continuar</string>
+
+    <!-- Échec -->
+    <string name="lost_repeat_title">¡Fruta repetida!</string>
+    <string name="lost_repeat_text">Un puesto tiene dos veces la misma cifra. En un puesto, cada fruta aparece una sola vez.</string>
+    <string name="lost_sum_title">¡La cuenta no sale!</string>
+    <string name="lost_sum_text">El puesto de %1$d está lleno, pero sus cestas suman %2$d. Deben sumar justo el total indicado.</string>
+    <string name="lost_undo">Deshacer la última cifra</string>
+    <string name="lost_restart">Empezar de nuevo</string>
+
+    <!-- Réglages -->
+    <string name="settings_title">Ajustes</string>
+    <string name="settings_music">Música</string>
+    <string name="settings_sfx">Efectos de sonido</string>
+    <string name="settings_haptics">Vibración</string>
+    <string name="how_title">Cómo se juega</string>
+    <string name="how_1">Cada puesto es una hilera de cestas. El letrero de madera muestra su total: a la derecha para la fila, abajo para la columna.</string>
+    <string name="how_2">Llena cada cesta con una cifra del 1 al 9 para que el puesto sume justo su total. La cifra también se cuenta en frutas.</string>
+    <string name="how_3">En un mismo puesto, nunca dos veces la misma cifra. Una cesta cuenta para su fila y para su columna.</string>
+    <string name="how_4">El borrador apunta las cifras posibles. Deshacer y la pista son gratis y sin límite.</string>
+    <string name="settings_fair">Aquí no hay anuncios, ni vidas, ni esperas, ni cuenta. Todo se juega sin conexión.</string>
+    <string name="settings_reset">Borrar mi progreso</string>
+    <string name="settings_reset_confirm">Toca otra vez para borrarlo todo</string>
+    <string name="settings_version">Versión %1$s</string>
+
+    <!-- Carnet du marché -->
+    <string name="album_title">Cuaderno del mercado</string>
+    <string name="album_progress">%1$d / %2$d niveles</string>
+    <string name="album_locked">Se abre en el nivel %1$d</string>
+    <string name="album_stamp_done">Sello conseguido</string>
+    <string name="album_stamp_todo">Sello por ganar</string>
+    <plurals name="album_best_streak">
+        <item quantity="one">mejor racha: %1$d día</item>
+        <item quantity="other">mejor racha: %1$d días</item>
+    </plurals>
+    <plurals name="album_beyond">
+        <item quantity="one">Y %1$d nivel ganado más allá de la ruta.</item>
+        <item quantity="other">Y %1$d niveles ganados más allá de la ruta.</item>
+    </plurals>
+    <string name="settings_language">Idioma</string>
+    <string name="language_device">Idioma del teléfono</string>
+</resources>

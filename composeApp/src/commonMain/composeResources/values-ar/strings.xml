@@ -1,0 +1,196 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="back">رجوع</string>
+
+    <!-- Accueil -->
+    <string name="home_resume">متابعة المستوى %1$d</string>
+    <string name="home_daily_locked">سوق اليوم ابتداءً من المستوى %1$d</string>
+    <string name="home_daily_done">أُنجز سوق اليوم</string>
+    <string name="home_daily_pitch">شبكة واحدة كل يوم، هي نفسها للجميع</string>
+    <plurals name="stars">
+        <item quantity="zero">%1$d نجمة</item>
+        <item quantity="one">نجمة واحدة</item>
+        <item quantity="two">نجمتان</item>
+        <item quantity="few">%1$d نجوم</item>
+        <item quantity="many">%1$d نجمة</item>
+        <item quantity="other">%1$d نجمة</item>
+    </plurals>
+    <plurals name="chest_in">
+        <item quantity="zero">صندوق بعد %1$d مستوى</item>
+        <item quantity="one">صندوق بعد مستوى واحد</item>
+        <item quantity="two">صندوق بعد مستويين</item>
+        <item quantity="few">صندوق بعد %1$d مستويات</item>
+        <item quantity="many">صندوق بعد %1$d مستوى</item>
+        <item quantity="other">صندوق بعد %1$d مستوى</item>
+    </plurals>
+    <plurals name="streak">
+        <item quantity="zero">%1$d يوم متتالٍ</item>
+        <item quantity="one">يوم واحد متتالٍ</item>
+        <item quantity="two">يومان متتاليان</item>
+        <item quantity="few">%1$d أيام متتالية</item>
+        <item quantity="many">%1$d يومًا متتاليًا</item>
+        <item quantity="other">%1$d يوم متتالٍ</item>
+    </plurals>
+
+    <!-- Marchés de la route -->
+    <string name="stage_0">سوق الحي</string>
+    <string name="stage_1">سوق التوابل</string>
+    <string name="stage_2">سوق النهر</string>
+    <string name="stage_3">السوق الليلي</string>
+    <string name="stage_4">سوق النسّاجين</string>
+    <string name="stage_5">السوق الكبير</string>
+
+    <!-- Fruits (le chiffre d se compte en d fruits) -->
+    <string name="fruit_1">مانجو</string>
+    <string name="fruit_2">موز</string>
+    <string name="fruit_3">برتقالات</string>
+    <string name="fruit_4">أفوكادو</string>
+    <string name="fruit_5">طماطم</string>
+    <string name="fruit_6">فلفل حار</string>
+    <string name="fruit_7">جوافة</string>
+    <string name="fruit_8">برقوق أفريقي</string>
+    <string name="fruit_9">حبات فول سوداني</string>
+
+    <!-- Partie -->
+    <string name="game_level">المستوى %1$d</string>
+    <string name="game_daily">سوق اليوم</string>
+    <string name="game_hard">مستوى صعب</string>
+    <string name="game_beyond">ما وراء الطريق</string>
+    <string name="game_seed">الشبكة رقم %1$d</string>
+    <string name="game_pause">إيقاف مؤقت</string>
+    <string name="game_sold_short">بِيعت</string>
+    <plurals name="game_sold">
+        <item quantity="zero">الأكشاك المبيعة: %1$d من %2$d</item>
+        <item quantity="one">الأكشاك المبيعة: %1$d من %2$d</item>
+        <item quantity="two">الأكشاك المبيعة: %1$d من %2$d</item>
+        <item quantity="few">الأكشاك المبيعة: %1$d من %2$d</item>
+        <item quantity="many">الأكشاك المبيعة: %1$d من %2$d</item>
+        <item quantity="other">الأكشاك المبيعة: %1$d من %2$d</item>
+    </plurals>
+    <string name="cell_empty">سلة فارغة، الصف %1$d، العمود %2$d</string>
+    <string name="cell_value">سلة، الصف %1$d، العمود %2$d: %3$d %4$s</string>
+    <string name="cell_given">مُهداة</string>
+    <string name="cell_selected">محدّدة</string>
+    <string name="cell_repeated">رقم مكرّر</string>
+    <string name="cell_notes">مسودة: %1$s</string>
+    <string name="key_digit">%1$d، %2$s</string>
+    <string name="tool_undo">تراجع</string>
+    <string name="tool_hint">تلميح</string>
+    <string name="tool_draft">مسودة</string>
+    <string name="tool_erase">مسح</string>
+
+    <!-- Bandeau de conseil -->
+    <string name="lesson_sum">مجموع سلال الكشك يساوي تمامًا الرقم على اللافتة. المس الرقم الناقص.</string>
+    <string name="lesson_no_repeat">في الكشك الواحد، لا تتكرر الفاكهة نفسها أبدًا.</string>
+    <string name="lesson_cross">كل سلة تُحسب لصفّها ولعمودها معًا.</string>
+    <string name="lesson_draft">محتار؟ المسودة تسجّل عدة أرقام في سلة واحدة.</string>
+    <string name="pick_cell">المس سلة، ثم رقمًا.</string>
+    <string name="hint_last_one">لا ينقص هذا الكشك ذا المجموع %1$d إلا سلة واحدة: احسبها.</string>
+    <string name="hint_run_forced">الكشك ذو المجموع %1$d لا يترك إلا رقمًا واحدًا ممكنًا في هذه السلة.</string>
+    <string name="hint_crossing">الصف يسمح بـ%1$s، والعمود بـ%2$s: رقم واحد فقط مشترك.</string>
+    <string name="hint_recipe">الكشك ذو المجموع %1$d لا يتكوّن إلا من %2$s. حان دورك لوضعها.</string>
+    <string name="hint_draft">سجّل في المسودة: هنا لا يصلح إلا %1$s.</string>
+    <string name="hint_repeat">الرقم %1$d مكرّر في هذا الكشك.</string>
+    <string name="hint_wrong">هذا الرقم لا يقود إلى الحل: امسحه.</string>
+    <string name="hint_none">كل السلال ممتلئة: راجع المجاميع.</string>
+    <string name="locked">سلة مُهداة: رقمها مؤكَّد، لا تلمسها.</string>
+    <string name="upcoming">المستوى %1$d: %2$s</string>
+    <string name="feature_long_runs">أكشاك من خمس سلال أو أكثر</string>
+    <string name="feature_big_market">الأسواق الكبيرة بعرض سبع خانات</string>
+    <string name="feature_grand_market">السوق العملاق بعرض ثماني خانات</string>
+    <string name="digits_or">%1$s أو %2$s</string>
+    <string name="digits_and">%1$s و%2$s</string>
+    <string name="list_join">%1$s، %2$s</string>
+
+    <!-- Pause -->
+    <string name="pause_title">إيقاف مؤقت</string>
+    <string name="pause_saved">شبكتك محفوظة، رقمًا رقمًا.</string>
+    <string name="pause_resume">متابعة</string>
+    <string name="pause_restart">البدء من جديد</string>
+    <string name="pause_home">الرئيسية</string>
+
+    <!-- Victoire -->
+    <string name="win_title_0">بِيع كل شيء!</string>
+    <string name="win_title_1">يوم جميل!</string>
+    <string name="win_title_2">الحساب مضبوط!</string>
+    <string name="win_title_3">ملكة السوق!</string>
+    <string name="win_title_4">سلال ممتلئة!</string>
+    <string name="win_title_5">صفقة رابحة!</string>
+    <string name="win_title_6">الأكشاك فرغت!</string>
+    <string name="win_title_7">حساب مثالي!</string>
+    <plurals name="win_praise_3">
+        <item quantity="zero">%1$d كشك مَبيع، بلا تلميح ولا خطأ: ممتاز.</item>
+        <item quantity="one">كشك واحد مَبيع، بلا تلميح ولا خطأ: ممتاز.</item>
+        <item quantity="two">كشكان مَبيعان، بلا تلميح ولا خطأ: ممتاز.</item>
+        <item quantity="few">%1$d أكشاك مَبيعة، بلا تلميح ولا خطأ: ممتاز.</item>
+        <item quantity="many">%1$d كشكًا مَبيعًا، بلا تلميح ولا خطأ: ممتاز.</item>
+        <item quantity="other">%1$d كشك مَبيع، بلا تلميح ولا خطأ: ممتاز.</item>
+    </plurals>
+    <plurals name="win_praise_2">
+        <item quantity="zero">%1$d كشك مَبيع دون أي تلميح: حساب متقن.</item>
+        <item quantity="one">كشك واحد مَبيع دون أي تلميح: حساب متقن.</item>
+        <item quantity="two">كشكان مَبيعان دون أي تلميح: حساب متقن.</item>
+        <item quantity="few">%1$d أكشاك مَبيعة دون أي تلميح: حساب متقن.</item>
+        <item quantity="many">%1$d كشكًا مَبيعًا دون أي تلميح: حساب متقن.</item>
+        <item quantity="other">%1$d كشك مَبيع دون أي تلميح: حساب متقن.</item>
+    </plurals>
+    <plurals name="win_praise_1">
+        <item quantity="zero">%1$d كشك مَبيع، مع قليل من المساعدة.</item>
+        <item quantity="one">كشك واحد مَبيع، مع قليل من المساعدة.</item>
+        <item quantity="two">كشكان مَبيعان، مع قليل من المساعدة.</item>
+        <item quantity="few">%1$d أكشاك مَبيعة، مع قليل من المساعدة.</item>
+        <item quantity="many">%1$d كشكًا مَبيعًا، مع قليل من المساعدة.</item>
+        <item quantity="other">%1$d كشك مَبيع، مع قليل من المساعدة.</item>
+    </plurals>
+    <string name="win_chest_open">فُتح الصندوق! ينضم الختم «%1$s» إلى دفترك.</string>
+    <string name="win_unlock">في المستوى التالي: %1$s.</string>
+    <string name="win_continue">متابعة</string>
+
+    <!-- Échec -->
+    <string name="lost_repeat_title">فاكهة مكرّرة!</string>
+    <string name="lost_repeat_text">في أحد الأكشاك الرقم نفسه مرتين. في الكشك الواحد، تظهر كل فاكهة مرة واحدة فقط.</string>
+    <string name="lost_sum_title">الحساب غير مضبوط!</string>
+    <string name="lost_sum_text">الكشك ذو المجموع %1$d ممتلئ، لكن مجموع سلاله %2$d. يجب أن يساوي تمامًا المجموع المعروض.</string>
+    <string name="lost_undo">التراجع عن آخر رقم</string>
+    <string name="lost_restart">البدء من جديد</string>
+
+    <!-- Réglages -->
+    <string name="settings_title">الإعدادات</string>
+    <string name="settings_music">الموسيقى</string>
+    <string name="settings_sfx">المؤثرات الصوتية</string>
+    <string name="settings_haptics">الاهتزاز</string>
+    <string name="how_title">طريقة اللعب</string>
+    <string name="how_1">كل كشك صفّ من السلال. اللافتة الخشبية تعرض مجموعه: على اليمين للصف، وفي الأسفل للعمود.</string>
+    <string name="how_2">املأ كل سلة برقم من 1 إلى 9 ليصل مجموع الكشك تمامًا إلى رقمه. الرقم يُعدّ أيضًا فاكهةً.</string>
+    <string name="how_3">في الكشك الواحد، لا يتكرر الرقم نفسه أبدًا. السلة تُحسب لصفّها ولعمودها.</string>
+    <string name="how_4">المسودة تسجّل الأرقام الممكنة. التراجع والتلميح مجانيان وبلا حدود.</string>
+    <string name="settings_fair">هنا لا إعلانات ولا أرواح ولا انتظار ولا حساب. كل شيء يعمل دون اتصال.</string>
+    <string name="settings_reset">مسح تقدّمي</string>
+    <string name="settings_reset_confirm">المس مرة أخرى لمسح كل شيء</string>
+    <string name="settings_version">الإصدار %1$s</string>
+
+    <!-- Carnet du marché -->
+    <string name="album_title">دفتر السوق</string>
+    <string name="album_progress">%1$d / %2$d مستويات</string>
+    <string name="album_locked">يُفتح في المستوى %1$d</string>
+    <string name="album_stamp_done">ختم مكتسَب</string>
+    <string name="album_stamp_todo">ختم لم يُكسب بعد</string>
+    <plurals name="album_best_streak">
+        <item quantity="zero">أفضل سلسلة: %1$d يوم</item>
+        <item quantity="one">أفضل سلسلة: يوم واحد</item>
+        <item quantity="two">أفضل سلسلة: يومان</item>
+        <item quantity="few">أفضل سلسلة: %1$d أيام</item>
+        <item quantity="many">أفضل سلسلة: %1$d يومًا</item>
+        <item quantity="other">أفضل سلسلة: %1$d يوم</item>
+    </plurals>
+    <plurals name="album_beyond">
+        <item quantity="zero">و%1$d مستوى مكسوب ما وراء الطريق.</item>
+        <item quantity="one">ومستوى واحد مكسوب ما وراء الطريق.</item>
+        <item quantity="two">ومستويان مكسوبان ما وراء الطريق.</item>
+        <item quantity="few">و%1$d مستويات مكسوبة ما وراء الطريق.</item>
+        <item quantity="many">و%1$d مستوًى مكسوبًا ما وراء الطريق.</item>
+        <item quantity="other">و%1$d مستوى مكسوب ما وراء الطريق.</item>
+    </plurals>
+    <string name="settings_language">اللغة</string>
+    <string name="language_device">لغة الهاتف</string>
+</resources>

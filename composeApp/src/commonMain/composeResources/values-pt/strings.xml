@@ -1,0 +1,160 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="back">Voltar</string>
+
+    <!-- Accueil -->
+    <string name="home_resume">Continuar o nível %1$d</string>
+    <string name="home_daily_locked">Mercado do dia a partir do nível %1$d</string>
+    <string name="home_daily_done">Mercado do dia concluído</string>
+    <string name="home_daily_pitch">Uma grade por dia, a mesma para todos</string>
+    <plurals name="stars">
+        <item quantity="one">%1$d estrela</item>
+        <item quantity="other">%1$d estrelas</item>
+    </plurals>
+    <plurals name="chest_in">
+        <item quantity="one">Baú em %1$d nível</item>
+        <item quantity="other">Baú em %1$d níveis</item>
+    </plurals>
+    <plurals name="streak">
+        <item quantity="one">%1$d dia seguido</item>
+        <item quantity="other">%1$d dias seguidos</item>
+    </plurals>
+
+    <!-- Marchés de la route -->
+    <string name="stage_0">Mercado do bairro</string>
+    <string name="stage_1">Mercado das especiarias</string>
+    <string name="stage_2">Mercado do rio</string>
+    <string name="stage_3">Mercado noturno</string>
+    <string name="stage_4">Mercado dos tecelões</string>
+    <string name="stage_5">Grande Mercado</string>
+
+    <!-- Fruits (le chiffre d se compte en d fruits) -->
+    <string name="fruit_1">manga</string>
+    <string name="fruit_2">bananas</string>
+    <string name="fruit_3">laranjas</string>
+    <string name="fruit_4">abacates</string>
+    <string name="fruit_5">tomates</string>
+    <string name="fruit_6">pimentas</string>
+    <string name="fruit_7">goiabas</string>
+    <string name="fruit_8">safus</string>
+    <string name="fruit_9">amendoins</string>
+
+    <!-- Partie -->
+    <string name="game_level">Nível %1$d</string>
+    <string name="game_daily">Mercado do dia</string>
+    <string name="game_hard">Nível difícil</string>
+    <string name="game_beyond">Além da rota</string>
+    <string name="game_seed">Grade nº %1$d</string>
+    <string name="game_pause">Pausa</string>
+    <string name="game_sold_short">vendidas</string>
+    <plurals name="game_sold">
+        <item quantity="one">Bancas vendidas: %1$d de %2$d</item>
+        <item quantity="other">Bancas vendidas: %1$d de %2$d</item>
+    </plurals>
+    <string name="cell_empty">Cesto vazio, linha %1$d, coluna %2$d</string>
+    <string name="cell_value">Cesto, linha %1$d, coluna %2$d: %3$d %4$s</string>
+    <string name="cell_given">dado</string>
+    <string name="cell_selected">selecionado</string>
+    <string name="cell_repeated">algarismo repetido</string>
+    <string name="cell_notes">rascunho: %1$s</string>
+    <string name="key_digit">%1$d, %2$s</string>
+    <string name="tool_undo">Desfazer</string>
+    <string name="tool_hint">Dica</string>
+    <string name="tool_draft">Rascunho</string>
+    <string name="tool_erase">Apagar</string>
+
+    <!-- Bandeau de conseil -->
+    <string name="lesson_sum">Os cestos de uma banca somam exatamente o total da placa. Toque no algarismo que falta.</string>
+    <string name="lesson_no_repeat">Numa banca, nunca a mesma fruta duas vezes.</string>
+    <string name="lesson_cross">Cada cesto conta para a sua linha e para a sua coluna.</string>
+    <string name="lesson_draft">Na dúvida? O rascunho anota vários algarismos num cesto.</string>
+    <string name="pick_cell">Toque num cesto e depois num algarismo.</string>
+    <string name="hint_last_one">Só falta um cesto nesta banca de %1$d: faça a conta.</string>
+    <string name="hint_run_forced">A banca de %1$d só deixa um algarismo possível neste cesto.</string>
+    <string name="hint_crossing">A linha permite %1$s; a coluna, %2$s: só um algarismo em comum.</string>
+    <string name="hint_recipe">A banca de %1$d só se faz com %2$s. Agora é com você colocá-los.</string>
+    <string name="hint_draft">Anote no rascunho: aqui só cabem %1$s.</string>
+    <string name="hint_repeat">O %1$d está repetido nesta banca.</string>
+    <string name="hint_wrong">Este algarismo não leva à solução: apague-o.</string>
+    <string name="hint_none">Todos os cestos estão cheios: confira os totais.</string>
+    <string name="locked">Cesto dado: o algarismo é certo, não se mexe nele.</string>
+    <string name="upcoming">Nível %1$d: %2$s</string>
+    <string name="feature_long_runs">as bancas de cinco cestos ou mais</string>
+    <string name="feature_big_market">os grandes mercados, com sete de largura</string>
+    <string name="feature_grand_market">o mercado gigante, com oito de largura</string>
+    <string name="digits_or">%1$s ou %2$s</string>
+    <string name="digits_and">%1$s e %2$s</string>
+    <string name="list_join">%1$s, %2$s</string>
+
+    <!-- Pause -->
+    <string name="pause_title">Pausa</string>
+    <string name="pause_saved">Sua grade está guardada, algarismo por algarismo.</string>
+    <string name="pause_resume">Continuar</string>
+    <string name="pause_restart">Recomeçar</string>
+    <string name="pause_home">Início</string>
+
+    <!-- Victoire -->
+    <string name="win_title_0">Tudo vendido!</string>
+    <string name="win_title_1">Que dia bom!</string>
+    <string name="win_title_2">A conta fecha!</string>
+    <string name="win_title_3">Rainha da feira!</string>
+    <string name="win_title_4">Cestos cheios!</string>
+    <string name="win_title_5">Que pechincha!</string>
+    <string name="win_title_6">Bancas esvaziadas!</string>
+    <string name="win_title_7">Cálculo perfeito!</string>
+    <plurals name="win_praise_3">
+        <item quantity="one">%1$d banca vendida, sem dica nem erro: perfeito.</item>
+        <item quantity="other">%1$d bancas vendidas, sem dica nem erro: perfeito.</item>
+    </plurals>
+    <plurals name="win_praise_2">
+        <item quantity="one">%1$d banca vendida sem nenhuma dica: bem contado.</item>
+        <item quantity="other">%1$d bancas vendidas sem nenhuma dica: bem contado.</item>
+    </plurals>
+    <plurals name="win_praise_1">
+        <item quantity="one">%1$d banca vendida, com uma ajudinha.</item>
+        <item quantity="other">%1$d bancas vendidas, com uma ajudinha.</item>
+    </plurals>
+    <string name="win_chest_open">Baú aberto! O carimbo «%1$s» entra no seu caderno.</string>
+    <string name="win_unlock">No próximo nível: %1$s.</string>
+    <string name="win_continue">Continuar</string>
+
+    <!-- Échec -->
+    <string name="lost_repeat_title">Fruta repetida!</string>
+    <string name="lost_repeat_text">Uma banca tem o mesmo algarismo duas vezes. Numa banca, cada fruta aparece uma vez só.</string>
+    <string name="lost_sum_title">A conta não fecha!</string>
+    <string name="lost_sum_text">A banca de %1$d está cheia, mas os cestos somam %2$d. Eles precisam dar exatamente o total mostrado.</string>
+    <string name="lost_undo">Desfazer o último algarismo</string>
+    <string name="lost_restart">Recomeçar</string>
+
+    <!-- Réglages -->
+    <string name="settings_title">Configurações</string>
+    <string name="settings_music">Música</string>
+    <string name="settings_sfx">Efeitos sonoros</string>
+    <string name="settings_haptics">Vibração</string>
+    <string name="how_title">Como jogar</string>
+    <string name="how_1">Cada banca é uma fileira de cestos. A placa de madeira mostra o total: à direita para a linha, embaixo para a coluna.</string>
+    <string name="how_2">Encha cada cesto com um algarismo de 1 a 9 para que a banca dê exatamente o total. O algarismo também se conta em frutas.</string>
+    <string name="how_3">Numa mesma banca, nunca o mesmo algarismo duas vezes. Um cesto conta para a sua linha e para a sua coluna.</string>
+    <string name="how_4">O rascunho anota os algarismos possíveis. Desfazer e a dica são grátis e ilimitados.</string>
+    <string name="settings_fair">Aqui não tem anúncio, vidas, espera nem conta. Tudo funciona offline.</string>
+    <string name="settings_reset">Apagar meu progresso</string>
+    <string name="settings_reset_confirm">Toque de novo para apagar tudo</string>
+    <string name="settings_version">Versão %1$s</string>
+
+    <!-- Carnet du marché -->
+    <string name="album_title">Caderno da feira</string>
+    <string name="album_progress">%1$d / %2$d níveis</string>
+    <string name="album_locked">Abre no nível %1$d</string>
+    <string name="album_stamp_done">Carimbo conquistado</string>
+    <string name="album_stamp_todo">Carimbo a conquistar</string>
+    <plurals name="album_best_streak">
+        <item quantity="one">melhor sequência: %1$d dia</item>
+        <item quantity="other">melhor sequência: %1$d dias</item>
+    </plurals>
+    <plurals name="album_beyond">
+        <item quantity="one">E %1$d nível vencido além da rota.</item>
+        <item quantity="other">E %1$d níveis vencidos além da rota.</item>
+    </plurals>
+    <string name="settings_language">Idioma</string>
+    <string name="language_device">Idioma do telefone</string>
+</resources>

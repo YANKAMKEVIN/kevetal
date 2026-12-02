@@ -34,8 +34,10 @@ import dev.kevin.kevetal.resources.how_2
 import dev.kevin.kevetal.resources.how_3
 import dev.kevin.kevetal.resources.how_4
 import dev.kevin.kevetal.resources.how_title
+import dev.kevin.kevetal.resources.language_device
 import dev.kevin.kevetal.resources.settings_fair
 import dev.kevin.kevetal.resources.settings_haptics
+import dev.kevin.kevetal.resources.settings_language
 import dev.kevin.kevetal.resources.settings_music
 import dev.kevin.kevetal.resources.settings_reset
 import dev.kevin.kevetal.resources.settings_reset_confirm
@@ -48,6 +50,7 @@ import dev.kevin.kevetal.ui.components.Panel
 import dev.kevin.kevetal.ui.theme.EtalColors
 import dev.kevin.kevetal.ui.theme.EtalTheme
 import dev.kevin.kevetal.ui.theme.Spacing
+import dev.kevin.kit.ui.i18n.LanguageChoices
 import org.jetbrains.compose.resources.stringResource
 import org.koin.compose.viewmodel.koinViewModel
 
@@ -86,6 +89,14 @@ fun SettingsScreenContent(
                         colors = SwitchDefaults.colors(checkedTrackColor = EtalColors.Action, checkedThumbColor = EtalColors.White),
                     )
                 }
+            }
+            Panel(Modifier.fillMaxWidth()) {
+                Text(
+                    stringResource(Res.string.settings_language),
+                    style = EtalTheme.type.heading,
+                    modifier = Modifier.semantics { heading() },
+                )
+                LanguageChoices(stringResource(Res.string.language_device), EtalTheme.type.bodyStrong, EtalColors.Action)
             }
             Panel(Modifier.fillMaxWidth()) {
                 Text(stringResource(Res.string.how_title), style = EtalTheme.type.heading, modifier = Modifier.semantics { heading() })

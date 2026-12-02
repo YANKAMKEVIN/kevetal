@@ -12,6 +12,7 @@ import dev.kevin.kevetal.resources.cell_selected
 import dev.kevin.kevetal.resources.cell_value
 import dev.kevin.kevetal.ui.text.digitList
 import dev.kevin.kevetal.ui.text.fruitName
+import dev.kevin.kevetal.ui.text.joinList
 import org.jetbrains.compose.resources.stringResource
 
 /**
@@ -40,5 +41,5 @@ fun cellLabel(
     if (cell in state.duplicates) parts += stringResource(Res.string.cell_repeated)
     val notes = game.notes[cell]
     if (value == 0 && notes != 0) parts += stringResource(Res.string.cell_notes, digitList(Digits.list(notes)))
-    return parts.joinToString(", ")
+    return joinList(parts)
 }
