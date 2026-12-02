@@ -1,0 +1,151 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="back">返回</string>
+
+    <!-- Accueil -->
+    <string name="home_resume">继续第 %1$d 关</string>
+    <string name="home_daily_locked">第 %1$d 关解锁每日市集</string>
+    <string name="home_daily_done">每日市集已完成</string>
+    <string name="home_daily_pitch">每天一道题，人人都一样</string>
+    <plurals name="stars">
+        <item quantity="other">%1$d 颗星</item>
+    </plurals>
+    <plurals name="chest_in">
+        <item quantity="other">再过 %1$d 关开宝箱</item>
+    </plurals>
+    <plurals name="streak">
+        <item quantity="other">连续 %1$d 天</item>
+    </plurals>
+
+    <!-- Marchés de la route -->
+    <string name="stage_0">街坊市集</string>
+    <string name="stage_1">香料市集</string>
+    <string name="stage_2">河畔市集</string>
+    <string name="stage_3">夜市</string>
+    <string name="stage_4">织工市集</string>
+    <string name="stage_5">大市集</string>
+
+    <!-- Fruits (le chiffre d se compte en d fruits) -->
+    <string name="fruit_1">个芒果</string>
+    <string name="fruit_2">根香蕉</string>
+    <string name="fruit_3">个橙子</string>
+    <string name="fruit_4">个牛油果</string>
+    <string name="fruit_5">个番茄</string>
+    <string name="fruit_6">根辣椒</string>
+    <string name="fruit_7">个番石榴</string>
+    <string name="fruit_8">个非洲李</string>
+    <string name="fruit_9">颗花生</string>
+
+    <!-- Partie -->
+    <string name="game_level">第 %1$d 关</string>
+    <string name="game_daily">每日市集</string>
+    <string name="game_hard">难关</string>
+    <string name="game_beyond">路线之外</string>
+    <string name="game_seed">第 %1$d 号题</string>
+    <string name="game_pause">暂停</string>
+    <string name="game_sold_short">已售完</string>
+    <plurals name="game_sold">
+        <item quantity="other">已售完 %1$d / %2$d 个摊位</item>
+    </plurals>
+    <string name="cell_empty">空篮子，第 %1$d 行第 %2$d 列</string>
+    <string name="cell_value">篮子，第 %1$d 行第 %2$d 列：%3$d%4$s</string>
+    <string name="cell_given">赠送</string>
+    <string name="cell_selected">已选中</string>
+    <string name="cell_repeated">数字重复</string>
+    <string name="cell_notes">草稿：%1$s</string>
+    <string name="key_digit">%1$d%2$s</string>
+    <string name="tool_undo">撤销</string>
+    <string name="tool_hint">提示</string>
+    <string name="tool_draft">草稿</string>
+    <string name="tool_erase">擦除</string>
+
+    <!-- Bandeau de conseil -->
+    <string name="lesson_sum">一个摊位里的篮子加起来正好等于木牌上的总数。点一下缺少的数字。</string>
+    <string name="lesson_no_repeat">同一个摊位里，同一种水果绝不出现两次。</string>
+    <string name="lesson_cross">每个篮子既算在它所在的行，也算在它所在的列。</string>
+    <string name="lesson_draft">拿不准？草稿可以在一个篮子里记下好几个数字。</string>
+    <string name="pick_cell">先点一个篮子，再点一个数字。</string>
+    <string name="hint_last_one">这个总数为 %1$d 的摊位只差一个篮子：算一算吧。</string>
+    <string name="hint_run_forced">总数为 %1$d 的摊位让这个篮子只剩一个可能的数字。</string>
+    <string name="hint_crossing">这一行允许 %1$s，这一列允许 %2$s：只有一个数字相同。</string>
+    <string name="hint_recipe">总数为 %1$d 的摊位只能由 %2$s 组成。轮到你来摆放了。</string>
+    <string name="hint_draft">记在草稿上：这里只能放 %1$s。</string>
+    <string name="hint_repeat">这个摊位里有两个 %1$d。</string>
+    <string name="hint_wrong">这个数字不能通向答案：把它擦掉。</string>
+    <string name="hint_none">所有篮子都满了：核对一下总数。</string>
+    <string name="locked">赠送的篮子：数字一定正确，不能动。</string>
+    <string name="upcoming">第 %1$d 关：%2$s</string>
+    <string name="feature_long_runs">五个篮子及以上的摊位</string>
+    <string name="feature_big_market">七格宽的大市集</string>
+    <string name="feature_grand_market">八格宽的超大市集</string>
+    <string name="digits_or">%1$s或%2$s</string>
+    <string name="digits_and">%1$s和%2$s</string>
+    <string name="list_join">%1$s、%2$s</string>
+
+    <!-- Pause -->
+    <string name="pause_title">暂停</string>
+    <string name="pause_saved">你的题目已保存，一个数字都不少。</string>
+    <string name="pause_resume">继续</string>
+    <string name="pause_restart">重新开始</string>
+    <string name="pause_home">主页</string>
+
+    <!-- Victoire -->
+    <string name="win_title_0">全部卖光！</string>
+    <string name="win_title_1">好日子！</string>
+    <string name="win_title_2">账算对了！</string>
+    <string name="win_title_3">市集女王！</string>
+    <string name="win_title_4">篮子满满！</string>
+    <string name="win_title_5">划算！</string>
+    <string name="win_title_6">摊位被抢空啦！</string>
+    <string name="win_title_7">算得完美！</string>
+    <plurals name="win_praise_3">
+        <item quantity="other">卖完 %1$d 个摊位，没用提示也没出错：完美。</item>
+    </plurals>
+    <plurals name="win_praise_2">
+        <item quantity="other">卖完 %1$d 个摊位，一个提示都没用：算得好。</item>
+    </plurals>
+    <plurals name="win_praise_1">
+        <item quantity="other">卖完 %1$d 个摊位，得到了一点帮助。</item>
+    </plurals>
+    <string name="win_chest_open">宝箱打开了！“%1$s”印章收进了你的本子。</string>
+    <string name="win_unlock">下一关：%1$s。</string>
+    <string name="win_continue">继续</string>
+
+    <!-- Échec -->
+    <string name="lost_repeat_title">水果重复了！</string>
+    <string name="lost_repeat_text">有个摊位出现了两个相同的数字。同一个摊位里，每种水果只能出现一次。</string>
+    <string name="lost_sum_title">账不对！</string>
+    <string name="lost_sum_text">总数为 %1$d 的摊位已经放满，但篮子加起来是 %2$d。它们必须正好等于标出的总数。</string>
+    <string name="lost_undo">撤销最后一个数字</string>
+    <string name="lost_restart">重新开始</string>
+
+    <!-- Réglages -->
+    <string name="settings_title">设置</string>
+    <string name="settings_music">音乐</string>
+    <string name="settings_sfx">音效</string>
+    <string name="settings_haptics">振动</string>
+    <string name="how_title">玩法</string>
+    <string name="how_1">每个摊位是一排篮子。木牌上写着它的总数：右边的是这一行的，下边的是这一列的。</string>
+    <string name="how_2">在每个篮子里填一个 1 到 9 的数字，让摊位正好凑成总数。数字也代表水果的个数。</string>
+    <string name="how_3">同一个摊位里，同一个数字绝不出现两次。每个篮子既算在行里，也算在列里。</string>
+    <string name="how_4">草稿可以记下可能的数字。撤销和提示都免费且不限次数。</string>
+    <string name="settings_fair">这里没有广告、没有体力、不用等待、不用注册。全部离线可玩。</string>
+    <string name="settings_reset">清除我的进度</string>
+    <string name="settings_reset_confirm">再点一次即全部清除</string>
+    <string name="settings_version">版本 %1$s</string>
+
+    <!-- Carnet du marché -->
+    <string name="album_title">市集手账</string>
+    <string name="album_progress">%1$d / %2$d 关</string>
+    <string name="album_locked">第 %1$d 关开放</string>
+    <string name="album_stamp_done">已获得印章</string>
+    <string name="album_stamp_todo">待获得的印章</string>
+    <plurals name="album_best_streak">
+        <item quantity="other">最长连续：%1$d 天</item>
+    </plurals>
+    <plurals name="album_beyond">
+        <item quantity="other">另在路线之外赢得 %1$d 关。</item>
+    </plurals>
+    <string name="settings_language">语言</string>
+    <string name="language_device">手机语言</string>
+</resources>

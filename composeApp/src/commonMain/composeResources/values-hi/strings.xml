@@ -1,0 +1,160 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="back">वापस</string>
+
+    <!-- Accueil -->
+    <string name="home_resume">लेवल %1$d जारी रखें</string>
+    <string name="home_daily_locked">आज का बाज़ार लेवल %1$d से</string>
+    <string name="home_daily_done">आज का बाज़ार पूरा</string>
+    <string name="home_daily_pitch">रोज़ एक ग्रिड, सबके लिए एक जैसा</string>
+    <plurals name="stars">
+        <item quantity="one">%1$d सितारा</item>
+        <item quantity="other">%1$d सितारे</item>
+    </plurals>
+    <plurals name="chest_in">
+        <item quantity="one">%1$d लेवल बाद संदूक</item>
+        <item quantity="other">%1$d लेवल बाद संदूक</item>
+    </plurals>
+    <plurals name="streak">
+        <item quantity="one">लगातार %1$d दिन</item>
+        <item quantity="other">लगातार %1$d दिन</item>
+    </plurals>
+
+    <!-- Marchés de la route -->
+    <string name="stage_0">मोहल्ले का बाज़ार</string>
+    <string name="stage_1">मसाला बाज़ार</string>
+    <string name="stage_2">नदी किनारे का बाज़ार</string>
+    <string name="stage_3">रात का बाज़ार</string>
+    <string name="stage_4">जुलाहों का बाज़ार</string>
+    <string name="stage_5">बड़ा बाज़ार</string>
+
+    <!-- Fruits (le chiffre d se compte en d fruits) -->
+    <string name="fruit_1">आम</string>
+    <string name="fruit_2">केले</string>
+    <string name="fruit_3">संतरे</string>
+    <string name="fruit_4">एवोकाडो</string>
+    <string name="fruit_5">टमाटर</string>
+    <string name="fruit_6">मिर्चें</string>
+    <string name="fruit_7">अमरूद</string>
+    <string name="fruit_8">अफ़्रीकी बेर</string>
+    <string name="fruit_9">मूँगफलियाँ</string>
+
+    <!-- Partie -->
+    <string name="game_level">लेवल %1$d</string>
+    <string name="game_daily">आज का बाज़ार</string>
+    <string name="game_hard">कठिन लेवल</string>
+    <string name="game_beyond">रास्ते से आगे</string>
+    <string name="game_seed">ग्रिड नं. %1$d</string>
+    <string name="game_pause">विराम</string>
+    <string name="game_sold_short">बिके</string>
+    <plurals name="game_sold">
+        <item quantity="one">%2$d में से %1$d ठेला बिका</item>
+        <item quantity="other">%2$d में से %1$d ठेले बिके</item>
+    </plurals>
+    <string name="cell_empty">खाली टोकरी, पंक्ति %1$d, कॉलम %2$d</string>
+    <string name="cell_value">टोकरी, पंक्ति %1$d, कॉलम %2$d: %3$d %4$s</string>
+    <string name="cell_given">तोहफ़ा</string>
+    <string name="cell_selected">चुनी हुई</string>
+    <string name="cell_repeated">दोहराया अंक</string>
+    <string name="cell_notes">रफ़: %1$s</string>
+    <string name="key_digit">%1$d, %2$s</string>
+    <string name="tool_undo">पूर्ववत</string>
+    <string name="tool_hint">संकेत</string>
+    <string name="tool_draft">रफ़</string>
+    <string name="tool_erase">मिटाएँ</string>
+
+    <!-- Bandeau de conseil -->
+    <string name="lesson_sum">एक ठेले की टोकरियों का जोड़ ठीक तख़्ती पर लिखे कुल के बराबर होता है। जो अंक कम है, उसे छुओ।</string>
+    <string name="lesson_no_repeat">एक ठेले में एक ही फल कभी दो बार नहीं।</string>
+    <string name="lesson_cross">हर टोकरी अपनी पंक्ति और अपने कॉलम, दोनों में गिनी जाती है।</string>
+    <string name="lesson_draft">शक है? रफ़ में एक टोकरी में कई अंक लिखे जा सकते हैं।</string>
+    <string name="pick_cell">एक टोकरी छुओ, फिर एक अंक।</string>
+    <string name="hint_last_one">%1$d वाले इस ठेले में बस एक टोकरी बाकी है: हिसाब लगाओ।</string>
+    <string name="hint_run_forced">%1$d वाला ठेला इस टोकरी में सिर्फ़ एक ही अंक की गुंजाइश छोड़ता है।</string>
+    <string name="hint_crossing">पंक्ति में %1$s चल सकते हैं, कॉलम में %2$s: दोनों में बस एक अंक साझा है।</string>
+    <string name="hint_recipe">%1$d वाला ठेला सिर्फ़ %2$s से बनता है। अब इन्हें रखना तुम्हारा काम है।</string>
+    <string name="hint_draft">रफ़ में लिख लो: यहाँ सिर्फ़ %1$s ही आ सकते हैं।</string>
+    <string name="hint_repeat">इस ठेले में %1$d दो बार है।</string>
+    <string name="hint_wrong">यह अंक हल तक नहीं ले जाता: इसे मिटाओ।</string>
+    <string name="hint_none">सारी टोकरियाँ भर गई हैं: जोड़ जाँचो।</string>
+    <string name="locked">तोहफ़े वाली टोकरी: इसका अंक पक्का है, इसे मत छेड़ो।</string>
+    <string name="upcoming">लेवल %1$d: %2$s</string>
+    <string name="feature_long_runs">पाँच या उससे ज़्यादा टोकरियों वाले ठेले</string>
+    <string name="feature_big_market">सात खाने चौड़े बड़े बाज़ार</string>
+    <string name="feature_grand_market">आठ खाने चौड़ा विशाल बाज़ार</string>
+    <string name="digits_or">%1$s या %2$s</string>
+    <string name="digits_and">%1$s और %2$s</string>
+    <string name="list_join">%1$s, %2$s</string>
+
+    <!-- Pause -->
+    <string name="pause_title">विराम</string>
+    <string name="pause_saved">तुम्हारी ग्रिड सुरक्षित है, अंक-अंक।</string>
+    <string name="pause_resume">जारी रखें</string>
+    <string name="pause_restart">फिर से शुरू करें</string>
+    <string name="pause_home">होम</string>
+
+    <!-- Victoire -->
+    <string name="win_title_0">सब बिक गया!</string>
+    <string name="win_title_1">क्या बढ़िया दिन!</string>
+    <string name="win_title_2">हिसाब बराबर!</string>
+    <string name="win_title_3">बाज़ार की रानी!</string>
+    <string name="win_title_4">भरी टोकरियाँ!</string>
+    <string name="win_title_5">बढ़िया सौदा!</string>
+    <string name="win_title_6">ठेले ख़ाली!</string>
+    <string name="win_title_7">एकदम सही हिसाब!</string>
+    <plurals name="win_praise_3">
+        <item quantity="one">%1$d ठेला बिका, बिना संकेत और बिना गलती: लाजवाब।</item>
+        <item quantity="other">%1$d ठेले बिके, बिना संकेत और बिना गलती: लाजवाब।</item>
+    </plurals>
+    <plurals name="win_praise_2">
+        <item quantity="one">%1$d ठेला बिका, एक भी संकेत के बिना: बढ़िया गिनती।</item>
+        <item quantity="other">%1$d ठेले बिके, एक भी संकेत के बिना: बढ़िया गिनती।</item>
+    </plurals>
+    <plurals name="win_praise_1">
+        <item quantity="one">%1$d ठेला बिका, थोड़ी मदद के साथ।</item>
+        <item quantity="other">%1$d ठेले बिके, थोड़ी मदद के साथ।</item>
+    </plurals>
+    <string name="win_chest_open">संदूक खुल गया! “%1$s” मुहर तुम्हारी कॉपी में जुड़ गई।</string>
+    <string name="win_unlock">अगले लेवल में: %1$s।</string>
+    <string name="win_continue">आगे बढ़ें</string>
+
+    <!-- Échec -->
+    <string name="lost_repeat_title">फल दोहराया गया!</string>
+    <string name="lost_repeat_text">एक ठेले में एक ही अंक दो बार है। एक ठेले में हर फल बस एक बार आता है।</string>
+    <string name="lost_sum_title">हिसाब नहीं मिला!</string>
+    <string name="lost_sum_text">%1$d वाला ठेला भर गया है, पर उसकी टोकरियों का जोड़ %2$d है। जोड़ ठीक दिखाए गए कुल के बराबर होना चाहिए।</string>
+    <string name="lost_undo">आख़िरी अंक पूर्ववत करें</string>
+    <string name="lost_restart">फिर से शुरू करें</string>
+
+    <!-- Réglages -->
+    <string name="settings_title">सेटिंग्स</string>
+    <string name="settings_music">संगीत</string>
+    <string name="settings_sfx">ध्वनि प्रभाव</string>
+    <string name="settings_haptics">कंपन</string>
+    <string name="how_title">कैसे खेलें</string>
+    <string name="how_1">हर ठेला टोकरियों की एक कतार है। लकड़ी की तख़्ती उसका कुल दिखाती है: पंक्ति के लिए दाईं ओर, कॉलम के लिए नीचे।</string>
+    <string name="how_2">हर टोकरी में 1 से 9 तक का एक अंक भरो ताकि ठेले का जोड़ ठीक उसका कुल बने। अंक उतने ही फल भी गिनाता है।</string>
+    <string name="how_3">एक ही ठेले में एक ही अंक कभी दो बार नहीं। हर टोकरी अपनी पंक्ति और कॉलम, दोनों में गिनी जाती है।</string>
+    <string name="how_4">रफ़ में संभव अंक लिखे जाते हैं। पूर्ववत और संकेत मुफ़्त और असीमित हैं।</string>
+    <string name="settings_fair">यहाँ न विज्ञापन, न लाइफ़, न इंतज़ार, न अकाउंट। सब कुछ ऑफ़लाइन चलता है।</string>
+    <string name="settings_reset">मेरी प्रगति मिटाएँ</string>
+    <string name="settings_reset_confirm">सब कुछ मिटाने के लिए फिर से छुएँ</string>
+    <string name="settings_version">संस्करण %1$s</string>
+
+    <!-- Carnet du marché -->
+    <string name="album_title">बाज़ार की कॉपी</string>
+    <string name="album_progress">%1$d / %2$d लेवल</string>
+    <string name="album_locked">लेवल %1$d पर खुलेगा</string>
+    <string name="album_stamp_done">मुहर मिल गई</string>
+    <string name="album_stamp_todo">मुहर अभी पानी है</string>
+    <plurals name="album_best_streak">
+        <item quantity="one">सबसे लंबा सिलसिला: %1$d दिन</item>
+        <item quantity="other">सबसे लंबा सिलसिला: %1$d दिन</item>
+    </plurals>
+    <plurals name="album_beyond">
+        <item quantity="one">और रास्ते से आगे %1$d लेवल जीता।</item>
+        <item quantity="other">और रास्ते से आगे %1$d लेवल जीते।</item>
+    </plurals>
+    <string name="settings_language">भाषा</string>
+    <string name="language_device">फ़ोन की भाषा</string>
+</resources>

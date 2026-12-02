@@ -1,0 +1,160 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="back">Back</string>
+
+    <!-- Accueil -->
+    <string name="home_resume">Resume level %1$d</string>
+    <string name="home_daily_locked">Market of the day from level %1$d</string>
+    <string name="home_daily_done">Market of the day done</string>
+    <string name="home_daily_pitch">One grid a day, the same for everyone</string>
+    <plurals name="stars">
+        <item quantity="one">%1$d star</item>
+        <item quantity="other">%1$d stars</item>
+    </plurals>
+    <plurals name="chest_in">
+        <item quantity="one">Chest in %1$d level</item>
+        <item quantity="other">Chest in %1$d levels</item>
+    </plurals>
+    <plurals name="streak">
+        <item quantity="one">%1$d day in a row</item>
+        <item quantity="other">%1$d days in a row</item>
+    </plurals>
+
+    <!-- Marchés de la route -->
+    <string name="stage_0">Neighbourhood Market</string>
+    <string name="stage_1">Spice Market</string>
+    <string name="stage_2">River Market</string>
+    <string name="stage_3">Night Market</string>
+    <string name="stage_4">Weavers’ Market</string>
+    <string name="stage_5">Grand Market</string>
+
+    <!-- Fruits (le chiffre d se compte en d fruits) -->
+    <string name="fruit_1">mango</string>
+    <string name="fruit_2">bananas</string>
+    <string name="fruit_3">oranges</string>
+    <string name="fruit_4">avocados</string>
+    <string name="fruit_5">tomatoes</string>
+    <string name="fruit_6">chillies</string>
+    <string name="fruit_7">guavas</string>
+    <string name="fruit_8">African plums</string>
+    <string name="fruit_9">peanuts</string>
+
+    <!-- Partie -->
+    <string name="game_level">Level %1$d</string>
+    <string name="game_daily">Market of the day</string>
+    <string name="game_hard">Tough level</string>
+    <string name="game_beyond">Beyond the road</string>
+    <string name="game_seed">Grid no. %1$d</string>
+    <string name="game_pause">Pause</string>
+    <string name="game_sold_short">sold</string>
+    <plurals name="game_sold">
+        <item quantity="one">%1$d of %2$d stalls sold</item>
+        <item quantity="other">%1$d of %2$d stalls sold</item>
+    </plurals>
+    <string name="cell_empty">Empty basket, row %1$d, column %2$d</string>
+    <string name="cell_value">Basket, row %1$d, column %2$d: %3$d %4$s</string>
+    <string name="cell_given">given</string>
+    <string name="cell_selected">selected</string>
+    <string name="cell_repeated">repeated digit</string>
+    <string name="cell_notes">notes: %1$s</string>
+    <string name="key_digit">%1$d, %2$s</string>
+    <string name="tool_undo">Undo</string>
+    <string name="tool_hint">Hint</string>
+    <string name="tool_draft">Notes</string>
+    <string name="tool_erase">Erase</string>
+
+    <!-- Bandeau de conseil -->
+    <string name="lesson_sum">The baskets of a stall add up exactly to the total on the sign. Tap the missing digit.</string>
+    <string name="lesson_no_repeat">In a stall, never the same fruit twice.</string>
+    <string name="lesson_cross">Each basket counts for its row and for its column.</string>
+    <string name="lesson_draft">Not sure? Notes let you jot several digits in one basket.</string>
+    <string name="pick_cell">Tap a basket, then a digit.</string>
+    <string name="hint_last_one">Only one basket is missing from this %1$d stall: do the maths.</string>
+    <string name="hint_run_forced">The %1$d stall leaves only one possible digit in this basket.</string>
+    <string name="hint_crossing">The row allows %1$s, the column %2$s: only one digit in common.</string>
+    <string name="hint_recipe">The %1$d stall can only be made with %2$s. Your turn to place them.</string>
+    <string name="hint_draft">Jot it in your notes: only %1$s fit here.</string>
+    <string name="hint_repeat">The %1$d appears twice in this stall.</string>
+    <string name="hint_wrong">This digit doesn’t lead to the solution: erase it.</string>
+    <string name="hint_none">All the baskets are full: check the totals.</string>
+    <string name="locked">Given basket: its digit is certain, leave it be.</string>
+    <string name="upcoming">Level %1$d: %2$s</string>
+    <string name="feature_long_runs">stalls of five baskets or more</string>
+    <string name="feature_big_market">big markets, seven wide</string>
+    <string name="feature_grand_market">the giant market, eight wide</string>
+    <string name="digits_or">%1$s or %2$s</string>
+    <string name="digits_and">%1$s and %2$s</string>
+    <string name="list_join">%1$s, %2$s</string>
+
+    <!-- Pause -->
+    <string name="pause_title">Pause</string>
+    <string name="pause_saved">Your grid is kept safe, digit by digit.</string>
+    <string name="pause_resume">Resume</string>
+    <string name="pause_restart">Start over</string>
+    <string name="pause_home">Home</string>
+
+    <!-- Victoire -->
+    <string name="win_title_0">Sold out!</string>
+    <string name="win_title_1">What a day!</string>
+    <string name="win_title_2">It all adds up!</string>
+    <string name="win_title_3">Queen of the market!</string>
+    <string name="win_title_4">Full baskets!</string>
+    <string name="win_title_5">What a bargain!</string>
+    <string name="win_title_6">Stalls cleaned out!</string>
+    <string name="win_title_7">Perfect sums!</string>
+    <plurals name="win_praise_3">
+        <item quantity="one">%1$d stall sold, no hints, no mistakes: perfect.</item>
+        <item quantity="other">%1$d stalls sold, no hints, no mistakes: perfect.</item>
+    </plurals>
+    <plurals name="win_praise_2">
+        <item quantity="one">%1$d stall sold without a single hint: well counted.</item>
+        <item quantity="other">%1$d stalls sold without a single hint: well counted.</item>
+    </plurals>
+    <plurals name="win_praise_1">
+        <item quantity="one">%1$d stall sold, with a little help.</item>
+        <item quantity="other">%1$d stalls sold, with a little help.</item>
+    </plurals>
+    <string name="win_chest_open">Chest opened! The “%1$s” stamp joins your notebook.</string>
+    <string name="win_unlock">Next level: %1$s.</string>
+    <string name="win_continue">Continue</string>
+
+    <!-- Échec -->
+    <string name="lost_repeat_title">Fruit twice over!</string>
+    <string name="lost_repeat_text">A stall has the same digit twice. In a stall, each fruit appears only once.</string>
+    <string name="lost_sum_title">The sum is off!</string>
+    <string name="lost_sum_text">The %1$d stall is full, but its baskets add up to %2$d. They must make exactly the total shown.</string>
+    <string name="lost_undo">Undo the last digit</string>
+    <string name="lost_restart">Start over</string>
+
+    <!-- Réglages -->
+    <string name="settings_title">Settings</string>
+    <string name="settings_music">Music</string>
+    <string name="settings_sfx">Sound effects</string>
+    <string name="settings_haptics">Vibration</string>
+    <string name="how_title">How to play</string>
+    <string name="how_1">Each stall is a line of baskets. The wooden sign shows its total: on the right for the row, below for the column.</string>
+    <string name="how_2">Fill each basket with a digit from 1 to 9 so the stall makes exactly its total. The digit also counts as that many fruits.</string>
+    <string name="how_3">Within one stall, never the same digit twice. A basket counts for its row and for its column.</string>
+    <string name="how_4">Notes keep track of the possible digits. Undo and hints are free and unlimited.</string>
+    <string name="settings_fair">No ads, no lives, no waiting, no account. Everything works offline.</string>
+    <string name="settings_reset">Erase my progress</string>
+    <string name="settings_reset_confirm">Tap again to erase everything</string>
+    <string name="settings_version">Version %1$s</string>
+
+    <!-- Carnet du marché -->
+    <string name="album_title">Market notebook</string>
+    <string name="album_progress">%1$d / %2$d levels</string>
+    <string name="album_locked">Opens at level %1$d</string>
+    <string name="album_stamp_done">Stamp earned</string>
+    <string name="album_stamp_todo">Stamp to earn</string>
+    <plurals name="album_best_streak">
+        <item quantity="one">best streak: %1$d day</item>
+        <item quantity="other">best streak: %1$d days</item>
+    </plurals>
+    <plurals name="album_beyond">
+        <item quantity="one">And %1$d level won beyond the road.</item>
+        <item quantity="other">And %1$d levels won beyond the road.</item>
+    </plurals>
+    <string name="settings_language">Language</string>
+    <string name="language_device">Phone language</string>
+</resources>

@@ -1,0 +1,151 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="back">Kembali</string>
+
+    <!-- Accueil -->
+    <string name="home_resume">Lanjutkan level %1$d</string>
+    <string name="home_daily_locked">Pasar harian mulai level %1$d</string>
+    <string name="home_daily_done">Pasar harian selesai</string>
+    <string name="home_daily_pitch">Satu kisi sehari, sama untuk semua orang</string>
+    <plurals name="stars">
+        <item quantity="other">%1$d bintang</item>
+    </plurals>
+    <plurals name="chest_in">
+        <item quantity="other">Peti dalam %1$d level</item>
+    </plurals>
+    <plurals name="streak">
+        <item quantity="other">%1$d hari berturut-turut</item>
+    </plurals>
+
+    <!-- Marchés de la route -->
+    <string name="stage_0">Pasar Kampung</string>
+    <string name="stage_1">Pasar Rempah</string>
+    <string name="stage_2">Pasar Sungai</string>
+    <string name="stage_3">Pasar Malam</string>
+    <string name="stage_4">Pasar Penenun</string>
+    <string name="stage_5">Pasar Raya</string>
+
+    <!-- Fruits (le chiffre d se compte en d fruits) -->
+    <string name="fruit_1">mangga</string>
+    <string name="fruit_2">pisang</string>
+    <string name="fruit_3">jeruk</string>
+    <string name="fruit_4">alpukat</string>
+    <string name="fruit_5">tomat</string>
+    <string name="fruit_6">cabai</string>
+    <string name="fruit_7">jambu biji</string>
+    <string name="fruit_8">plum Afrika</string>
+    <string name="fruit_9">kacang tanah</string>
+
+    <!-- Partie -->
+    <string name="game_level">Level %1$d</string>
+    <string name="game_daily">Pasar harian</string>
+    <string name="game_hard">Level sulit</string>
+    <string name="game_beyond">Di luar rute</string>
+    <string name="game_seed">Kisi no. %1$d</string>
+    <string name="game_pause">Jeda</string>
+    <string name="game_sold_short">terjual</string>
+    <plurals name="game_sold">
+        <item quantity="other">%1$d dari %2$d lapak terjual</item>
+    </plurals>
+    <string name="cell_empty">Keranjang kosong, baris %1$d, kolom %2$d</string>
+    <string name="cell_value">Keranjang, baris %1$d, kolom %2$d: %3$d %4$s</string>
+    <string name="cell_given">pemberian</string>
+    <string name="cell_selected">terpilih</string>
+    <string name="cell_repeated">angka berulang</string>
+    <string name="cell_notes">catatan: %1$s</string>
+    <string name="key_digit">%1$d, %2$s</string>
+    <string name="tool_undo">Urungkan</string>
+    <string name="tool_hint">Petunjuk</string>
+    <string name="tool_draft">Catatan</string>
+    <string name="tool_erase">Hapus</string>
+
+    <!-- Bandeau de conseil -->
+    <string name="lesson_sum">Keranjang di satu lapak berjumlah tepat sama dengan angka di papan. Ketuk angka yang kurang.</string>
+    <string name="lesson_no_repeat">Dalam satu lapak, buah yang sama tak pernah muncul dua kali.</string>
+    <string name="lesson_cross">Setiap keranjang dihitung untuk barisnya dan juga kolomnya.</string>
+    <string name="lesson_draft">Ragu? Catatan bisa menyimpan beberapa angka dalam satu keranjang.</string>
+    <string name="pick_cell">Ketuk sebuah keranjang, lalu sebuah angka.</string>
+    <string name="hint_last_one">Lapak berjumlah %1$d ini tinggal kurang satu keranjang: hitunglah.</string>
+    <string name="hint_run_forced">Lapak berjumlah %1$d hanya menyisakan satu angka yang mungkin di keranjang ini.</string>
+    <string name="hint_crossing">Barisnya membolehkan %1$s, kolomnya %2$s: hanya satu angka yang sama.</string>
+    <string name="hint_recipe">Lapak berjumlah %1$d hanya bisa dibentuk dengan %2$s. Sekarang giliranmu menaruhnya.</string>
+    <string name="hint_draft">Tulis di catatan: di sini hanya %1$s yang muat.</string>
+    <string name="hint_repeat">Angka %1$d muncul dua kali di lapak ini.</string>
+    <string name="hint_wrong">Angka ini tidak mengarah ke jawaban: hapus saja.</string>
+    <string name="hint_none">Semua keranjang sudah penuh: periksa jumlahnya.</string>
+    <string name="locked">Keranjang pemberian: angkanya pasti benar, jangan diubah.</string>
+    <string name="upcoming">Level %1$d: %2$s</string>
+    <string name="feature_long_runs">lapak berisi lima keranjang atau lebih</string>
+    <string name="feature_big_market">pasar besar, selebar tujuh</string>
+    <string name="feature_grand_market">pasar raksasa, selebar delapan</string>
+    <string name="digits_or">%1$s atau %2$s</string>
+    <string name="digits_and">%1$s dan %2$s</string>
+    <string name="list_join">%1$s, %2$s</string>
+
+    <!-- Pause -->
+    <string name="pause_title">Jeda</string>
+    <string name="pause_saved">Kisimu tersimpan, angka demi angka.</string>
+    <string name="pause_resume">Lanjutkan</string>
+    <string name="pause_restart">Mulai ulang</string>
+    <string name="pause_home">Beranda</string>
+
+    <!-- Victoire -->
+    <string name="win_title_0">Laris manis!</string>
+    <string name="win_title_1">Hari yang indah!</string>
+    <string name="win_title_2">Hitungannya pas!</string>
+    <string name="win_title_3">Ratu pasar!</string>
+    <string name="win_title_4">Keranjang penuh!</string>
+    <string name="win_title_5">Untung besar!</string>
+    <string name="win_title_6">Lapak diborong habis!</string>
+    <string name="win_title_7">Hitungan sempurna!</string>
+    <plurals name="win_praise_3">
+        <item quantity="other">%1$d lapak terjual, tanpa petunjuk dan tanpa salah: sempurna.</item>
+    </plurals>
+    <plurals name="win_praise_2">
+        <item quantity="other">%1$d lapak terjual tanpa satu petunjuk pun: hitungan jitu.</item>
+    </plurals>
+    <plurals name="win_praise_1">
+        <item quantity="other">%1$d lapak terjual, dengan sedikit bantuan.</item>
+    </plurals>
+    <string name="win_chest_open">Peti terbuka! Cap “%1$s” masuk ke buku catatanmu.</string>
+    <string name="win_unlock">Di level berikutnya: %1$s.</string>
+    <string name="win_continue">Lanjut</string>
+
+    <!-- Échec -->
+    <string name="lost_repeat_title">Buahnya kembar!</string>
+    <string name="lost_repeat_text">Satu lapak punya angka yang sama dua kali. Dalam satu lapak, setiap buah hanya muncul sekali.</string>
+    <string name="lost_sum_title">Hitungannya meleset!</string>
+    <string name="lost_sum_text">Lapak berjumlah %1$d sudah penuh, tetapi keranjangnya berjumlah %2$d. Harus pas sama dengan angka yang tertera.</string>
+    <string name="lost_undo">Urungkan angka terakhir</string>
+    <string name="lost_restart">Mulai ulang</string>
+
+    <!-- Réglages -->
+    <string name="settings_title">Pengaturan</string>
+    <string name="settings_music">Musik</string>
+    <string name="settings_sfx">Efek suara</string>
+    <string name="settings_haptics">Getaran</string>
+    <string name="how_title">Cara bermain</string>
+    <string name="how_1">Setiap lapak adalah sederet keranjang. Papan kayu menunjukkan jumlahnya: di kanan untuk baris, di bawah untuk kolom.</string>
+    <string name="how_2">Isi setiap keranjang dengan angka 1 sampai 9 agar lapak berjumlah tepat. Angkanya juga dihitung sebagai jumlah buah.</string>
+    <string name="how_3">Dalam satu lapak, angka yang sama tak pernah muncul dua kali. Keranjang dihitung untuk baris dan kolomnya.</string>
+    <string name="how_4">Catatan menyimpan angka-angka yang mungkin. Urungkan dan petunjuk gratis tanpa batas.</string>
+    <string name="settings_fair">Di sini tidak ada iklan, nyawa, waktu tunggu, atau akun. Semuanya bisa dimainkan offline.</string>
+    <string name="settings_reset">Hapus progresku</string>
+    <string name="settings_reset_confirm">Ketuk lagi untuk menghapus semuanya</string>
+    <string name="settings_version">Versi %1$s</string>
+
+    <!-- Carnet du marché -->
+    <string name="album_title">Buku catatan pasar</string>
+    <string name="album_progress">%1$d / %2$d level</string>
+    <string name="album_locked">Terbuka di level %1$d</string>
+    <string name="album_stamp_done">Cap didapat</string>
+    <string name="album_stamp_todo">Cap yang bisa didapat</string>
+    <plurals name="album_best_streak">
+        <item quantity="other">rekor beruntun: %1$d hari</item>
+    </plurals>
+    <plurals name="album_beyond">
+        <item quantity="other">Dan %1$d level dimenangkan di luar rute.</item>
+    </plurals>
+    <string name="settings_language">Bahasa</string>
+    <string name="language_device">Bahasa ponsel</string>
+</resources>

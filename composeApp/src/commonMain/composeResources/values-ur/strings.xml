@@ -1,0 +1,160 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="back">واپس</string>
+
+    <!-- Accueil -->
+    <string name="home_resume">لیول %1$d جاری رکھیں</string>
+    <string name="home_daily_locked">آج کا بازار لیول %1$d سے</string>
+    <string name="home_daily_done">آج کا بازار مکمل</string>
+    <string name="home_daily_pitch">روز ایک گرڈ، سب کے لیے ایک جیسا</string>
+    <plurals name="stars">
+        <item quantity="one">%1$d ستارہ</item>
+        <item quantity="other">%1$d ستارے</item>
+    </plurals>
+    <plurals name="chest_in">
+        <item quantity="one">%1$d لیول بعد صندوق</item>
+        <item quantity="other">%1$d لیول بعد صندوق</item>
+    </plurals>
+    <plurals name="streak">
+        <item quantity="one">لگاتار %1$d دن</item>
+        <item quantity="other">لگاتار %1$d دن</item>
+    </plurals>
+
+    <!-- Marchés de la route -->
+    <string name="stage_0">محلے کا بازار</string>
+    <string name="stage_1">مصالحوں کا بازار</string>
+    <string name="stage_2">دریا کنارے کا بازار</string>
+    <string name="stage_3">رات کا بازار</string>
+    <string name="stage_4">جولاہوں کا بازار</string>
+    <string name="stage_5">بڑا بازار</string>
+
+    <!-- Fruits (le chiffre d se compte en d fruits) -->
+    <string name="fruit_1">آم</string>
+    <string name="fruit_2">کیلے</string>
+    <string name="fruit_3">سنترے</string>
+    <string name="fruit_4">ایووکاڈو</string>
+    <string name="fruit_5">ٹماٹر</string>
+    <string name="fruit_6">مرچیں</string>
+    <string name="fruit_7">امرود</string>
+    <string name="fruit_8">افریقی بیر</string>
+    <string name="fruit_9">مونگ پھلیاں</string>
+
+    <!-- Partie -->
+    <string name="game_level">لیول %1$d</string>
+    <string name="game_daily">آج کا بازار</string>
+    <string name="game_hard">مشکل لیول</string>
+    <string name="game_beyond">راستے سے آگے</string>
+    <string name="game_seed">گرڈ نمبر %1$d</string>
+    <string name="game_pause">وقفہ</string>
+    <string name="game_sold_short">بکے</string>
+    <plurals name="game_sold">
+        <item quantity="one">%2$d میں سے %1$d ٹھیلا بکا</item>
+        <item quantity="other">%2$d میں سے %1$d ٹھیلے بکے</item>
+    </plurals>
+    <string name="cell_empty">خالی ٹوکری، قطار %1$d، کالم %2$d</string>
+    <string name="cell_value">ٹوکری، قطار %1$d، کالم %2$d: %3$d %4$s</string>
+    <string name="cell_given">تحفہ</string>
+    <string name="cell_selected">منتخب</string>
+    <string name="cell_repeated">دہرایا ہوا عدد</string>
+    <string name="cell_notes">کچا کام: %1$s</string>
+    <string name="key_digit">%1$d، %2$s</string>
+    <string name="tool_undo">واپس لیں</string>
+    <string name="tool_hint">اشارہ</string>
+    <string name="tool_draft">کچا کام</string>
+    <string name="tool_erase">مٹائیں</string>
+
+    <!-- Bandeau de conseil -->
+    <string name="lesson_sum">ایک ٹھیلے کی ٹوکریوں کا جوڑ بالکل تختی پر لکھے کل کے برابر ہوتا ہے۔ جو عدد کم ہے، اسے چھوؤ۔</string>
+    <string name="lesson_no_repeat">ایک ٹھیلے میں ایک ہی پھل کبھی دو بار نہیں۔</string>
+    <string name="lesson_cross">ہر ٹوکری اپنی قطار اور اپنے کالم، دونوں میں گنی جاتی ہے۔</string>
+    <string name="lesson_draft">شک ہے؟ کچے کام میں ایک ٹوکری میں کئی عدد لکھے جا سکتے ہیں۔</string>
+    <string name="pick_cell">ایک ٹوکری چھوؤ، پھر ایک عدد۔</string>
+    <string name="hint_last_one">%1$d والے اس ٹھیلے میں بس ایک ٹوکری باقی ہے: حساب لگاؤ۔</string>
+    <string name="hint_run_forced">%1$d والا ٹھیلا اس ٹوکری میں صرف ایک ہی عدد کی گنجائش چھوڑتا ہے۔</string>
+    <string name="hint_crossing">قطار میں %1$s چل سکتے ہیں، کالم میں %2$s: دونوں میں بس ایک عدد مشترک ہے۔</string>
+    <string name="hint_recipe">%1$d والا ٹھیلا صرف %2$s سے بنتا ہے۔ اب انہیں رکھنا تمہارا کام ہے۔</string>
+    <string name="hint_draft">کچے کام میں لکھ لو: یہاں صرف %1$s ہی آ سکتے ہیں۔</string>
+    <string name="hint_repeat">اس ٹھیلے میں %1$d دو بار ہے۔</string>
+    <string name="hint_wrong">یہ عدد حل تک نہیں لے جاتا: اسے مٹاؤ۔</string>
+    <string name="hint_none">ساری ٹوکریاں بھر گئی ہیں: جوڑ جانچو۔</string>
+    <string name="locked">تحفے والی ٹوکری: اس کا عدد پکا ہے، اسے مت چھیڑو۔</string>
+    <string name="upcoming">لیول %1$d: %2$s</string>
+    <string name="feature_long_runs">پانچ یا اس سے زیادہ ٹوکریوں والے ٹھیلے</string>
+    <string name="feature_big_market">سات خانے چوڑے بڑے بازار</string>
+    <string name="feature_grand_market">آٹھ خانے چوڑا بہت بڑا بازار</string>
+    <string name="digits_or">%1$s یا %2$s</string>
+    <string name="digits_and">%1$s اور %2$s</string>
+    <string name="list_join">%1$s، %2$s</string>
+
+    <!-- Pause -->
+    <string name="pause_title">وقفہ</string>
+    <string name="pause_saved">تمہارا گرڈ محفوظ ہے، عدد عدد۔</string>
+    <string name="pause_resume">جاری رکھیں</string>
+    <string name="pause_restart">دوبارہ شروع کریں</string>
+    <string name="pause_home">ہوم</string>
+
+    <!-- Victoire -->
+    <string name="win_title_0">سب بک گیا!</string>
+    <string name="win_title_1">کیا شاندار دن!</string>
+    <string name="win_title_2">حساب برابر!</string>
+    <string name="win_title_3">بازار کی ملکہ!</string>
+    <string name="win_title_4">بھری ٹوکریاں!</string>
+    <string name="win_title_5">زبردست سودا!</string>
+    <string name="win_title_6">ٹھیلے خالی!</string>
+    <string name="win_title_7">بالکل درست حساب!</string>
+    <plurals name="win_praise_3">
+        <item quantity="one">%1$d ٹھیلا بکا، بغیر اشارے اور بغیر غلطی: لاجواب۔</item>
+        <item quantity="other">%1$d ٹھیلے بکے، بغیر اشارے اور بغیر غلطی: لاجواب۔</item>
+    </plurals>
+    <plurals name="win_praise_2">
+        <item quantity="one">%1$d ٹھیلا بکا، ایک بھی اشارے کے بغیر: خوب گنا۔</item>
+        <item quantity="other">%1$d ٹھیلے بکے، ایک بھی اشارے کے بغیر: خوب گنا۔</item>
+    </plurals>
+    <plurals name="win_praise_1">
+        <item quantity="one">%1$d ٹھیلا بکا، تھوڑی مدد کے ساتھ۔</item>
+        <item quantity="other">%1$d ٹھیلے بکے، تھوڑی مدد کے ساتھ۔</item>
+    </plurals>
+    <string name="win_chest_open">صندوق کھل گیا! “%1$s” مہر تمہاری کاپی میں شامل ہو گئی۔</string>
+    <string name="win_unlock">اگلے لیول میں: %1$s۔</string>
+    <string name="win_continue">آگے بڑھیں</string>
+
+    <!-- Échec -->
+    <string name="lost_repeat_title">پھل دہرایا گیا!</string>
+    <string name="lost_repeat_text">ایک ٹھیلے میں ایک ہی عدد دو بار ہے۔ ایک ٹھیلے میں ہر پھل بس ایک بار آتا ہے۔</string>
+    <string name="lost_sum_title">حساب نہیں ملا!</string>
+    <string name="lost_sum_text">%1$d والا ٹھیلا بھر گیا ہے، مگر اس کی ٹوکریوں کا جوڑ %2$d ہے۔ جوڑ بالکل دکھائے گئے کل کے برابر ہونا چاہیے۔</string>
+    <string name="lost_undo">آخری عدد واپس لیں</string>
+    <string name="lost_restart">دوبارہ شروع کریں</string>
+
+    <!-- Réglages -->
+    <string name="settings_title">ترتیبات</string>
+    <string name="settings_music">موسیقی</string>
+    <string name="settings_sfx">صوتی اثرات</string>
+    <string name="settings_haptics">تھرتھراہٹ</string>
+    <string name="how_title">کیسے کھیلیں</string>
+    <string name="how_1">ہر ٹھیلا ٹوکریوں کی ایک قطار ہے۔ لکڑی کی تختی اس کا کل دکھاتی ہے: قطار کے لیے دائیں طرف، کالم کے لیے نیچے۔</string>
+    <string name="how_2">ہر ٹوکری میں 1 سے 9 تک کا ایک عدد بھرو تاکہ ٹھیلے کا جوڑ بالکل اس کا کل بنے۔ عدد اتنے ہی پھل بھی گنواتا ہے۔</string>
+    <string name="how_3">ایک ہی ٹھیلے میں ایک ہی عدد کبھی دو بار نہیں۔ ہر ٹوکری اپنی قطار اور کالم، دونوں میں گنی جاتی ہے۔</string>
+    <string name="how_4">کچے کام میں ممکنہ عدد لکھے جاتے ہیں۔ واپس لینا اور اشارہ مفت اور لامحدود ہیں۔</string>
+    <string name="settings_fair">یہاں نہ اشتہار، نہ لائف، نہ انتظار، نہ اکاؤنٹ۔ سب کچھ آف لائن چلتا ہے۔</string>
+    <string name="settings_reset">میری پیش رفت مٹائیں</string>
+    <string name="settings_reset_confirm">سب کچھ مٹانے کے لیے دوبارہ چھوئیں</string>
+    <string name="settings_version">ورژن %1$s</string>
+
+    <!-- Carnet du marché -->
+    <string name="album_title">بازار کی کاپی</string>
+    <string name="album_progress">%1$d / %2$d لیول</string>
+    <string name="album_locked">لیول %1$d پر کھلے گا</string>
+    <string name="album_stamp_done">مہر مل گئی</string>
+    <string name="album_stamp_todo">مہر ابھی جیتنی ہے</string>
+    <plurals name="album_best_streak">
+        <item quantity="one">سب سے لمبا سلسلہ: %1$d دن</item>
+        <item quantity="other">سب سے لمبا سلسلہ: %1$d دن</item>
+    </plurals>
+    <plurals name="album_beyond">
+        <item quantity="one">اور راستے سے آگے %1$d لیول جیتا۔</item>
+        <item quantity="other">اور راستے سے آگے %1$d لیول جیتے۔</item>
+    </plurals>
+    <string name="settings_language">زبان</string>
+    <string name="language_device">فون کی زبان</string>
+</resources>

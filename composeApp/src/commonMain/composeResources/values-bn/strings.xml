@@ -1,0 +1,160 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="back">ফিরে যান</string>
+
+    <!-- Accueil -->
+    <string name="home_resume">লেভেল %1$d চালিয়ে যান</string>
+    <string name="home_daily_locked">আজকের বাজার লেভেল %1$d থেকে</string>
+    <string name="home_daily_done">আজকের বাজার সম্পূর্ণ</string>
+    <string name="home_daily_pitch">রোজ একটি গ্রিড, সবার জন্য একই</string>
+    <plurals name="stars">
+        <item quantity="one">%1$dটি তারা</item>
+        <item quantity="other">%1$dটি তারা</item>
+    </plurals>
+    <plurals name="chest_in">
+        <item quantity="one">আর %1$d লেভেল পরে সিন্দুক</item>
+        <item quantity="other">আর %1$d লেভেল পরে সিন্দুক</item>
+    </plurals>
+    <plurals name="streak">
+        <item quantity="one">টানা %1$d দিন</item>
+        <item quantity="other">টানা %1$d দিন</item>
+    </plurals>
+
+    <!-- Marchés de la route -->
+    <string name="stage_0">পাড়ার বাজার</string>
+    <string name="stage_1">মশলার বাজার</string>
+    <string name="stage_2">নদীর ধারের বাজার</string>
+    <string name="stage_3">রাতের বাজার</string>
+    <string name="stage_4">তাঁতিদের বাজার</string>
+    <string name="stage_5">বড় বাজার</string>
+
+    <!-- Fruits (le chiffre d se compte en d fruits) -->
+    <string name="fruit_1">আম</string>
+    <string name="fruit_2">কলা</string>
+    <string name="fruit_3">কমলা</string>
+    <string name="fruit_4">অ্যাভোকাডো</string>
+    <string name="fruit_5">টমেটো</string>
+    <string name="fruit_6">লঙ্কা</string>
+    <string name="fruit_7">পেয়ারা</string>
+    <string name="fruit_8">আফ্রিকান কুল</string>
+    <string name="fruit_9">চিনাবাদাম</string>
+
+    <!-- Partie -->
+    <string name="game_level">লেভেল %1$d</string>
+    <string name="game_daily">আজকের বাজার</string>
+    <string name="game_hard">কঠিন লেভেল</string>
+    <string name="game_beyond">পথ পেরিয়ে</string>
+    <string name="game_seed">গ্রিড নং %1$d</string>
+    <string name="game_pause">বিরতি</string>
+    <string name="game_sold_short">বিক্রি</string>
+    <plurals name="game_sold">
+        <item quantity="one">%2$dটির মধ্যে %1$dটি দোকান বিক্রি</item>
+        <item quantity="other">%2$dটির মধ্যে %1$dটি দোকান বিক্রি</item>
+    </plurals>
+    <string name="cell_empty">খালি ঝুড়ি, সারি %1$d, কলাম %2$d</string>
+    <string name="cell_value">ঝুড়ি, সারি %1$d, কলাম %2$d: %3$dটি %4$s</string>
+    <string name="cell_given">উপহার</string>
+    <string name="cell_selected">নির্বাচিত</string>
+    <string name="cell_repeated">পুনরাবৃত্ত অঙ্ক</string>
+    <string name="cell_notes">খসড়া: %1$s</string>
+    <string name="key_digit">%1$d, %2$s</string>
+    <string name="tool_undo">পূর্বাবস্থা</string>
+    <string name="tool_hint">সংকেত</string>
+    <string name="tool_draft">খসড়া</string>
+    <string name="tool_erase">মুছুন</string>
+
+    <!-- Bandeau de conseil -->
+    <string name="lesson_sum">একটি দোকানের ঝুড়িগুলোর যোগফল ঠিক ফলকে লেখা মোটের সমান। যে অঙ্কটা নেই, সেটা ছোঁও।</string>
+    <string name="lesson_no_repeat">একটি দোকানে একই ফল কখনো দুবার নয়।</string>
+    <string name="lesson_cross">প্রতিটি ঝুড়ি তার সারি আর তার কলাম, দুটোতেই গোনা হয়।</string>
+    <string name="lesson_draft">সন্দেহ? খসড়ায় একটি ঝুড়িতে কয়েকটা অঙ্ক লিখে রাখা যায়।</string>
+    <string name="pick_cell">একটি ঝুড়ি ছোঁও, তারপর একটি অঙ্ক।</string>
+    <string name="hint_last_one">%1$d-এর এই দোকানে শুধু একটি ঝুড়ি বাকি: হিসাব করো।</string>
+    <string name="hint_run_forced">%1$d-এর দোকান এই ঝুড়িতে কেবল একটি অঙ্কই সম্ভব রাখে।</string>
+    <string name="hint_crossing">সারিতে চলে %1$s, কলামে %2$s: মিল কেবল একটি অঙ্কে।</string>
+    <string name="hint_recipe">%1$d-এর দোকান শুধু %2$s দিয়েই হয়। এবার সেগুলো বসানো তোমার কাজ।</string>
+    <string name="hint_draft">খসড়ায় লিখে রাখো: এখানে কেবল %1$s বসতে পারে।</string>
+    <string name="hint_repeat">এই দোকানে %1$d দুবার আছে।</string>
+    <string name="hint_wrong">এই অঙ্ক সমাধানের দিকে যায় না: মুছে দাও।</string>
+    <string name="hint_none">সব ঝুড়ি ভরা: যোগফলগুলো মিলিয়ে দেখো।</string>
+    <string name="locked">উপহারের ঝুড়ি: এর অঙ্ক নিশ্চিত, এতে হাত দিও না।</string>
+    <string name="upcoming">লেভেল %1$d: %2$s</string>
+    <string name="feature_long_runs">পাঁচ বা তার বেশি ঝুড়ির দোকান</string>
+    <string name="feature_big_market">সাত ঘর চওড়া বড় বাজার</string>
+    <string name="feature_grand_market">আট ঘর চওড়া বিশাল বাজার</string>
+    <string name="digits_or">%1$s বা %2$s</string>
+    <string name="digits_and">%1$s আর %2$s</string>
+    <string name="list_join">%1$s, %2$s</string>
+
+    <!-- Pause -->
+    <string name="pause_title">বিরতি</string>
+    <string name="pause_saved">তোমার গ্রিড জমা রাখা আছে, অঙ্কে অঙ্কে।</string>
+    <string name="pause_resume">চালিয়ে যান</string>
+    <string name="pause_restart">আবার শুরু</string>
+    <string name="pause_home">হোম</string>
+
+    <!-- Victoire -->
+    <string name="win_title_0">সব বিক্রি!</string>
+    <string name="win_title_1">দারুণ দিন!</string>
+    <string name="win_title_2">হিসাব মিলেছে!</string>
+    <string name="win_title_3">বাজারের রানি!</string>
+    <string name="win_title_4">ভরা ঝুড়ি!</string>
+    <string name="win_title_5">দারুণ দরদাম!</string>
+    <string name="win_title_6">দোকান ফাঁকা!</string>
+    <string name="win_title_7">নিখুঁত হিসাব!</string>
+    <plurals name="win_praise_3">
+        <item quantity="one">%1$dটি দোকান বিক্রি, কোনো সংকেত বা ভুল ছাড়াই: নিখুঁত।</item>
+        <item quantity="other">%1$dটি দোকান বিক্রি, কোনো সংকেত বা ভুল ছাড়াই: নিখুঁত।</item>
+    </plurals>
+    <plurals name="win_praise_2">
+        <item quantity="one">%1$dটি দোকান বিক্রি, একটিও সংকেত ছাড়া: দারুণ গোনা।</item>
+        <item quantity="other">%1$dটি দোকান বিক্রি, একটিও সংকেত ছাড়া: দারুণ গোনা।</item>
+    </plurals>
+    <plurals name="win_praise_1">
+        <item quantity="one">%1$dটি দোকান বিক্রি, একটু সাহায্য নিয়ে।</item>
+        <item quantity="other">%1$dটি দোকান বিক্রি, একটু সাহায্য নিয়ে।</item>
+    </plurals>
+    <string name="win_chest_open">সিন্দুক খুলেছে! “%1$s” সিল তোমার খাতায় যুক্ত হলো।</string>
+    <string name="win_unlock">পরের লেভেলে: %1$s।</string>
+    <string name="win_continue">এগিয়ে চলুন</string>
+
+    <!-- Échec -->
+    <string name="lost_repeat_title">ফল দুবার!</string>
+    <string name="lost_repeat_text">একটি দোকানে একই অঙ্ক দুবার আছে। একটি দোকানে প্রতিটি ফল একবারই থাকে।</string>
+    <string name="lost_sum_title">হিসাব মেলেনি!</string>
+    <string name="lost_sum_text">%1$d-এর দোকান ভরে গেছে, কিন্তু ঝুড়িগুলোর যোগফল %2$d। যোগফল ঠিক দেখানো মোটের সমান হতে হবে।</string>
+    <string name="lost_undo">শেষ অঙ্কটি ফিরিয়ে নিন</string>
+    <string name="lost_restart">আবার শুরু</string>
+
+    <!-- Réglages -->
+    <string name="settings_title">সেটিংস</string>
+    <string name="settings_music">সংগীত</string>
+    <string name="settings_sfx">শব্দ প্রভাব</string>
+    <string name="settings_haptics">কম্পন</string>
+    <string name="how_title">কীভাবে খেলবে</string>
+    <string name="how_1">প্রতিটি দোকান ঝুড়ির একটি সারি। কাঠের ফলক তার মোট দেখায়: সারির জন্য ডানে, কলামের জন্য নিচে।</string>
+    <string name="how_2">প্রতিটি ঝুড়িতে 1 থেকে 9-এর একটি অঙ্ক বসাও, যাতে দোকানের যোগফল ঠিক তার মোট হয়। অঙ্কটা ততগুলো ফলও বোঝায়।</string>
+    <string name="how_3">একই দোকানে একই অঙ্ক কখনো দুবার নয়। প্রতিটি ঝুড়ি তার সারি আর কলাম, দুটোতেই গোনা হয়।</string>
+    <string name="how_4">খসড়ায় সম্ভাব্য অঙ্ক লিখে রাখা যায়। পূর্বাবস্থা আর সংকেত বিনামূল্যে ও সীমাহীন।</string>
+    <string name="settings_fair">এখানে বিজ্ঞাপন নেই, লাইফ নেই, অপেক্ষা নেই, অ্যাকাউন্ট নেই। সবকিছু অফলাইনে চলে।</string>
+    <string name="settings_reset">আমার অগ্রগতি মুছুন</string>
+    <string name="settings_reset_confirm">সব মুছতে আবার ছুঁয়ে দিন</string>
+    <string name="settings_version">সংস্করণ %1$s</string>
+
+    <!-- Carnet du marché -->
+    <string name="album_title">বাজারের খাতা</string>
+    <string name="album_progress">%1$d / %2$d লেভেল</string>
+    <string name="album_locked">লেভেল %1$d-এ খুলবে</string>
+    <string name="album_stamp_done">সিল পাওয়া গেছে</string>
+    <string name="album_stamp_todo">সিল এখনো জেতা বাকি</string>
+    <plurals name="album_best_streak">
+        <item quantity="one">সেরা ধারা: %1$d দিন</item>
+        <item quantity="other">সেরা ধারা: %1$d দিন</item>
+    </plurals>
+    <plurals name="album_beyond">
+        <item quantity="one">আর পথ পেরিয়ে %1$dটি লেভেল জেতা হয়েছে।</item>
+        <item quantity="other">আর পথ পেরিয়ে %1$dটি লেভেল জেতা হয়েছে।</item>
+    </plurals>
+    <string name="settings_language">ভাষা</string>
+    <string name="language_device">ফোনের ভাষা</string>
+</resources>
