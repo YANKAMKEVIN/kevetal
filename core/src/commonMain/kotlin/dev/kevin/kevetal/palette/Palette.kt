@@ -37,8 +37,8 @@ object Palette {
     /** La natte du fond des écrans : un osier plus pâle, qui laisse les paniers ressortir. */
     const val MAT: Long = 0xFFDDB06A
     const val MAT_LIGHT: Long = 0xFFEBC789
-    const val MAT_SHADE: Long = 0xFFC2924C
-    const val MAT_GAP: Long = 0xFFA87A3A
+    const val MAT_SHADE: Long = 0xFFCA9B56
+    const val MAT_GAP: Long = 0xFFB58746
 
     /** Couleurs qui portent un état de case : sélection, erreur, étal vendu, panier offert, panier vide. */
     val STATES: Map<String, Long> =
