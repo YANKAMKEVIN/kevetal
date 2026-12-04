@@ -37,10 +37,8 @@ import dev.kevin.kit.ui.PlatformServices
 import org.koin.core.context.GlobalContext
 import org.koin.core.context.startKoin
 import org.koin.core.context.stopKoin
-import java.awt.image.BufferedImage
 import java.io.ByteArrayOutputStream
 import java.io.File
-import java.util.Base64
 import javax.imageio.ImageIO
 import kotlin.test.AfterTest
 import kotlin.test.BeforeTest
@@ -88,19 +86,6 @@ class CapturesTest {
         val bytes = ByteArrayOutputStream().also { ImageIO.write(image, "png", it) }.toByteArray()
         File(dir, "$name.png").writeBytes(bytes)
         assertTrue(bytes.size > MIN_BYTES, "$name : image vide (${bytes.size} octets)")
-        // Provisoire : l'image passe aussi par le journal de la CI, le temps de la mise au point.
-        val flat = BufferedImage(image.width, image.height, BufferedImage.TYPE_INT_RGB)
-        flat.createGraphics().apply {
-            drawImage(image, 0, 0, null)
-            dispose()
-        }
-        val jpeg = ByteArrayOutputStream().also { ImageIO.write(flat, "jpg", it) }.toByteArray()
-        Base64
-            .getEncoder()
-            .encodeToString(jpeg)
-            .chunked(CHUNK)
-            .forEach { println("@@CAP $name $it") }
-        println("@@FIN $name ${jpeg.size}")
     }
 
     @Test
@@ -159,7 +144,6 @@ class CapturesTest {
         const val LEVEL = 8
         const val FIRST = 3
         const val DIGITS = 9
-        const val CHUNK = 1000
     }
 }
 
