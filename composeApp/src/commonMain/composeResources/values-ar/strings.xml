@@ -3,6 +3,7 @@
     <string name="back">رجوع</string>
 
     <!-- Accueil -->
+    <string name="play_verb">املأ</string>
     <string name="home_resume">متابعة المستوى %1$d</string>
     <string name="home_daily_locked">سوق اليوم ابتداءً من المستوى %1$d</string>
     <string name="home_daily_done">أُنجز سوق اليوم</string>

@@ -8,8 +8,8 @@ import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.sp
 import dev.kevin.kevetal.resources.Res
-import dev.kevin.kevetal.resources.fredoka_bold
-import dev.kevin.kevetal.resources.fredoka_semibold
+import dev.kevin.kevetal.resources.londrina_solid_black
+import dev.kevin.kevetal.resources.londrina_solid_regular
 import dev.kevin.kevetal.resources.nunito_bold
 import dev.kevin.kevetal.resources.nunito_extrabold
 import dev.kevin.kevetal.resources.nunito_regular
@@ -17,12 +17,16 @@ import dev.kevin.kit.ui.i18n.scriptAware
 import org.jetbrains.compose.resources.Font
 
 /**
- * Typographie : Fredoka, ronde et grasse, pour les titres, les boutons et les chiffres ;
- * Nunito pour le texte. Échelle courte : six tailles.
+ * Typographie : Londrina Solid, des lettres peintes au pinceau plat comme sur une ardoise de marché,
+ * pour le nom du jeu, les titres, les boutons et les chiffres ; Nunito pour le texte courant.
  */
 @Immutable
 data class EtalTypography(
-    /** Titres d'émotion (victoire, échec, logo) : dessinés avec contour et relief. */
+    /** Le nom du jeu, peint en grand sur son étiquette. */
+    val logo: TextStyle,
+    /** La seconde ligne du nom du jeu, plus fine. */
+    val logoSmall: TextStyle,
+    /** Titres d'émotion (victoire, échec). */
     val display: TextStyle,
     val title: TextStyle,
     val heading: TextStyle,
@@ -34,12 +38,13 @@ data class EtalTypography(
     val caption: TextStyle,
 )
 
+@Suppress("LongMethod")
 @Composable
 fun etalTypography(): EtalTypography {
-    val roundLatin =
+    val paintedLatin =
         FontFamily(
-            Font(Res.font.fredoka_semibold, FontWeight.SemiBold),
-            Font(Res.font.fredoka_bold, FontWeight.Bold),
+            Font(Res.font.londrina_solid_regular, FontWeight.Normal),
+            Font(Res.font.londrina_solid_black, FontWeight.Black),
         )
     val sansLatin =
         FontFamily(
@@ -47,35 +52,53 @@ fun etalTypography(): EtalTypography {
             Font(Res.font.nunito_bold, FontWeight.Bold),
             Font(Res.font.nunito_extrabold, FontWeight.ExtraBold),
         )
-    val round = scriptAware(roundLatin)
+    // Les titres traduits suivent l'écriture de la langue ; le nom du jeu et les chiffres, toujours
+    // latins, gardent Londrina Solid partout.
+    val painted = scriptAware(paintedLatin)
     val sans = scriptAware(sansLatin)
     return EtalTypography(
+        logo =
+            TextStyle(
+                fontFamily = paintedLatin,
+                fontWeight = FontWeight.Black,
+                fontSize = 74.sp,
+                lineHeight = 70.sp,
+                color = EtalColors.Action,
+            ),
+        logoSmall =
+            TextStyle(
+                fontFamily = paintedLatin,
+                fontWeight = FontWeight.Normal,
+                fontSize = 40.sp,
+                lineHeight = 42.sp,
+                color = EtalColors.Danger,
+            ),
         display =
             TextStyle(
-                fontFamily = round,
-                fontWeight = FontWeight.Bold,
+                fontFamily = painted,
+                fontWeight = FontWeight.Black,
                 fontSize = 40.sp,
                 lineHeight = 44.sp,
-                color = EtalColors.Gold,
+                color = EtalColors.Paper,
             ),
         title =
             TextStyle(
-                fontFamily = round,
-                fontWeight = FontWeight.Bold,
-                fontSize = 28.sp,
-                lineHeight = 32.sp,
-                color = EtalColors.Ink,
+                fontFamily = painted,
+                fontWeight = FontWeight.Black,
+                fontSize = 30.sp,
+                lineHeight = 34.sp,
+                color = EtalColors.Action,
             ),
         heading =
             TextStyle(
-                fontFamily = round,
-                fontWeight = FontWeight.SemiBold,
-                fontSize = 20.sp,
-                lineHeight = 24.sp,
+                fontFamily = painted,
+                fontWeight = FontWeight.Normal,
+                fontSize = 22.sp,
+                lineHeight = 26.sp,
                 color = EtalColors.Ink,
             ),
-        button = TextStyle(fontFamily = round, fontWeight = FontWeight.Bold, fontSize = 22.sp, color = EtalColors.White),
-        number = TextStyle(fontFamily = round, fontWeight = FontWeight.Bold, fontSize = 20.sp, color = EtalColors.Ink),
+        button = TextStyle(fontFamily = painted, fontWeight = FontWeight.Black, fontSize = 24.sp, color = EtalColors.Action),
+        number = TextStyle(fontFamily = paintedLatin, fontWeight = FontWeight.Black, fontSize = 22.sp, color = EtalColors.Ink),
         body = TextStyle(fontFamily = sans, fontWeight = FontWeight.Normal, fontSize = 16.sp, lineHeight = 22.sp, color = EtalColors.Ink),
         bodyStrong =
             TextStyle(

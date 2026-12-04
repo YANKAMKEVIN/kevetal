@@ -49,6 +49,26 @@ class PaletteTest {
     }
 
     @Test
+    fun `l'habillage d'osier et d'etiquettes se lit`() {
+        val pairs =
+            listOf(
+                "texte sur la natte" to (EtalColors.Ink to EtalColors.Mat),
+                "icône d'outil sur l'osier" to (EtalColors.Ink to EtalColors.Osier),
+                "verbe bleu sur étiquette" to (EtalColors.Action to EtalColors.Paper),
+                "prix rouge sur étiquette" to (EtalColors.Danger to EtalColors.Paper),
+                "conseil sur toile bleue" to (EtalColors.Paper to EtalColors.Action),
+                "avertissement sur toile rouge" to (EtalColors.Paper to EtalColors.Danger),
+                "titre de victoire sur le voile" to (EtalColors.Paper to Color(Palette.SCRIM_OPAQUE)),
+            )
+        pairs.forEach { (name, colors) ->
+            val ratio = ColorMath.contrast(argb(colors.first), argb(colors.second))
+            assertTrue(ratio >= TEXT_CONTRAST, "$name : $ratio")
+        }
+        assertEquals(Palette.OSIER, argb(EtalColors.Osier))
+        assertEquals(Palette.MAT, argb(EtalColors.Mat))
+    }
+
+    @Test
     fun `les fruits se distinguent entre eux`() {
         for (a in Fruit.entries) {
             for (b in Fruit.entries) {

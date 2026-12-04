@@ -3,6 +3,7 @@
     <string name="back">ফিরে যান</string>
 
     <!-- Accueil -->
+    <string name="play_verb">ভরুন</string>
     <string name="home_resume">লেভেল %1$d চালিয়ে যান</string>
     <string name="home_daily_locked">আজকের বাজার লেভেল %1$d থেকে</string>
     <string name="home_daily_done">আজকের বাজার সম্পূর্ণ</string>

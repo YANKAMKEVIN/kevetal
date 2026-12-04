@@ -3,6 +3,7 @@
     <string name="back">वापस</string>
 
     <!-- Accueil -->
+    <string name="play_verb">भरें</string>
     <string name="home_resume">लेवल %1$d जारी रखें</string>
     <string name="home_daily_locked">आज का बाज़ार लेवल %1$d से</string>
     <string name="home_daily_done">आज का बाज़ार पूरा</string>

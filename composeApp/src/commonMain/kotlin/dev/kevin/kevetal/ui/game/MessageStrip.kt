@@ -1,7 +1,5 @@
 package dev.kevin.kevetal.ui.game
 
-import androidx.compose.foundation.background
-import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
@@ -9,13 +7,11 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.testTag
@@ -45,6 +41,8 @@ import dev.kevin.kevetal.resources.locked
 import dev.kevin.kevetal.resources.pick_cell
 import dev.kevin.kevetal.resources.upcoming
 import dev.kevin.kevetal.ui.components.EtalIcons
+import dev.kevin.kevetal.ui.osier.Oeillet
+import dev.kevin.kevetal.ui.osier.etiquette
 import dev.kevin.kevetal.ui.text.digitList
 import dev.kevin.kevetal.ui.text.label
 import dev.kevin.kevetal.ui.theme.Dimens
@@ -54,13 +52,18 @@ import dev.kevin.kevetal.ui.theme.Spacing
 import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.stringResource
 
+/**
+ * La toile de l'étiquette cousue et son fil : papier pour l'information, toile bleue des teinturières
+ * pour le conseil (indice, leçon), toile rouge pour l'avertissement.
+ */
 private enum class Tone(
-    val background: Color,
-    val border: Color,
+    val cloth: Color,
+    val thread: Color,
+    val ink: Color,
 ) {
-    INFO(EtalColors.Paper, EtalColors.Line),
-    ADVICE(EtalColors.Paper, EtalColors.Gold),
-    WARNING(EtalColors.Paper, EtalColors.Danger),
+    INFO(EtalColors.Paper, EtalColors.Line, EtalColors.Ink),
+    ADVICE(EtalColors.Action, EtalColors.ActionLight, EtalColors.Paper),
+    WARNING(EtalColors.Danger, EtalColors.Paper, EtalColors.Paper),
 }
 
 private class Message(
@@ -70,8 +73,9 @@ private class Message(
 )
 
 /**
- * Bandeau de conseil, de hauteur fixe : une seule phrase à la fois, la plus utile sur le moment
- * (le panier offert qu'on ne touche pas, l'indice demandé, la leçon du niveau, la nouveauté qui approche).
+ * L'étiquette de conseil, de hauteur fixe, cousue en travers de l'étal sous la corde : une seule
+ * phrase à la fois, la plus utile sur le moment (le panier offert qu'on ne touche pas, l'indice
+ * demandé, la leçon du niveau, la nouveauté qui approche).
  */
 @Composable
 fun MessageStrip(
@@ -86,19 +90,23 @@ fun MessageStrip(
         if (message != null) {
             Row(
                 Modifier
-                    .clip(RoundedCornerShape(Dimens.cardRadius))
-                    .background(message.tone.background)
-                    .border(Dimens.border, message.tone.border, RoundedCornerShape(Dimens.cardRadius))
-                    .padding(horizontal = Spacing.m, vertical = Spacing.xxs)
+                    .fillMaxWidth()
+                    .etiquette(Oeillet.DEBUT, papier = message.tone.cloth, couture = message.tone.thread)
+                    .padding(start = Spacing.xl, end = Spacing.m, top = Spacing.xxs, bottom = Spacing.xxs)
                     .testTag("conseil")
                     .semantics { liveRegion = LiveRegionMode.Polite },
                 horizontalArrangement = Arrangement.spacedBy(Spacing.s),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 if (message.icon != null) {
-                    Icon(message.icon, contentDescription = null, tint = EtalColors.Ink, modifier = Modifier.size(Dimens.star))
+                    Icon(message.icon, contentDescription = null, tint = message.tone.ink, modifier = Modifier.size(Dimens.star))
                 }
-                Text(message.text, style = EtalTheme.type.bodyStrong, maxLines = 2, overflow = TextOverflow.Ellipsis)
+                Text(
+                    message.text,
+                    style = EtalTheme.type.bodyStrong.copy(color = message.tone.ink),
+                    maxLines = 2,
+                    overflow = TextOverflow.Ellipsis,
+                )
             }
         }
     }
