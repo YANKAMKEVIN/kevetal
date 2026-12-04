@@ -111,7 +111,15 @@ private fun BasketButton(
                 Text(verb, style = EtalTheme.type.button, textAlign = TextAlign.Center, maxLines = 1, overflow = TextOverflow.Ellipsis)
                 Text(text, style = EtalTheme.type.bodyStrong.copy(color = EtalColors.Danger), textAlign = TextAlign.Center, maxLines = 1)
             } else {
-                Text(text, style = EtalTheme.type.button, textAlign = TextAlign.Center, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                // Une action longue (« Annuler le dernier chiffre ») passe en plus petit, sur deux lignes au besoin.
+                val long = text.length > LONG_LABEL
+                Text(
+                    text,
+                    style = if (long) EtalTheme.type.button.copy(fontSize = EtalTheme.type.heading.fontSize) else EtalTheme.type.button,
+                    textAlign = TextAlign.Center,
+                    maxLines = 2,
+                    overflow = TextOverflow.Ellipsis,
+                )
             }
         }
     }
@@ -164,3 +172,4 @@ private fun TwineButton(
 private const val PRESSED_SCALE = 0.95f
 private const val DISABLED_ALPHA = 0.45f
 private const val LABEL_TILT = -1.2f
+private const val LONG_LABEL = 16
