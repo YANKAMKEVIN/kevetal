@@ -3,6 +3,7 @@
     <string name="back">Назад</string>
 
     <!-- Accueil -->
+    <string name="play_verb">Наполнить</string>
     <string name="home_resume">Продолжить уровень %1$d</string>
     <string name="home_daily_locked">Рынок дня — с уровня %1$d</string>
     <string name="home_daily_done">Рынок дня пройден</string>

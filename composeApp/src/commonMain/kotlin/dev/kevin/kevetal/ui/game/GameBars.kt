@@ -1,6 +1,6 @@
 package dev.kevin.kevetal.ui.game
 
-import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -8,8 +8,9 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.widthIn
-import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -20,16 +21,19 @@ import androidx.compose.runtime.setValue
 import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
+import androidx.compose.ui.unit.Dp
 import dev.kevin.kevetal.domain.campaign.Campaign
 import dev.kevin.kevetal.domain.model.Status
 import dev.kevin.kevetal.game.GameEvent
@@ -51,7 +55,15 @@ import dev.kevin.kevetal.resources.tool_hint
 import dev.kevin.kevetal.resources.tool_undo
 import dev.kevin.kevetal.scene.BoardScene
 import dev.kevin.kevetal.ui.components.EtalIcons
-import dev.kevin.kevetal.ui.components.RoundIconButton
+import dev.kevin.kevetal.ui.components.LocalUiFeedback
+import dev.kevin.kevetal.ui.components.TagIconButton
+import dev.kevin.kevetal.ui.osier.Oeillet
+import dev.kevin.kevetal.ui.osier.Tressage
+import dev.kevin.kevetal.ui.osier.etiquette
+import dev.kevin.kevetal.ui.osier.eyeletDrop
+import dev.kevin.kevetal.ui.osier.ficelleTendue
+import dev.kevin.kevetal.ui.osier.panier
+import dev.kevin.kevetal.ui.osier.rememberOsier
 import dev.kevin.kevetal.ui.text.stageName
 import dev.kevin.kevetal.ui.theme.Dimens
 import dev.kevin.kevetal.ui.theme.EtalColors
@@ -61,7 +73,10 @@ import org.jetbrains.compose.resources.pluralStringResource
 import org.jetbrains.compose.resources.stringResource
 import kotlin.math.floor
 
-/** Barre du haut : pause à gauche, niveau au centre, étals vendus à droite (le compteur défile). */
+/**
+ * Barre du haut, une corde tendue : l'étiquette « pause » pend à gauche, l'étiquette de prix des étals
+ * vendus à droite (le compteur défile), le niveau est peint au milieu.
+ */
 @Composable
 fun GameTopBar(
     state: GameUiState,
@@ -69,25 +84,43 @@ fun GameTopBar(
     now: () -> Long,
     onEvent: (GameEvent) -> Unit,
 ) {
-    Box(Modifier.fillMaxWidth().height(Dimens.topBar).padding(horizontal = Spacing.m)) {
-        RoundIconButton(
+    val attache = Dimens.hangFrom + eyeletDrop - Dimens.lineAt
+    Box(
+        Modifier
+            .fillMaxWidth()
+            .height(Dimens.topBar + Spacing.m)
+            .ficelleTendue(Dimens.lineAt)
+            .padding(horizontal = Spacing.m),
+    ) {
+        TagIconButton(
             EtalIcons.Pause,
             stringResource(Res.string.game_pause),
             { onEvent(GameEvent.PauseClicked) },
-            Modifier.align(Alignment.CenterStart).testTag("pause"),
+            Modifier.align(Alignment.TopStart).padding(top = Dimens.hangFrom).testTag("pause"),
+            attache = attache,
         )
-        Column(Modifier.align(Alignment.Center), horizontalAlignment = Alignment.CenterHorizontally) {
+        Column(Modifier.align(Alignment.Center).padding(top = Spacing.s), horizontalAlignment = Alignment.CenterHorizontally) {
             Text(
                 when (val mode = state.mode) {
                     is GameMode.Route -> stringResource(Res.string.game_level, mode.number)
                     is GameMode.Daily -> stringResource(Res.string.game_daily)
                 },
-                style = EtalTheme.type.heading,
+                style = EtalTheme.type.title.copy(color = EtalColors.Ink, fontSize = EtalTheme.type.heading.fontSize * TITLE_SCALE),
                 modifier = Modifier.semantics { heading() },
             )
-            Text(subtitle(state), style = EtalTheme.type.label, modifier = Modifier.testTag("sous-titre"))
+            Text(
+                subtitle(state),
+                style = EtalTheme.type.label.copy(color = EtalColors.Ink),
+                modifier = Modifier.testTag("sous-titre"),
+            )
         }
-        SoldCounter(state, scene, now, Modifier.align(Alignment.CenterEnd))
+        SoldCounter(
+            state,
+            scene,
+            now,
+            Spacing.s + eyeletDrop - Dimens.lineAt,
+            Modifier.align(Alignment.TopEnd).padding(top = Spacing.s),
+        )
     }
 }
 
@@ -104,12 +137,16 @@ private fun subtitle(state: GameUiState): String {
     }
 }
 
-/** Le compteur des étals vendus : il avance quand un panier vendu l'atteint, le chiffre défile. */
+/**
+ * Le compteur des étals vendus, écrit au feutre rouge sur une étiquette de prix pendue à la corde : il
+ * avance quand un panier vendu l'atteint, le chiffre défile.
+ */
 @Composable
 private fun SoldCounter(
     state: GameUiState,
     scene: BoardScene,
     now: () -> Long,
+    attache: Dp,
     modifier: Modifier = Modifier,
 ) {
     val total = state.game.level.runs.size
@@ -125,8 +162,8 @@ private fun SoldCounter(
     Column(
         modifier
             .widthIn(min = Dimens.chip * 2)
-            .background(EtalColors.Paper, CircleShape)
-            .padding(horizontal = Spacing.m, vertical = Spacing.xxs)
+            .etiquette(Oeillet.HAUT, attache = attache)
+            .padding(start = Spacing.m, end = Spacing.m, top = eyeletDrop * 2, bottom = Spacing.xs)
             .testTag("compteur")
             .clearAndSetSemantics {
                 contentDescription = label
@@ -134,23 +171,24 @@ private fun SoldCounter(
             },
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
+        val counter = EtalTheme.type.number.copy(color = EtalColors.Danger)
         val whole = floor(shown).toInt()
         val roll = shown - whole
         Box(Modifier.clipToBounds()) {
-            Text("$whole/$total", style = EtalTheme.type.number, modifier = Modifier.graphicsLayer { translationY = -roll * size.height })
+            Text("$whole/$total", style = counter, modifier = Modifier.graphicsLayer { translationY = -roll * size.height })
             if (roll > 0f) {
                 Text(
                     "${whole + 1}/$total",
-                    style = EtalTheme.type.number,
+                    style = counter,
                     modifier = Modifier.graphicsLayer { translationY = (1f - roll) * size.height },
                 )
             }
         }
-        Text(stringResource(Res.string.game_sold_short), style = EtalTheme.type.caption)
+        Text(stringResource(Res.string.game_sold_short), style = EtalTheme.type.caption.copy(color = EtalColors.Ink))
     }
 }
 
-/** Les trois outils, gratuits et sans limite : annuler, brouillon, indice. */
+/** Les trois outils, gratuits et sans limite, rangés dans trois petits paniers : annuler, brouillon, indice. */
 @Composable
 fun GameToolBar(
     state: GameUiState,
@@ -158,7 +196,7 @@ fun GameToolBar(
 ) {
     val playing = state.game.status == Status.PLAYING && state.overlay == Overlay.None
     Row(
-        Modifier.fillMaxWidth().height(Dimens.toolBar).padding(horizontal = Spacing.l),
+        Modifier.fillMaxWidth().height(Dimens.toolBar).padding(horizontal = Spacing.m),
         horizontalArrangement = Arrangement.SpaceEvenly,
         verticalAlignment = Alignment.CenterVertically,
     ) {
@@ -176,8 +214,9 @@ fun GameToolBar(
 }
 
 /**
- * Un outil : bouton rond et son nom dessous. [on] le montre enclenché (fond d'action, et l'état est
- * dit au lecteur d'écran) ; [pointed] y pose la main du tutoriel.
+ * Un outil : un petit panier où pend l'étiquette de son icône, et son nom peint dessous ; tout se
+ * touche. [on] le montre enclenché (étiquette bleue, et l'état est dit au lecteur d'écran) ;
+ * [pointed] dore l'étiquette et y pose la main du tutoriel.
  */
 @Suppress("LongParameterList")
 @Composable
@@ -190,33 +229,61 @@ private fun Tool(
     pointed: Boolean = false,
     onClick: () -> Unit,
 ) {
+    val feedback = LocalUiFeedback.current
+    val osier = rememberOsier(Tressage.PANIER)
     Box {
         Column(
-            Modifier.widthIn(min = Dimens.toolWidth),
+            Modifier
+                .widthIn(min = Dimens.toolWidth)
+                .alpha(if (enabled) 1f else DISABLED)
+                .clickable(enabled = enabled, role = Role.Button) {
+                    feedback()
+                    onClick()
+                }.testTag(tag)
+                .semantics(mergeDescendants = true) {
+                    contentDescription = label
+                    selected = on
+                },
             horizontalAlignment = Alignment.CenterHorizontally,
-            verticalArrangement = Arrangement.spacedBy(Spacing.xxs),
         ) {
-            RoundIconButton(
-                icon = icon,
-                contentDescription = label,
-                onClick = onClick,
-                enabled = enabled,
-                size = Dimens.toolButton,
-                background =
-                    when {
-                        on -> EtalColors.Action
-                        pointed -> EtalColors.Gold
-                        else -> EtalColors.Paper
-                    },
-                tint = if (on) EtalColors.White else EtalColors.Ink,
-                modifier = Modifier.testTag(tag).semantics { selected = on },
-            )
+            Box(
+                Modifier
+                    .size(Dimens.toolWidth - Spacing.l, Dimens.toolHeight - Spacing.l)
+                    .panier(osier, rim = Dimens.basketRimSmall, taper = Dimens.basketTaper / 2)
+                    .padding(top = Dimens.basketRimSmall),
+                contentAlignment = Alignment.Center,
+            ) {
+                Box(
+                    Modifier
+                        .etiquette(
+                            Oeillet.DEBUT,
+                            papier =
+                                when {
+                                    on -> EtalColors.Action
+                                    pointed -> EtalColors.Gold
+                                    else -> EtalColors.Paper
+                                },
+                            cut = Dimens.tagCut * TOOL_CUT,
+                        ).padding(start = Spacing.l, end = Spacing.s, top = Spacing.xxs, bottom = Spacing.xxs),
+                ) {
+                    Icon(
+                        icon,
+                        contentDescription = null,
+                        tint = if (on) EtalColors.Paper else EtalColors.Ink,
+                        modifier = Modifier.size(Dimens.toolIcon),
+                    )
+                }
+            }
             Text(
                 label,
-                style = EtalTheme.type.label.copy(color = if (enabled) EtalColors.Ink else EtalColors.InkSoft),
+                style = EtalTheme.type.label.copy(color = EtalColors.Ink),
                 modifier = Modifier.clearAndSetSemantics {},
             )
         }
         if (pointed) GhostHand(Modifier.align(Alignment.Center))
     }
 }
+
+private const val TITLE_SCALE = 1.1f
+private const val DISABLED = 0.45f
+private const val TOOL_CUT = 0.7f
