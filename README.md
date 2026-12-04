@@ -33,6 +33,24 @@ Les grilles 4 à 60 sont sorties du générateur puis figées dans `CampaignGrid
 `core/src/jvmTest/.../outils/ChoisirGrilles.kt` (`KEV_GRILLES=1 ./gradlew :core:jvmTest --tests '*ChoisirGrilles*'`),
 qui choisit pour chaque niveau la grille la plus proche de la courbe de difficulté visée.
 
+## L'habillage : vannerie et étiquettes de prix
+
+L'interface est faite de ce qu'on trouve sur l'étal de Tantie Afi :
+
+- **matière** : l'osier tressé, une natte pâle pour le fond des écrans, un osier franc pour les
+  paniers (carreau de tressage dessiné une fois en code, puis répété) ;
+- **lettrage** : Londrina Solid, des lettres peintes comme sur une ardoise de marché, pour le nom du
+  jeu, les titres, les boutons et les chiffres ; Nunito pour le texte ;
+- **boutons** : le panier (l'action), l'étiquette de prix percée de son œillet (le reste) ; les chiffres
+  du pavé et le compteur des étals vendus sont des étiquettes pendues à une ficelle ;
+- **verbe** : « Garnir » au lieu de « Jouer », traduit dans les dix langues ;
+- **mouvement** : la grande étiquette du nom se balance au bout de sa ficelle (rotation d'un calque,
+  coupée quand les animations le sont).
+
+Les modules de l'habillage vivent dans `composeApp/.../ui/osier/` (`Osier`, `Panier`, `Etiquette`,
+`Ficelle`, `Perles`, `Balancement`). `CapturesTest` écrit les écrans de référence dans
+`composeApp/build/reports/captures/`.
+
 ## Architecture
 
 Kotlin Multiplatform et Compose Multiplatform : une seule base de code pour Android et iOS.
@@ -80,5 +98,6 @@ clé de debug.
 
 ## Crédits
 
-Polices Fredoka et Nunito (SIL Open Font License). Sons, musique, icône et illustrations créés pour
+Polices Londrina Solid et Nunito (SIL Open Font License, licence de Londrina Solid dans
+`composeApp/src/commonMain/composeResources/files/licences/`). Sons, musique, icône et illustrations créés pour
 le jeu, par synthèse et dessin en code.
