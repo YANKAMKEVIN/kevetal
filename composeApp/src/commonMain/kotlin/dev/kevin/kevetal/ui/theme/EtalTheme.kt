@@ -6,7 +6,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.ReadOnlyComposable
 
-/** Thème du jeu : crème, encre brune, indigo pour agir ; Material 3 pour les composants système. */
+/** Thème du jeu : osier, papier d'étiquette, encre brune, bleu pour agir ; Material 3 pour les composants système. */
 @Composable
 fun EtalTheme(content: @Composable () -> Unit) {
     val scheme =
@@ -15,7 +15,7 @@ fun EtalTheme(content: @Composable () -> Unit) {
             onPrimary = EtalColors.White,
             secondary = EtalColors.Gold,
             onSecondary = EtalColors.Ink,
-            background = EtalColors.Cream,
+            background = EtalColors.Mat,
             onBackground = EtalColors.Ink,
             surface = EtalColors.Paper,
             onSurface = EtalColors.Ink,

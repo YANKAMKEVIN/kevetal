@@ -3,6 +3,7 @@
     <string name="back">返回</string>
 
     <!-- Accueil -->
+    <string name="play_verb">装篮</string>
     <string name="home_resume">继续第 %1$d 关</string>
     <string name="home_daily_locked">第 %1$d 关解锁每日市集</string>
     <string name="home_daily_done">每日市集已完成</string>

@@ -41,6 +41,7 @@ import dev.kevin.kevetal.ui.components.ButtonStyle
 import dev.kevin.kevetal.ui.components.Mascot
 import dev.kevin.kevetal.ui.components.Mood
 import dev.kevin.kevetal.ui.components.Panel
+import dev.kevin.kevetal.ui.osier.Oeillet
 import dev.kevin.kevetal.ui.theme.Dimens
 import dev.kevin.kevetal.ui.theme.EtalColors
 import dev.kevin.kevetal.ui.theme.EtalTheme
@@ -63,7 +64,10 @@ fun Scrim(
     )
 }
 
-/** Pause : reprendre est le geste évident ; toucher à côté reprend aussi. Recommencer vide la grille. */
+/**
+ * Pause : une grande étiquette descend au bout de sa ficelle. Reprendre (le panier) est le geste
+ * évident ; toucher à côté reprend aussi. Recommencer vide la grille.
+ */
 @Composable
 fun PauseSheet(onEvent: (GameEvent) -> Unit) {
     Scrim(Modifier.testTag("pause-fenetre"), onDismiss = { onEvent(GameEvent.ResumeClicked) }) {
@@ -73,6 +77,9 @@ fun PauseSheet(onEvent: (GameEvent) -> Unit) {
                 .padding(Spacing.xl)
                 .widthIn(max = Dimens.menuMaxWidth)
                 .fillMaxWidth(),
+            oeillet = Oeillet.HAUT,
+            couture = null,
+            attache = Dimens.hangingString,
         ) {
             Text(
                 stringResource(Res.string.pause_title),
@@ -132,7 +139,7 @@ fun LostOverlay(
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
             Mascot(Mood.SAD, Modifier.size(Dimens.mascotSmall))
-            Panel(Modifier.fillMaxWidth()) {
+            Panel(Modifier.fillMaxWidth(), oeillet = Oeillet.HAUT, couture = null) {
                 Text(
                     stringResource(if (repeat) Res.string.lost_repeat_title else Res.string.lost_sum_title),
                     style = EtalTheme.type.title,

@@ -3,6 +3,7 @@
     <string name="back">Voltar</string>
 
     <!-- Accueil -->
+    <string name="play_verb">Encher</string>
     <string name="home_resume">Continuar o nível %1$d</string>
     <string name="home_daily_locked">Mercado do dia a partir do nível %1$d</string>
     <string name="home_daily_done">Mercado do dia concluído</string>

@@ -3,6 +3,7 @@
     <string name="back">Back</string>
 
     <!-- Accueil -->
+    <string name="play_verb">Fill up</string>
     <string name="home_resume">Resume level %1$d</string>
     <string name="home_daily_locked">Market of the day from level %1$d</string>
     <string name="home_daily_done">Market of the day done</string>

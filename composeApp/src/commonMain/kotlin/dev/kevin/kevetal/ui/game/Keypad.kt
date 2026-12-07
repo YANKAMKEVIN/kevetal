@@ -1,8 +1,6 @@
 package dev.kevin.kevetal.ui.game
 
 import androidx.compose.foundation.Canvas
-import androidx.compose.foundation.background
-import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.interaction.collectIsPressedAsState
@@ -17,7 +15,6 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -27,7 +24,6 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.platform.testTag
@@ -44,6 +40,8 @@ import dev.kevin.kevetal.resources.Res
 import dev.kevin.kevetal.resources.key_digit
 import dev.kevin.kevetal.resources.tool_erase
 import dev.kevin.kevetal.ui.components.EtalIcons
+import dev.kevin.kevetal.ui.osier.Oeillet
+import dev.kevin.kevetal.ui.osier.etiquette
 import dev.kevin.kevetal.ui.text.fruitName
 import dev.kevin.kevetal.ui.theme.Dimens
 import dev.kevin.kevetal.ui.theme.EtalColors
@@ -52,8 +50,9 @@ import dev.kevin.kevetal.ui.theme.Spacing
 import org.jetbrains.compose.resources.stringResource
 
 /**
- * Le pavé de saisie, sous le pouce : 1 à 5 puis 6 à 9 et Effacer. Chaque touche montre son chiffre et
- * son fruit. Tant qu'une touche est enfoncée, le chiffre apparaît en transparence dans le panier
+ * Le pavé de saisie, sous le pouce : 1 à 5 puis 6 à 9 et Effacer. Chaque touche est une étiquette de
+ * prix percée en haut, qui montre son chiffre peint et son fruit ; en brouillon, l'étiquette est
+ * piquée d'un point de couture bleu. Tant qu'une touche est enfoncée, le chiffre apparaît en transparence dans le panier
  * choisi ([onPreview]) : on voit le résultat avant de lâcher.
  */
 @Composable
@@ -93,7 +92,6 @@ private fun RowScope.DigitKey(
     val pressed by interaction.collectIsPressedAsState()
     LaunchedEffect(pressed) { if (!draft) onPreview(if (pressed) digit else null) }
     val label = stringResource(Res.string.key_digit, digit, stringResource(fruitName(digit)))
-    val shape = RoundedCornerShape(Dimens.keyRadius)
     Box(Modifier.weight(1f).height(Dimens.keyHeight)) {
         Box(
             Modifier
@@ -103,10 +101,11 @@ private fun RowScope.DigitKey(
                     scaleX = s
                     scaleY = s
                 }.alpha(if (enabled) 1f else DISABLED)
-                .clip(shape)
-                .background(if (pointed) EtalColors.Gold else EtalColors.Paper)
-                .border(Dimens.border, if (draft) EtalColors.Action else EtalColors.Line, shape)
-                .testTag("touche-$digit")
+                .etiquette(
+                    Oeillet.HAUT,
+                    papier = if (pointed) EtalColors.Gold else EtalColors.Paper,
+                    couture = if (draft) EtalColors.Action else null,
+                ).testTag("touche-$digit")
                 .semantics { contentDescription = label }
                 .clickable(interactionSource = interaction, indication = null, enabled = enabled, role = Role.Button) {
                     onEvent(GameEvent.DigitTapped(digit))
@@ -120,11 +119,11 @@ private fun RowScope.DigitKey(
                 Text(
                     "$digit",
                     style = EtalTheme.type.bodyStrong.copy(color = EtalColors.Action),
-                    modifier = Modifier.offset(x = NOTE_STEP.dp * col, y = NOTE_STEP_Y.dp * row),
+                    modifier = Modifier.offset(x = NOTE_STEP.dp * col, y = NOTE_STEP_Y.dp * row + NOTE_DROP.dp),
                 )
             } else {
-                Text("$digit", style = EtalTheme.type.number)
-                Canvas(Modifier.align(Alignment.TopEnd).padding(Spacing.xs).size(Dimens.fruitBadge)) {
+                Text("$digit", style = EtalTheme.type.number, modifier = Modifier.offset(y = KEY_DROP.dp))
+                Canvas(Modifier.align(Alignment.BottomEnd).padding(Spacing.xs).size(Dimens.fruitBadge)) {
                     drawFruit(Fruit.of(digit), Offset(size.width / 2, size.height / 2), size.minDimension)
                 }
             }
@@ -139,22 +138,24 @@ private fun RowScope.EraseKey(
     onClick: () -> Unit,
 ) {
     val label = stringResource(Res.string.tool_erase)
-    val shape = RoundedCornerShape(Dimens.keyRadius)
     Box(
         Modifier
             .weight(1f)
             .height(Dimens.keyHeight)
             .alpha(if (enabled) 1f else DISABLED)
-            .clip(shape)
-            .background(EtalColors.CreamDeep)
-            .border(Dimens.border, EtalColors.Line, shape)
+            .etiquette(Oeillet.HAUT, papier = EtalColors.CreamDeep)
             .testTag("touche-effacer")
             .clickable(enabled = enabled, role = Role.Button, onClickLabel = label) {
                 onClick()
             },
         contentAlignment = Alignment.Center,
     ) {
-        Icon(EtalIcons.Erase, contentDescription = label, tint = EtalColors.Ink, modifier = Modifier.size(Dimens.icon))
+        Icon(
+            EtalIcons.Erase,
+            contentDescription = label,
+            tint = EtalColors.Ink,
+            modifier = Modifier.offset(y = KEY_DROP.dp).size(Dimens.icon),
+        )
     }
 }
 
@@ -162,4 +163,8 @@ private const val ROW = 5
 private const val PRESSED = 0.92f
 private const val DISABLED = 0.4f
 private const val NOTE_STEP = 14
-private const val NOTE_STEP_Y = 12
+private const val NOTE_STEP_Y = 11
+
+/** Le chiffre descend un peu sous l'œillet de l'étiquette. */
+private const val KEY_DROP = 4
+private const val NOTE_DROP = 6

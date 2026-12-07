@@ -3,6 +3,7 @@
     <string name="back">واپس</string>
 
     <!-- Accueil -->
+    <string name="play_verb">بھریں</string>
     <string name="home_resume">لیول %1$d جاری رکھیں</string>
     <string name="home_daily_locked">آج کا بازار لیول %1$d سے</string>
     <string name="home_daily_done">آج کا بازار مکمل</string>

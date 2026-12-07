@@ -3,6 +3,7 @@
     <string name="back">Kembali</string>
 
     <!-- Accueil -->
+    <string name="play_verb">Isi</string>
     <string name="home_resume">Lanjutkan level %1$d</string>
     <string name="home_daily_locked">Pasar harian mulai level %1$d</string>
     <string name="home_daily_done">Pasar harian selesai</string>

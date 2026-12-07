@@ -24,7 +24,6 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.contentDescription
@@ -41,6 +40,7 @@ import dev.kevin.kevetal.resources.Res
 import dev.kevin.kevetal.resources.chest_in
 import dev.kevin.kevetal.resources.game_level
 import dev.kevin.kevetal.resources.pause_home
+import dev.kevin.kevetal.resources.play_verb
 import dev.kevin.kevetal.resources.stars
 import dev.kevin.kevetal.resources.streak
 import dev.kevin.kevetal.resources.win_chest_open
@@ -56,9 +56,9 @@ import dev.kevin.kevetal.ui.components.LocalAnimated
 import dev.kevin.kevetal.ui.components.MAX_STARS
 import dev.kevin.kevetal.ui.components.Mascot
 import dev.kevin.kevetal.ui.components.Mood
-import dev.kevin.kevetal.ui.components.OutlinedText
 import dev.kevin.kevetal.ui.components.Panel
-import dev.kevin.kevetal.ui.components.ProgressPill
+import dev.kevin.kevetal.ui.osier.Oeillet
+import dev.kevin.kevetal.ui.osier.Perles
 import dev.kevin.kevetal.ui.text.label
 import dev.kevin.kevetal.ui.text.stageName
 import dev.kevin.kevetal.ui.text.victoryTitle
@@ -109,17 +109,17 @@ fun WinOverlay(
                 horizontalAlignment = Alignment.CenterHorizontally,
                 verticalArrangement = Arrangement.spacedBy(Spacing.m, Alignment.CenterVertically),
             ) {
-                OutlinedText(
+                Text(
                     stringResource(victoryTitle(overlay.title)),
-                    EtalTheme.type.display,
-                    EtalColors.Ink,
-                    Modifier.semantics { heading() },
-                    fill = Brush.verticalGradient(listOf(EtalColors.White, EtalColors.Gold)),
-                    outlineWidth = Dimens.titleOutline,
+                    style = EtalTheme.type.display,
+                    textAlign = TextAlign.Center,
+                    modifier = Modifier.semantics { heading() },
                 )
                 Mascot(WIN_MOODS[overlay.title % WIN_MOODS.size], Modifier.size(min(Dimens.mascot, screen * MASCOT_SHARE)))
                 Stars(overlay.stars, shown)
-                Panel(Modifier.widthIn(max = Dimens.menuMaxWidth).fillMaxWidth()) { Rewards(overlay) }
+                Panel(Modifier.widthIn(max = Dimens.menuMaxWidth).fillMaxWidth(), oeillet = Oeillet.HAUT, couture = null) {
+                    Rewards(overlay)
+                }
             }
             Column(
                 Modifier.align(Alignment.TopCenter).offset(y = buttonTop),
@@ -134,6 +134,7 @@ fun WinOverlay(
                     { onEvent(GameEvent.NextClicked) },
                     Modifier.widthIn(min = Dimens.buttonMinWidth).testTag("suivant"),
                     ButtonStyle.PRIMARY,
+                    verb = if (mode is GameMode.Route) stringResource(Res.string.play_verb) else null,
                 )
                 if (mode is GameMode.Route) {
                     AppButton(
@@ -208,10 +209,10 @@ private fun Rewards(overlay: Overlay.Won) {
                 modifier = Modifier.fillMaxWidth().testTag("coffre"),
             )
         overlay.toChest > 0 -> {
-            ProgressPill((Campaign.STAGE - overlay.toChest) / Campaign.STAGE.toFloat(), Modifier.fillMaxWidth())
+            Perles(Campaign.STAGE - overlay.toChest, Campaign.STAGE, Modifier.fillMaxWidth())
             Text(
                 pluralStringResource(Res.plurals.chest_in, overlay.toChest, overlay.toChest),
-                style = EtalTheme.type.label,
+                style = EtalTheme.type.label.copy(color = EtalColors.Ink),
                 textAlign = TextAlign.Center,
                 modifier = Modifier.fillMaxWidth(),
             )
